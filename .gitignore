@@ -1,32 +1,26 @@
-# Python bytecode & cache
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.pytest_cache/
-.mypy_cache/
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
 
-# Environments
-.venv/
-venv/
-ENV/
-env/
+# Next.js build output
+.next/
+out/
+
+# Environment & secrets
 .env
-
-# Streamlit local state
+.env*.local
 .streamlit/secrets.toml
 
-# IDE & Editor files
+# Python legacy cache
+__pycache__/
+*.py[cod]
+
+# IDE & OS
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Logs & temp files
 *.log
 *.tmp

@@ -1,49 +1,49 @@
-# X-ESTAL AI — Multi-Page AI Research & Systems Portfolio (v3.0)
+# X-ESTAL Neural Canvas — Interactive AI Systems Portfolio
 
-Agency-grade editorial AI research & systems portfolio for **Nitish Kumar (`X-ESTAL AI`)** — featuring a warm alabaster editorial palette (`#F7F6F2`, `#FFFFFF`, `#0F172A`, `#2563EB` Cobalt, `#059669` Emerald, `#E11D48` Coral), custom X-ESTAL brand logo across Navbar/Hero/Favicon/OpenGraph, true multi-page routing, interactive node-graph architecture explorers, animated benchmark charts, and a Slide-Over Systems Vault drawer.
+Out-of-the-box interactive AI Systems & Research portfolio for **Nitish Kumar (`X-ESTAL AI`)**, built with **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion**.
 
----
-
-## Multi-Page Architecture
-
-| Route | Page | Key Interactive Features |
-| :--- | :--- | :--- |
-| `/` | **Home** | Split hero with embossed X-ESTAL logo badge (3D tilt), live 3-system mini-preview (`OS-CMS`, `Global Alpha`, `Coding Agent`) with animated counters, and 4 tactile Bento portal cards |
-| `/research` | **Research Lab (`OS-CMS`)** | Clickable 4-node architecture flow with right-side Inspector Panel + animated Phase 1 / Phase 2 / Phase 3.5 benchmark charts + CLI repro notes |
-| `/systems` | **Flagship Directory** | Visual overview of Top 3 flagships with mini pipeline thumbnails and key outcome KPIs |
-| `/systems/global-alpha` | **Xestal Global Alpha** | Recruiter / Engineer lens toggle, deterministic vs. model pipeline inspector, Docker run command, live demo CTA |
-| `/systems/ultimate-coding-agent` | **Ultimate Coding Agent** | 10-node LangGraph case study, Docker Hub (`140` pulls), `_clean_env` + AST safety boundary breakdown |
-| `/systems/enterprise-rag` | **Enterprise RAG Engine** | 50/50 BM25 + Chroma MMR case study, `95.8%` retrieval hit rate (`46/48`), honest `28 gen / 2 ret` split |
-| `/vault` | **Systems Vault** | Category pills (`All`, `Agentic AI`, `Quant & Finance`, `Deep Learning`) + live search + **Slide-Over Quick-Inspect Drawer** |
-| `/decisions` | **Playbook & Contact** | Expandable `DECISIONS.md` ADR accordions + 1-click Copy Email, Resume PDF download, and verified social links |
+- **Aesthetic:** Atmospheric Midnight Cobalt-Glass (`#0B1120` → `#111A33`) with volumetric Cyan (`#06B6D4`), Emerald (`#10B981`), and Crimson (`#F43F5E`) aurora mesh gradients, subtle cursor-following spotlight, frosted spatial glass, and the custom X-ESTAL holographic core logo (no white box).
+- **Deploy Target:** Static export (`output: "export"`) ready for **Vercel**, **Netlify**, **Cloudflare Pages**, or **GitHub Pages** — Streamlit is strictly used for linking out to the live AI demos.
 
 ---
 
-## Highlights & Endpoints
+## Signature Interactive Features
 
-- **Theme Toggle:** Defaults to **Warm Alabaster Light (`#F7F6F2`)**, with an optional **Slate-Navy (`#0F172A`)** toggle in the navbar.
-- **Command Palette (`Ctrl + K` / `Cmd + K`):** Frosted-glass quick launcher for all pages, case studies, lens/theme toggles, copy actions, and resume download.
-- **Custom X-ESTAL Brand Assets:** Integrated from `assets/xestal-logo.png` (optimized into `xestal-logo-badge.png`, `xestal-favicon.png`, and `assets/og-preview.png`).
-- **Machine-Readable `/llms.txt`:** Pure 7-bit ASCII summary at [llms.txt](llms.txt), `public/llms.txt`, `/app/static/llms.txt`, `/?llms=1`, and in-app modal viewer.
-- **Dual Deployment Ready:**
-  - **Streamlit Community Cloud:** `app.py` on branch `main` (zero Node build required).
-  - **Standalone Static Host (Vercel / Netlify / GitHub Pages):** `public/` built by `python scripts/build_static.py` with full `<head>` OpenGraph / Twitter / JSON-LD tags.
+1. **Living Neural Topology Hero (`/`):** Central holographic X-ESTAL core logo with rotating orbital rings, 4 connected satellite nodes (`OS-CMS Research`, `Global Alpha`, `Ultimate Coding Agent`, `Enterprise RAG`) via animated bezier synapses and traveling light-pulse data packets, magnetic pointer parallax, hover illumination + live telemetry card, and a tappable mobile orbital stack.
+2. **Live Agent Execution Trace Simulator (`/`):** "Watch It Think" pipeline simulator across 3 real scenarios (`OS-CMS: Recall Task #15`, `Global Alpha: Route & Analyze RELIANCE.NS`, `Coding Agent: Fix & Verify PR`) highlighting deterministic code vs. model reasoning nodes with simulated latency ticks.
+3. **Spatial Floating Bottom Dock + OS-Aware `Ctrl+K` / `⌘K` Palette:** Frosted-glass bottom navigation dock with Framer Motion `layoutId` active pill across all 5 routes plus global `Recruiter / Engineer Lens` toggle.
 
 ---
 
-## Local Setup & Verification
+## Multi-Page Routes
+
+| Route | Experience |
+| :--- | :--- |
+| `/` | **The Neural Core** — Living Neural Topology Hero + Live Agent Trace Simulator |
+| `/research` | **OS-CMS Continual Learning Lab** — Clickable 4-node architecture explorer + animated Phase 1 / 2 / 3.5 benchmark visualizer |
+| `/systems` | **Flagship Systems** — 3 cinematic 3D-tilt glass showcase cards |
+| `/systems/global-alpha` | **Xestal Global Alpha** — Lens-adaptive case study, interactive pipeline, Docker command, live Streamlit demo |
+| `/systems/ultimate-coding-agent` | **Ultimate Coding Agent** — 10-node LangGraph, AST repair, `_clean_env`, Docker Hub (`140` pulls) |
+| `/systems/enterprise-rag` | **Xestal Enterprise RAG Engine** — 50/50 BM25 + Chroma MMR, `95.8%` recall (`46/48`), honest `28 gen / 2 ret` split |
+| `/vault` | **Interactive Systems Vault** — Filter pills + search + frosted-glass slide-over drawer |
+| `/contact` | **Playbook & Direct Connect** — Expandable `DECISIONS.md` ADRs + Copy Email + Resume PDF + 5 verified social links |
+
+Machine-readable manifest: [`/llms.txt`](public/llms.txt)
+
+---
+
+## Local Development & Build
 
 ```bash
-pip install -r requirements.txt
-python scripts/build_static.py   # Compile public/index.html, llms.txt & static assets
-python tests/test_services.py    # Validate schema, routes, assets, ASCII /llms.txt, SEO
-python tests/test_routes.py      # Verify HTTP 200 across Streamlit routes & static assets
-streamlit run app.py             # Launch locally at http://localhost:8501
+npm install
+npm run dev        # Start dev server at http://localhost:3000
+npm run typecheck  # Verify strict TypeScript
+npm run build      # Static production export -> out/
 ```
 
 ---
 
-## Verified Links
+## Links
 
 - **GitHub:** [github.com/XestalNitish](https://github.com/XestalNitish)
 - **LinkedIn:** [linkedin.com/in/nitish-kumar-ai](https://www.linkedin.com/in/nitish-kumar-ai)

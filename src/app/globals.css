@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --cobalt-deep: #0b1120;
+  --cobalt-mid: #111a33;
+  --glass-bg: rgba(19, 28, 54, 0.55);
+  --glass-strong: rgba(14, 22, 44, 0.78);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-spec: rgba(255, 255, 255, 0.16);
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --crimson: #f43f5e;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+}
+
+html,
+body {
+  background: linear-gradient(155deg, #0b1120 0%, #0e1629 48%, #111a33 100%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .spatial-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-top-color: var(--border-spec);
+    box-shadow: 0 20px 55px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .spatial-glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 28px 80px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .text-gradient-neural {
+    background: linear-gradient(110deg, #f8fafc 0%, #67e8f9 55%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Slow volumetric aurora drifts (GPU-composited transform only) */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.1); }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-5vw, -5vh, 0) scale(0.95); }
+}
+
+@keyframes auroraDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4vw, 6vh, 0) scale(1.08); }
+}
+
+@keyframes orbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.aurora-cyan { animation: auroraDriftA 22s ease-in-out infinite; }
+.aurora-emerald { animation: auroraDriftB 26s ease-in-out infinite; }
+.aurora-crimson { animation: auroraDriftC 30s ease-in-out infinite; }
+.orbit-slow { animation: orbitSlow 34s linear infinite; }
+.orbit-reverse { animation: orbitReverse 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-cyan, .aurora-emerald, .aurora-crimson, .orbit-slow, .orbit-reverse {
+    animation: none !important;
+  }
+}
