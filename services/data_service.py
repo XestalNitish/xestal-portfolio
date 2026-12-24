@@ -1,92 +1,128 @@
 """
 data_service.py
-Provides robust access to local JSON data assets (profile, projects, case studies).
-Calculates category counts dynamically without assuming mutual exclusivity.
+Backwards-compatible access layer over centralized data/portfolio.json
+(with graceful fallback to legacy JSON files if referenced by older helpers).
 """
 
 import json
 import os
-from typing import Dict, List, Any, Optional
+from typing import Any, Dict, List, Optional
+
+from services.portfolio_service import load_portfolio
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 
 def load_json_file(filename: str) -> Any:
-    """Loads a JSON file safely from the data directory."""
     path = os.path.join(DATA_DIR, filename)
     try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    except Exception as e:
-        print(f"Error loading {filename}: {e}")
+    except Exception:
         return [] if "projects" in filename or "case_studies" in filename else {}
 
 
 def get_profile() -> Dict[str, Any]:
-    """Returns developer profile information."""
-    return load_json_file("profile.json")
+    """Returns developer identity normalized from centralized portfolio.json."""
+    p = load_portfolio()
+    ident = p["identity"]
+    links = ident["links"]
+    return {
+        "name": ident["name"],
+        "brand": ident["brand"],
+        "github_username": "XestalNitish",
+        "github_url": links["github"],
+        "linkedin_url": links["linkedin"],
+        "streamlit_url": links["streamlit"],
+        "docker_url": links["docker"],
+        "instagram_url": links["instagram"],
+        "email": ident["email"],
+        "email_secondary": ident["email_secondary"],
+        "headline": ident["headline"],
+        "bio_short": ident["bio_short"],
+        "bio_full": ident["bio_full"],
+        "location": ident["location"],
+        "status_text": ident["availability"],
+        "resume_available": True,
+        "resume_file": ident["resume"]["file_name"],
+        "resume_path": ident["resume"]["asset_path"],
+    }
 
 
 def get_all_projects() -> List[Dict[str, Any]]:
-    """Returns all verified project entries."""
-    return load_json_file("projects.json")
+    """Returns unified project list (research + flagships + vault)."""
+    p = load_portfolio()
+    items: List[Dict[str, Any]] = []
+    r = p["research"]
+    items.append({
+        "id": r["id"],
+        "name": r["title"],
+        "flagship": True,
+        "category": ["Research", "Continual Learning"],
+        "repo_url": r["repo_url"],
+        "live_demo_url": None,
+        "description": r["summary"],
+        "tech_stack": ["Spark-X2.6-4B", "llama.cpp", "Dual-State OS-CMS", "SHA-256"],
+    })
+    for f in p["flagships"]:
+        items.append({
+            "id": f["id"],
+            "name": f["name"],
+            "flagship": True,
+            "category": ["Flagship", "Agentic AI"],
+            "repo_url": f["github_url"],
+            "live_demo_url": f.get("live_demo_url"),
+            "description": f["recruiter_summary"],
+            "tech_stack": f["stack"],
+        })
+    for v in p["vault"]:
+        items.append({
+            "id": v["id"],
+            "name": v["name"],
+            "flagship": False,
+            "category": [v["category"]],
+            "repo_url": v["github_url"],
+            "live_demo_url": v.get("demo_url"),
+            "description": v["description"],
+            "tech_stack": v["stack"],
+        })
+    return items
 
 
 def get_project_by_id(project_id: str) -> Optional[Dict[str, Any]]:
-    """Retrieves a single project by its unique ID."""
-    projects = get_all_projects()
-    for proj in projects:
+    for proj in get_all_projects():
         if proj.get("id") == project_id:
             return proj
     return None
 
 
 def get_flagship_projects() -> List[Dict[str, Any]]:
-    """Retrieves projects marked as flagship."""
-    return [p for p in get_all_projects() if p.get("flagship", False)]
+    return load_portfolio()["flagships"]
 
 
 def get_category_counts() -> Dict[str, int]:
-    """
-    Dynamically counts projects per category.
-    Handles multi-category projects properly.
-    """
-    projects = get_all_projects()
-    counts = {"All": len(projects)}
-    for proj in projects:
-        categories = proj.get("category", [])
-        if isinstance(categories, str):
-            categories = [categories]
-        for cat in categories:
-            counts[cat] = counts.get(cat, 0) + 1
+    vault = load_portfolio()["vault"]
+    counts = {"All": len(vault)}
+    for v in vault:
+        cat = v["category"]
+        counts[cat] = counts.get(cat, 0) + 1
     return counts
 
 
 def get_projects_by_category(category: str) -> List[Dict[str, Any]]:
-    """Filters projects by category (case-insensitive), or returns all if 'All'."""
-    projects = get_all_projects()
+    vault = load_portfolio()["vault"]
     if not category or category.strip().lower() == "all":
-        return projects
-    norm_cat = category.strip().lower()
-    filtered = []
-    for proj in projects:
-        categories = proj.get("category", [])
-        if isinstance(categories, str):
-            categories = [categories]
-        if any(c.strip().lower() == norm_cat for c in categories):
-            filtered.append(proj)
-    return filtered
+        return vault
+    norm = category.strip().lower()
+    return [v for v in vault if v["category"].strip().lower() == norm]
 
 
 def get_case_studies() -> List[Dict[str, Any]]:
-    """Returns technical engineering case studies."""
     return load_json_file("case_studies.json")
 
 
 def get_case_study_by_id(case_study_id: str) -> Optional[Dict[str, Any]]:
-    """Retrieves a specific case study by ID."""
-    studies = get_case_studies()
-    for s in studies:
+    for s in get_case_studies():
         if s.get("id") == case_study_id:
             return s
     return None

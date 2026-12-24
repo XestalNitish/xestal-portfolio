@@ -1,72 +1,127 @@
 """
-app.py — X-ESTAL Nitish Personal AI Engineering Portfolio
+app.py — X-ESTAL OS: Interactive AI Systems Control Plane
 =========================================================
-Production-quality personal engineering portfolio designed for Nitish Kumar.
-Built for deployment on Streamlit Community Cloud with a custom restrained
-dark editorial aesthetic, URL query-parameter routing, and modular components.
+Streamlit Community Cloud entrypoint for Nitish Kumar (X-ESTAL AI).
+Renders the full-viewport zero-latency X-ESTAL OS frontend (HTML5/CSS3/JS/SVG)
+hydrated directly from centralized data/portfolio.json, while keeping 100%
+Streamlit Cloud compatibility, static /app/static/llms.txt serving, and
+raw ?llms=1 crawler support.
 """
 
-import os
 import urllib.parse
 import streamlit as st
+import streamlit.components.v1 as components
 
-# 1. Page Configuration
+from services.portfolio_service import build_app_html, generate_llms_txt, load_portfolio
+
+# 1. Load metadata & configure Streamlit page
+PORTFOLIO = load_portfolio()
+META = PORTFOLIO["meta"]
+
 st.set_page_config(
-    page_title="X-ESTAL Nitish | AI Engineering Portfolio",
+    page_title=META["title"],
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# 2. Inject Editorial CSS
-def inject_custom_css():
-    css_path = os.path.join(os.path.dirname(__file__), "styles", "editorial.css")
-    if os.path.exists(css_path):
-        with open(css_path, "r", encoding="utf-8") as f:
-            css_content = f.read()
-        st.markdown(f"<style>{css_content}</style>", unsafe_allow_html=True)
+# 2. Machine-readable /llms.txt query fallback (also served statically at /app/static/llms.txt)
+query_llms = st.query_params.get("llms", "")
+query_view = st.query_params.get("view", "")
+if query_llms in ("1", "true", "txt") or query_view in ("llms", "llms.txt"):
+    st.markdown(
+        """<style>
+        html, body, .stApp { background: #09090B; color: #FAFAFA; }
+        #MainMenu, footer, header, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
+        </style>""",
+        unsafe_allow_html=True,
+    )
+    st.code(generate_llms_txt(PORTFOLIO), language="markdown")
+    st.stop()
 
-inject_custom_css()
+# 3. Map URL query params -> initial OS state
+TAB_TO_SECTION = {
+    "home": "top",
+    "research": "research",
+    "os-cms": "research",
+    "systems": "systems",
+    "projects": "systems",
+    "global-alpha": "global-alpha",
+    "coding-agent": "coding-agent",
+    "rag": "rag",
+    "vault": "vault",
+    "decisions": "decisions",
+    "case_studies": "decisions",
+    "skills": "decisions",
+    "about": "contact",
+    "contact": "contact",
+}
 
-# 3. Import View Components & Services
-from components.navigation import render_navigation
-from components.home_view import render_homepage
-from components.projects_view import render_projects_explorer
-from components.project_detail_view import render_project_detail
-from components.case_studies_view import render_case_studies
-from components.skills_view import render_skills
-from components.about_view import render_about
-from components.contact_view import render_contact
+raw_tab = st.query_params.get("section", st.query_params.get("tab", ""))
+tab_key = urllib.parse.unquote_plus(raw_tab).strip().lower() if raw_tab else ""
+initial_section = TAB_TO_SECTION.get(tab_key, "")
 
-# 4. Route Handling via st.query_params
-current_tab = st.query_params.get("tab", "home")
-raw_project_id = st.query_params.get("id", st.query_params.get("project", None))
-project_id = urllib.parse.unquote_plus(raw_project_id) if raw_project_id else None
+raw_mode = st.query_params.get("mode", "")
+initial_mode = raw_mode.strip().lower() if raw_mode.strip().lower() in ("recruiter", "engineer") else ""
 
-raw_cat = st.query_params.get("cat", "All")
-selected_cat = urllib.parse.unquote_plus(raw_cat) if raw_cat else "All"
+raw_cat = st.query_params.get("cat", "")
+initial_cat = urllib.parse.unquote_plus(raw_cat).strip() if raw_cat else "All"
 
-# Normalize tab if user opened detail view
-nav_active_tab = "projects" if current_tab == "project_detail" else current_tab
+initial_state = {
+    "section": initial_section,
+    "mode": initial_mode,
+    "cat": initial_cat,
+}
 
-# Render Top Navigation
-render_navigation(active_tab=nav_active_tab)
+# 4. Strip Streamlit chrome & stretch the X-ESTAL OS iframe edge-to-edge (100vw x 100dvh)
+st.markdown(
+    """<style>
+    html, body, .stApp, [data-testid="stAppViewContainer"] {
+        color-scheme: dark !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #09090B !important;
+        overflow: hidden !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+    #MainMenu,
+    header,
+    footer,
+    .stDeployButton,
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="stHeader"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    .block-container,
+    [data-testid="stMainBlockContainer"] {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100vw !important;
+        width: 100vw !important;
+    }
+    .stApp iframe {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 999999 !important;
+        background: #09090B !important;
+    }
+    </style>""",
+    unsafe_allow_html=True,
+)
 
-# View Dispatcher
-if current_tab == "home":
-    render_homepage()
-elif current_tab == "projects":
-    render_projects_explorer(selected_category=selected_cat)
-elif current_tab == "project_detail":
-    render_project_detail(project_id=project_id)
-elif current_tab == "case_studies":
-    render_case_studies()
-elif current_tab == "skills":
-    render_skills()
-elif current_tab == "about":
-    render_about()
-elif current_tab == "contact":
-    render_contact()
-else:
-    # Graceful fallback to homepage
-    render_homepage()
+# 5. Render self-contained interactive X-ESTAL OS control plane
+app_html = build_app_html(initial_state=initial_state, include_resume_b64=True)
+components.html(app_html, height=900, scrolling=True)

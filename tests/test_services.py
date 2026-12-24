@@ -1,183 +1,157 @@
 """
 test_services.py
-Automated validation of data loading, dynamic category counts,
-flagship dossiers, query parameter routing logic, resume PDF integration,
-and verified live demo links.
+Automated validation for X-ESTAL OS:
+- Centralized data/portfolio.json schema & identity/links
+- OS-CMS research metrics (Phases 1-3.5)
+- Top 3 flagship production systems & verified URLs/Docker commands
+- Systems Vault 6 projects & category counts
+- Engineering Decisions (DECISIONS.md + JSON sync)
+- /llms.txt endpoints (root, public, static)
+- Standalone public/index.html SEO / OpenGraph metadata
+- Real PDF resume asset (Nitish_Kumar_CV.pdf)
+- Backwards-compatible data_service helpers
 """
 
 import os
 import sys
-import urllib.parse
-import html
 from pathlib import Path
 
-# Ensure workspace root is in path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
-from services.data_service import (
-    get_profile,
-    get_all_projects,
-    get_project_by_id,
-    get_flagship_projects,
-    get_category_counts,
-    get_projects_by_category,
-    get_case_studies,
-    get_case_study_by_id,
-)
-from services.dossier_service import get_flagship_dossier
-from services.resume_service import (
-    is_resume_available,
-    get_resume_bytes,
-    get_resume_data_url,
-    RESUME_PATH,
-)
+from services.portfolio_service import build_app_html, generate_llms_txt, load_portfolio
+from services.data_service import get_profile, get_category_counts, get_projects_by_category
+from services.resume_service import is_resume_available, get_resume_bytes
 
 
-def test_profile():
-    profile = get_profile()
-    assert profile["name"] == "Nitish Kumar", "Profile name mismatch"
-    assert profile["github_username"] == "XestalNitish", "GitHub username mismatch"
-    assert "github.com/XestalNitish" in profile["github_url"]
-    assert profile["email"] == "nkumar22573@gmail.com", f"Primary email mismatch: {profile.get('email')}"
-    assert profile["email_secondary"] == "estalnitish@gmail.com", f"Secondary email mismatch: {profile.get('email_secondary')}"
-    assert "linkedin.com/in/nitish-kumar-ai" in profile["linkedin_url"], f"LinkedIn URL mismatch: {profile.get('linkedin_url')}"
-    print("✓ Profile contact data validated successfully")
+def test_identity_and_links():
+    data = load_portfolio()
+    ident = data["identity"]
+    links = ident["links"]
+    assert ident["name"] == "Nitish Kumar"
+    assert ident["brand"] == "X-ESTAL AI"
+    assert ident["email"] == "nkumar22573@gmail.com"
+    assert ident["email_secondary"] == "estalnitish@gmail.com"
+    assert links["github"] == "https://github.com/XestalNitish"
+    assert links["linkedin"] == "https://www.linkedin.com/in/nitish-kumar-ai"
+    assert links["streamlit"] == "https://share.streamlit.io/user/xestalnitish"
+    assert links["docker"] == "https://hub.docker.com/u/xestalnitish"
+    assert links["instagram"] == "https://www.instagram.com/x_estal_nitish"
+    print("✓ Identity and all 5 verified external links validated")
 
 
-def test_projects_inventory():
-    projects = get_all_projects()
-    assert len(projects) == 10, f"Expected 10 verified projects, got {len(projects)}"
-
-    # Check required fields
-    required_fields = [
-        "id", "name", "repo_url", "description", "problem_statement",
-        "actual_features", "tech_stack", "status", "category",
-        "evidence_references", "known_limitations"
-    ]
-    for p in projects:
-        for field in required_fields:
-            assert field in p, f"Project {p.get('id')} missing required field: {field}"
-            assert p[field] is not None, f"Project {p.get('id')} field {field} is None"
-
-    print("✓ All 10 projects contain all 11 required schema fields")
+def test_research_spotlight():
+    r = load_portfolio()["research"]
+    assert r["badge"] == "ORIGINAL RESEARCH"
+    assert r["title"] == "OS-CMS Continual Learning"
+    assert r["repo_url"] == "https://github.com/XestalNitish/os-cms-continual-learning"
+    for tab_key in ("problem", "architecture", "benchmarks", "code"):
+        assert tab_key in r["tabs"], f"Missing research tab: {tab_key}"
+    joined = str(r)
+    for metric in ("99.33%", "97.33%", "100.00%", "0.00%"):
+        assert metric in joined, f"Missing OS-CMS benchmark metric: {metric}"
+    print("✓ OS-CMS Continual Learning research tabs and Phases 1–3.5 metrics validated")
 
 
-def test_flagship_projects():
-    flagships = get_flagship_projects()
-    assert len(flagships) == 3, f"Expected 3 flagship projects, got {len(flagships)}"
-    flagship_ids = [p["id"] for p in flagships]
-    assert "ultimate-coding-agent" in flagship_ids
-    assert "xestal-enterprise-rag-engine" in flagship_ids
-    assert "xestal-research-agent" in flagship_ids
+def test_flagships():
+    flagships = load_portfolio()["flagships"]
+    assert len(flagships) == 3
+    ids = [f["id"] for f in flagships]
+    assert ids == ["global-alpha", "coding-agent", "rag"]
 
-    # Verify live demo URLs
-    uca = get_project_by_id("ultimate-coding-agent")
-    assert uca["live_demo_url"] == "https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app"
+    ga = flagships[0]
+    assert ga["live_demo_url"] == "https://xestal-global-alpha.streamlit.app"
+    assert ga["github_url"] == "https://github.com/XestalNitish/xestal-global-alpha"
 
-    rag = get_project_by_id("xestal-enterprise-rag-engine")
-    assert rag["live_demo_url"] == "https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app"
+    uca = flagships[1]
+    assert "ultimate_coding_agent" in (uca.get("docker_image") or "")
 
-    res = get_project_by_id("xestal-research-agent")
-    assert res["live_demo_url"] == "https://xestal-research-agent-by-x-estal-nitish.streamlit.app/"
+    rag = flagships[2]
+    assert "95.8%" in str(rag["metrics"])
+    assert "5/5" in str(rag["metrics"])
 
-    print("✓ Three flagship projects validated with verified live demo URLs")
-
-
-def test_flagship_dossiers():
-    for f_id in ["ultimate-coding-agent", "xestal-enterprise-rag-engine", "xestal-research-agent"]:
-        dossier = get_flagship_dossier(f_id)
-        assert dossier is not None, f"Dossier missing for {f_id}"
-        assert dossier["live_demo_url"] is not None, f"Live demo missing in dossier for {f_id}"
-        # Verify 15 parts
-        expected_keys = [
-            "p1_overview", "p2_problem", "p3_design_goals", "p4_architecture_svg",
-            "p5_workflow", "p6_technology_choices", "p7_implementation",
-            "p8_engineering_challenges", "p9_failure_handling", "p10_evaluation",
-            "p11_results", "p12_limitations", "p13_future_improvements",
-            "p14_source_code", "p15_live_demo"
-        ]
-        for key in expected_keys:
-            assert key in dossier, f"Dossier {f_id} missing 15-part key: {key}"
-    print("✓ Comprehensive 15-part engineering dossiers validated for all flagship projects")
+    for f in flagships:
+        for req in ("overview", "architecture_summary", "metrics", "stack", "failure_modes", "tradeoffs", "docker_cmd"):
+            assert f.get(req), f"Flagship {f['id']} missing {req}"
+    print("✓ Top 3 Flagship Production Systems validated (overview, arch, metrics, Docker, tradeoffs)")
 
 
-def test_resume_integration():
-    assert is_resume_available(), "Resume PDF file is missing from assets/"
-    data = get_resume_bytes()
-    assert data is not None, "Resume bytes could not be read"
-    assert len(data) > 100000, f"Resume size suspiciously small: {len(data)} bytes"
-    assert data.startswith(b"%PDF"), "Resume file does not have valid PDF header"
-    data_url = get_resume_data_url()
-    assert data_url is not None and data_url.startswith("data:application/pdf;base64,")
-    print("✓ Real PDF resume integration validated successfully (177 KB valid PDF)")
-
-
-def test_category_counts():
+def test_vault_and_filters():
+    data = load_portfolio()
+    vault = data["vault"]
+    assert len(vault) == 6
+    expected_names = {
+        "hengseng-sentiment-agent",
+        "xestal-research-agent",
+        "invoice-processing-agent",
+        "code-dev-agent",
+        "Brain Tumor Classifier",
+        "Bitcoin Close Price Predictor",
+    }
+    assert {v["name"] for v in vault} == expected_names
     counts = get_category_counts()
-    print("Dynamic Category Counts:", counts)
-    assert counts["All"] == 10
-    assert counts.get("Agentic AI", 0) == 5
-    assert counts.get("RAG & Retrieval", 0) == 2
-    assert counts.get("Developer Tools", 0) == 6
-    assert counts.get("Machine Learning", 0) == 3
-    assert counts.get("Computer Vision", 0) == 1
-    print("✓ Dynamic category counting functions correctly")
+    assert counts == {"All": 6, "Quant & Finance": 2, "Agentic AI": 3, "Deep Learning": 1}, f"Unexpected counts: {counts}"
+    assert len(get_projects_by_category("Quant & Finance")) == 2
+    assert len(get_projects_by_category("Agentic AI")) == 3
+    assert len(get_projects_by_category("Deep Learning")) == 1
+    assert len(get_projects_by_category("All")) == 6
+    print(f"✓ Systems Vault validated with dynamic counts: {counts}")
 
 
-def test_category_filtering_and_encoding():
-    rag_projects = get_projects_by_category("RAG & Retrieval")
-    assert len(rag_projects) == 2, f"Expected 2 RAG projects, got {len(rag_projects)}"
-    rag_names = [p["name"] for p in rag_projects]
-    assert "Ultimate Coding Agent" in rag_names
-    assert "X-Estal Enterprise Hybrid RAG Engine" in rag_names
+def test_decisions_and_resume():
+    decisions = load_portfolio()["decisions"]
+    assert len(decisions) == 3
+    decisions_md = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
+    for adr in ("ADR-01", "ADR-02", "ADR-03"):
+        assert adr in decisions_md, f"DECISIONS.md missing {adr}"
 
-    agentic_projects = get_projects_by_category("Agentic AI")
-    assert len(agentic_projects) == 5, f"Expected 5 Agentic AI projects, got {len(agentic_projects)}"
-
-    all_projects = get_projects_by_category("All")
-    assert len(all_projects) == 10, f"Expected 10 projects for All, got {len(all_projects)}"
-
-    cat_name = "RAG & Retrieval"
-    encoded_cat = urllib.parse.quote(cat_name, safe="")
-    assert encoded_cat == "RAG%20%26%20Retrieval"
-
-    raw_query = f"?tab=projects&cat={encoded_cat}"
-    escaped_href = html.escape(raw_query)
-    assert escaped_href == "?tab=projects&amp;cat=RAG%20%26%20Retrieval"
-
-    parsed = urllib.parse.parse_qs(raw_query.lstrip("?"))
-    decoded_val = parsed["cat"][0]
-    assert decoded_val == "RAG & Retrieval"
-
-    print("✓ Category URL encoding, HTML attribute escaping, and filtering verified successfully")
+    assert is_resume_available(), "assets/Nitish_Kumar_CV.pdf missing"
+    pdf = get_resume_bytes()
+    assert pdf is not None and len(pdf) > 100000 and pdf.startswith(b"%PDF")
+    print(f"✓ DECISIONS.md (3 ADRs) & real resume PDF ({len(pdf):,} bytes) validated")
 
 
-def test_case_studies():
-    studies = get_case_studies()
-    assert len(studies) == 3, f"Expected 3 case studies, got {len(studies)}"
-    rag_study = get_case_study_by_id("rag-benchmark-failure-attribution")
-    assert rag_study is not None
-    m = rag_study["benchmark_metrics"]
-    assert m["retrieval_hit_rate"] == "46/48 (95.8%)"
-    assert m["failure_causes"]["generation_failures"] == 28
-    assert m["failure_causes"]["retrieval_misses"] == 2
-    print("✓ Case studies and benchmark integrity data verified")
+def test_llms_and_static_bundle():
+    llms = generate_llms_txt()
+    for token in ("Nitish Kumar", "OS-CMS", "Xestal Global Alpha", "Ultimate Coding Agent", "Enterprise RAG", "99.33%", "100.00%"):
+        assert token in llms, f"llms.txt missing {token}"
+
+    for rel in ("llms.txt", "public/llms.txt", "static/llms.txt", "public/index.html", "public/Nitish_Kumar_CV.pdf", "static/Nitish_Kumar_CV.pdf"):
+        p = ROOT / rel
+        assert p.exists() and p.stat().st_size > 0, f"Missing built artifact: {rel}"
+
+    built = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+    for tag in (
+        'property="og:title"',
+        'property="og:description"',
+        'property="og:image"',
+        'name="twitter:card"',
+        'application/ld+json',
+        "window.__XESTAL_DATA__",
+        "window.__XESTAL_LLMS_TXT__",
+        "Ctrl+K",
+        "ask-xestal",
+    ):
+        assert tag in built, f"public/index.html missing {tag}"
+    assert "__SEO_TITLE__" not in built and "__INLINE_JS__" not in built, "Unreplaced template tokens remain!"
+    assert "</script>" not in built.split("window.__XESTAL_DATA__ = ")[1].split("window.__XESTAL_LLMS_TXT__")[0]
+    print(f"✓ /llms.txt endpoints & public/index.html ({len(built):,} bytes) SEO/OG bundle validated")
 
 
-def test_invalid_project_id():
-    p = get_project_by_id("non-existent-project-xyz")
-    assert p is None, "Expected None for non-existent project"
-    print("✓ Invalid project ID returns None gracefully")
+def test_backwards_compat():
+    profile = get_profile()
+    assert profile["email"] == "nkumar22573@gmail.com"
+    html_doc = build_app_html(initial_state={"mode": "engineer", "section": "research"}, include_resume_b64=False)
+    assert '"mode": "engineer"' in html_doc
+    print("✓ Backwards-compatible data_service & deep-link state injection validated")
 
 
 if __name__ == "__main__":
-    test_profile()
-    test_projects_inventory()
-    test_flagship_projects()
-    test_flagship_dossiers()
-    test_resume_integration()
-    test_category_counts()
-    test_category_filtering_and_encoding()
-    test_case_studies()
-    test_invalid_project_id()
-    print("\nALL AUTOMATED TESTS PASSED SUCCESSFULLY!")
+    test_identity_and_links()
+    test_research_spotlight()
+    test_flagships()
+    test_vault_and_filters()
+    test_decisions_and_resume()
+    test_llms_and_static_bundle()
+    test_backwards_compat()
+    print("\nALL X-ESTAL OS SERVICE & BUILD TESTS PASSED!")

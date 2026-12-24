@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "site_name": "X-ESTAL OS",
+    "title": "X-ESTAL OS — Nitish Kumar | AI & Agentic Systems Engineer",
+    "description": "Interactive dark-mode AI Systems Control Plane for Nitish Kumar (X-ESTAL AI): OS-CMS continual learning research (0.00% forgetting), Xestal Global Alpha, Ultimate Coding Agent, Enterprise Hybrid RAG, Docker deployments, and engineering decisions.",
+    "url": "https://xestal-nitish-portfolio.streamlit.app",
+    "og_image": "https://raw.githubusercontent.com/XestalNitish/xestal-portfolio/main/assets/og-preview.png",
+    "updated": "2026-12-24",
+    "version": "v2.4.0-os"
+  },
+  "identity": {
+    "name": "Nitish Kumar",
+    "brand": "X-ESTAL AI",
+    "os_label": "X-ESTAL OS",
+    "role": "AI & Agentic Systems Engineer",
+    "headline": "AI & Agentic Systems Engineer — Multi-Agent Workflows, Continual Learning Research & Production Deployments.",
+    "subheadline": "Building deterministic, verifiable AI systems: frozen-backbone continual learning, multi-market quantitative analytics, self-healing coding agents, and hybrid retrieval engines.",
+    "availability": "OPEN TO AI ENGINEER INTERNSHIPS & ENTRY-LEVEL ROLES",
+    "location": "Patna / Darbhanga, Bihar, India",
+    "email": "nkumar22573@gmail.com",
+    "email_secondary": "estalnitish@gmail.com",
+    "bio_short": "Aspiring AI & Agentic Systems Engineer from India building under X-ESTAL AI. Focused on LangGraph multi-agent orchestration, zero-forgetting continual learning (OS-CMS), leak-free quantitative pipelines, hybrid RAG evaluation, and Dockerized deployments.",
+    "bio_full": "I'm Nitish Kumar, an AI & Agentic Systems Engineer from India building and researching intelligent systems under X-ESTAL AI. I am at the beginning of my professional career and actively seeking AI Engineer, Agentic AI, LLM Systems, and Python internships or entry-level roles. Most of what I know comes from designing, benchmarking, breaking, and hardening real systems—from deterministic log verification and hybrid RAG evaluation to multi-agent coding studios and original continual learning research (OS-CMS).",
+    "resume": {
+      "file_name": "Nitish_Kumar_CV.pdf",
+      "asset_path": "assets/Nitish_Kumar_CV.pdf",
+      "static_url": "/app/static/Nitish_Kumar_CV.pdf",
+      "pages": 2,
+      "size_label": "177 KB"
+    },
+    "links": {
+      "github": "https://github.com/XestalNitish",
+      "linkedin": "https://www.linkedin.com/in/nitish-kumar-ai",
+      "streamlit": "https://share.streamlit.io/user/xestalnitish",
+      "docker": "https://hub.docker.com/u/xestalnitish",
+      "instagram": "https://www.instagram.com/x_estal_nitish"
+    }
+  },
+  "telemetry_strip": [
+    { "label": "RESEARCH", "value": "0.00% Forgetting", "detail": "OS-CMS Phases 1–3.5" },
+    { "label": "DEPLOYED", "value": "6 Live Apps", "detail": "Streamlit + Docker Hub" },
+    { "label": "DOCKER PULLS", "value": "222+ Pulls", "detail": "2 verified public images" },
+    { "label": "RAG RECALL", "value": "95.8% Hit Rate", "detail": "46/48 arXiv benchmark" }
+  ],
+  "terminal": {
+    "prompt": "visitor@x-estal-os:~$",
+    "welcome": [
+      "X-ESTAL OS v2.4.0 — AI Systems Control Plane [ONLINE]",
+      "Identity: Nitish Kumar (X-ESTAL AI) · Zero-latency local runtime (no API keys)",
+      "Click a command chip below or type `help` to inspect research, systems, and stack."
+    ],
+    "chips": [
+      { "label": "> explain --project global-alpha", "cmd": "explain --project global-alpha" },
+      { "label": "> read --research os-cms", "cmd": "read --research os-cms" },
+      { "label": "> stack --production", "cmd": "stack --production" },
+      { "label": "> hire --nitish", "cmd": "hire --nitish" }
+    ]
+  },
+  "research": {
+    "id": "os-cms",
+    "badge": "ORIGINAL RESEARCH",
+    "status": "PHASES 1–3.5 VERIFIED",
+    "title": "OS-CMS Continual Learning",
+    "subtitle": "Orthogonal Sparse Continuum Memory System on Frozen Spark-X2.6-4B",
+    "repo_url": "https://github.com/XestalNitish/os-cms-continual-learning",
+    "summary": "Zero-forgetting continual learning framework running on a frozen base model (Spark-X2.6-4B) without modifying base weights.",
+    "recruiter_impact": "Solves catastrophic forgetting in sequential LLM adaptation on consumer CPU hardware (4.4 GB RAM). Achieves up to 100.00% zero-prompt-token accuracy with 0.00% forgetting across Phases 1–3.5.",
+    "headline_metrics": [
+      { "value": "99.33%", "label": "Phase 1 Acc (3-Seed)", "sub": "0.00% forgetting · 25 classes" },
+      { "value": "97.33%", "label": "Phase 2 Gen Acc", "sub": "100.00% 15-task overlap routing" },
+      { "value": "100.00%", "label": "Phase 3.5 Zero-Token", "sub": "0 extra prompt tokens · 0.00% forget" }
+    ],
+    "tabs": {
+      "problem": {
+        "title": "Catastrophic Forgetting in Sequential LLM Adaptation",
+        "body": "When LLMs adapt sequentially to new proprietary APIs, runbooks, or domain schemas using Naive SeqLoRA or Elastic Weight Consolidation (EWC), gradient updates overwrite earlier representations. On consumer hardware (Intel i5-10400, 15.87 GB RAM, GT 710 2 GB), full retraining is infeasible and long flat-prompt stuffing balloons token cost.",
+        "comparison": [
+          { "method": "Zero-Shot Base (Spark-X2.6-4B)", "phase1": "66.67%", "forgetting": "—", "tokens": "0", "note": "No task memory; T1=20%, T4=16.67%" },
+          { "method": "Naive SeqLoRA (Task-Free)", "phase1": "18.89%", "forgetting": "98.89%", "tokens": "0", "note": "Severe Task 0 collapse (0.00% retained)" },
+          { "method": "EWC (Fisher, λ=5000)", "phase1": "26.67%", "forgetting": "89.45%", "tokens": "0", "note": "Insufficient protection across 5 tasks" },
+          { "method": "OS-CMS (Task-Free, Ours)", "phase1": "99.33%", "forgetting": "0.00%", "tokens": "0*", "note": "100.00% T0 retention · 3/3 seeds PASS", "highlight": true }
+        ],
+        "caveat": "*Phase 1 evaluates sparse memory heads on frozen mean-pooled embeddings (0.139 ms head infer; ~850 ms end-to-end CPU embedding extraction). Phase 3.5 achieves 0 extra prompt tokens for full generative sequences."
+      },
+      "architecture": {
+        "title": "Frozen Backbone + Dual-State (h_t, h_mean) + SHA-256 Bank Freezing",
+        "body": "Single-server llama.cpp runtime (--pooling none --embd-normalize -1) extracts both the live step hidden state h_t and mean-pooled prompt state h_mean (dim 2560) in one pass over frozen Spark-X2.6-4B-Q4_K_M.gguf (2.44 GiB, 0% base weight drift).",
+        "equation": "z_t = normalize([normalize(h_t - h_μ_k), 4.0 · normalize(h_mean - m_μ_k)])",
+        "components": [
+          {
+            "name": "01 // Frozen Slow Core",
+            "desc": "Read-only Spark-X2.6-4B (GGUF Q4_K_M, Track B) or BF16 safetensors (Track A). Eliminates base drift permanently."
+          },
+          {
+            "name": "02 // Dual-State Readout",
+            "desc": "Combines step-level h_t with prompt-level h_mean, step-factored B_pos[s], and h_t swap regularization (ht_swap_p=0.50) to fix </think> & post-hyphen collapse."
+          },
+          {
+            "name": "03 // Orthogonal Low-Rank Banks",
+            "desc": "Per-task rank-32 residual banks (A_k, max_frob <= 2.8e-7) trained strictly per task with contrastive/orthogonal separation."
+          },
+          {
+            "name": "04 // SHA-256 Bank Freezing + OOD Gate",
+            "desc": "verify_all_frozen_banks() enforces byte-identical immutability post-task. OOD Base-Passthrough sets logit_bias=None so raw base model runs untouched."
+          }
+        ],
+        "diagram_svg_id": "oscms"
+      },
+      "benchmarks": {
+        "title": "Verified Benchmarks (Phases 1–3.5, Seeds [42, 123, 999])",
+        "phases": [
+          {
+            "phase": "Phase 1",
+            "name": "Task-Free Sparse Memory Classification",
+            "dataset": "5 sequential tasks × 5 classes = 25 unified classes (250 train / 150 test, 0 overlap)",
+            "highlights": [
+              "99.33% +/- 0.00% mean accuracy (+80.44 pp vs Naive SeqLoRA, +72.66 pp vs EWC, +32.66 pp vs Zero-Shot)",
+              "0.00% +/- 0.00% forgetting across T0–T3 · +0.00% BWT · 100.00% Task 0 retention",
+              "Mean-pooling swap lifted Task 3 (66.7% → 100.0%) and Task 4 (63.3% → 100.0%)",
+              "Peak RAM: 4,189 MB on CPU · Head latency: 0.139 ms/sample"
+            ]
+          },
+          {
+            "phase": "Phase 2",
+            "name": "Gen-OS-CMS & 15-Task Overlap Stress Test",
+            "dataset": "5-task free-form gen + 15 sequential tasks w/ 5 overlapping domain pairs (3 seeds)",
+            "highlights": [
+              "97.33% generative accuracy (vs 21.33% Zero-Shot, 88.00% Flat Prompt Stuffing)",
+              "100.00% all-15 task overlap routing (+6.25 pp on Payment API v1 vs v2, 0 intra-pair errors/seed)",
+              "+168.0 prompt tokens = 4.48% of flat stuffing (+3,748 tokens) · 0.00% forgetting",
+              "Live smoke test taught ZephyrGraph v5 SDK with exact AST-verified call & 0.0 deltas on T0–T4"
+            ]
+          },
+          {
+            "phase": "Phase 3.5",
+            "name": "Dual-State Weight-OS-CMS (Zero Prompt Tokens)",
+            "dataset": "4-task sequential eval (Base QA/Python + runbooks, custom SDK calls, policy codes)",
+            "highlights": [
+              "100.00% accuracy across T0–T3 (T0=100%, T1=100%, T2=100%, T3=100%) with 0 extra prompt tokens",
+              "0.00% forgetting · 100.00% T0 retention · 100.00% OOD Base-Passthrough",
+              "+75.00 pp vs fair Naive Shared Sequential (25.00%, 94.44% forgetting) · +100.00 pp vs Zero-Shot T1–T3",
+              "Upgraded from Phase 3 h_t-only (75.00%) by adding h_mean + B_pos + ht_swap · Peak RAM: 4,401.6 MB"
+            ]
+          }
+        ]
+      },
+      "code": {
+        "title": "Reproducibility & Track Selection",
+        "repo_url": "https://github.com/XestalNitish/os-cms-continual-learning",
+        "commands": "# Phase 1: Hardware check, download, 3-seed benchmark & CLI\n.venv\\Scripts\\python.exe download_model.py\n.venv\\Scripts\\python.exe train_continual.py\n.venv\\Scripts\\python.exe eval_benchmark.py\n\n# Phase 2: Generative OS-CMS & 15-task overlap stress test\n.venv\\Scripts\\python.exe benchmark_generative.py\n.venv\\Scripts\\python.exe stress_test_overlap.py\n\n# Phase 3.5: Zero-prompt-token Weight-OS-CMS\n.venv\\Scripts\\python.exe benchmark_weight_cl.py\n.venv\\Scripts\\python.exe generate_charts.py",
+        "notes": [
+          "Hardware Auto-Detection: Automatically selected Track B (bartowski/Spark-X2.6-4B-GGUF Q4_K_M, 2.44 GiB) on i5-10400 + GT 710.",
+          "Windows AVX2 Fix: Uses official ggml-org/llama.cpp b13640 binary (dynamic ggml-cpu-haswell.dll) to avoid 0xc000001d illegal instruction crashes on Comet Lake.",
+          "Track A Ready: Full BF16 GPU launcher (run_spark4b_track_a.py) included for VRAM >= 6 GB / Free RAM >= 10 GB; not yet benchmarked on GPU hardware.",
+          "Honest Boundary: Controlled benchmark suites validate zero forgetting across tested tasks; scaling to thousands of open-domain tasks requires hierarchical router stress testing."
+        ]
+      }
+    }
+  },
+  "flagships": [
+    {
+      "id": "global-alpha",
+      "rank": "01",
+      "badge": "LEAD FLAGSHIP · LIVE PRODUCTION",
+      "name": "Xestal Global Alpha",
+      "tagline": "Global multi-market AI analytics engine (India, US, ETFs, Crypto) with leak-free n+1 forecasting.",
+      "recruiter_summary": "Live free-first ($0 mandatory APIs) global market analytics app covering NSE India, NASDAQ/NYSE, HKEX, KRX, ETFs, and Crypto. Ships with Streamlit Cloud, Docker Hub (82 pulls), and a FastAPI institutional terminal.",
+      "status": "LIVE",
+      "live_demo_url": "https://xestal-global-alpha.streamlit.app",
+      "github_url": "https://github.com/XestalNitish/xestal-global-alpha",
+      "docker_url": "https://hub.docker.com/r/xestalnitish/xestal-global-alpha",
+      "docker_image": "xestalnitish/xestal-global-alpha:latest",
+      "docker_cmd": "docker run --rm -p 8501:8501 --env-file .env \\\n  -v \"${PWD}/data:/app/data\" -v \"${PWD}/reports:/app/reports\" \\\n  xestalnitish/xestal-global-alpha:latest",
+      "links": [
+        { "label": "Launch Live Demo", "url": "https://xestal-global-alpha.streamlit.app", "kind": "primary" },
+        { "label": "GitHub", "url": "https://github.com/XestalNitish/xestal-global-alpha", "kind": "secondary" },
+        { "label": "Docker Hub", "url": "https://hub.docker.com/r/xestalnitish/xestal-global-alpha", "kind": "secondary" }
+      ],
+      "overview": [
+        "Dynamic multi-exchange routing covering India (NSE ^NSEI), US (^GSPC), Hong Kong (^HSI), Korea (^KS11), Japan (^N225), Europe (^FTSE/^GDAXI), ETFs, and Crypto with native currency & benchmark pairing.",
+        "Outputs strictly OOS-gated one-word verdict (BUY / SELL / WAIT), expected point move, and ±1σ OOS RMSE uncertainty band—explicitly labeled as uncertainty, never guaranteed return.",
+        "100% free-first default mode ($0 / ₹0, zero keys): yfinance, Yahoo/Google News RSS, SEC EDGAR, HKEXnews RSS, and Cointelegraph RSS, plus optional Apify/Exa social plugins.",
+        "Dual UI entrypoints: lean Streamlit Cloud / Docker app (app.py) and local FastAPI institutional terminal (main.py --serve --port 8000)."
+      ],
+      "architecture_summary": "Exchange Resolver → Multi-Source News/RSS/Filing Collector → Multilingual Sentiment Pipeline → Scale-Free Feature Builder → Purged Walk-Forward CV → OOS-Gated Verdict Engine → Dual UI (Streamlit / FastAPI).",
+      "diagram_svg_id": "global-alpha",
+      "metrics": [
+        { "k": "DOCKER PULLS", "v": "82" },
+        { "k": "DEFAULT API COST", "v": "$0 / ₹0" },
+        { "k": "VALIDATION", "v": "Purged WF-CV" },
+        { "k": "TAGS", "v": "latest, v0.1.0" }
+      ],
+      "stack": ["Python", "Streamlit", "FastAPI", "Docker", "yfinance", "SEC EDGAR / RSS", "Purged Walk-Forward CV", "Apify Actor (Optional)"],
+      "failure_modes": [
+        "Low-edge regimes naturally default to WAIT (Flat / No Trade) when out-of-sample ΔRMSE% vs. naive persistence does not clear the gating threshold.",
+        "Public RSS / yfinance endpoints can throttle or lag; pipeline gracefully caches snapshots and degrades optional social scraping without crashing.",
+        "Optional PyTorch CPU NLP layer is gated behind `--build-arg INSTALL_TORCH=true` to keep the default Docker image lean and cloud-friendly."
+      ],
+      "tradeoffs": "Chose free-first public filings/RSS + strict runtime-only env injection over paid market feeds so any recruiter can run the app immediately without secrets. Analytics are research/educational only—not financial advice."
+    },
+    {
+      "id": "coding-agent",
+      "rank": "02",
+      "badge": "MULTI-AGENT · DOCKER HUB",
+      "name": "Ultimate Coding Agent",
+      "tagline": "Autonomous multi-agent SWE studio with Research, RAG Retriever, Coding, AST Repair & Docker packaging.",
+      "recruiter_summary": "End-to-end multi-agent software engineer built with LangGraph that plans, retrieves context, writes multi-file Python code, security-audits, executes in a sandbox, and self-heals tracebacks. Packaged on Docker Hub (140 pulls) & Streamlit Cloud.",
+      "status": "LIVE + DOCKER",
+      "live_demo_url": "https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app",
+      "github_url": "https://github.com/XestalNitish/ultimate-coding-agent",
+      "docker_url": "https://hub.docker.com/r/xestalnitish/ultimate_coding_agent",
+      "docker_image": "xestalnitish/ultimate_coding_agent:latest",
+      "docker_cmd": "docker pull xestalnitish/ultimate_coding_agent:latest\ndocker run --rm -p 8501:8501 --env-file .env \\\n  xestalnitish/ultimate_coding_agent:latest",
+      "links": [
+        { "label": "Launch Live Demo", "url": "https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app", "kind": "primary" },
+        { "label": "GitHub", "url": "https://github.com/XestalNitish/ultimate-coding-agent", "kind": "secondary" },
+        { "label": "Docker Hub", "url": "https://hub.docker.com/r/xestalnitish/ultimate_coding_agent", "kind": "secondary" }
+      ],
+      "overview": [
+        "Orchestrates dedicated Research, RAG Retriever, and Coding agents inside a cyclic LangGraph StateGraph (analyzer → planner → writer → static_fix → security_check → executor → reviewer → debugger/replan).",
+        "Deterministic AST repair resolves syntax errors, missing __init__.py files, relative imports, and duplicate classes without wasting LLM retry calls.",
+        "Security audit node detects unsafe subprocess patterns and scrubs sensitive environment keys (KEY, TOKEN, SECRET, PASSWORD) before child execution.",
+        "Supports dual local GGUF inference (X-Estal-4B / Spark-X2.6-4B via llama-server) with multi-cloud fallback (Gemini, Groq, OpenAI) and LangSmith tracing."
+      ],
+      "architecture_summary": "Prompt → Research + RAG Retriever → Planner (_toposort deps) → Multi-File Writer → AST Static Fix → Security Audit (_clean_env) → 15s Timeout Subprocess Executor → Reviewer / Self-Heal Loop → LangSmith Trace.",
+      "diagram_svg_id": "coding-agent",
+      "metrics": [
+        { "k": "DOCKER PULLS", "v": "140" },
+        { "k": "GRAPH NODES", "v": "10 Nodes" },
+        { "k": "LOCAL BACKEND", "v": "GGUF / llama" },
+        { "k": "OBSERVABILITY", "v": "LangSmith" }
+      ],
+      "stack": ["Python 3.11", "LangGraph", "LangSmith", "ChromaDB", "BM25", "AST Analysis", "llama-server / GGUF", "Docker", "Streamlit"],
+      "failure_modes": [
+        "4B quantized local models can lose cross-file contract alignment on deeply nested multi-package refactors unless constrained by topological ordering.",
+        "Subprocess sandboxing on local/cloud runners relies on env scrubbing and timeout caps; full untrusted-code isolation requires running inside Docker sidecars.",
+        "Static AST checks catch structural and import bugs deterministically, but dynamic runtime imports and logic bugs still depend on execution tests."
+      ],
+      "tradeoffs": "Offloaded predictable structural fixes to Python's `ast` module and explicit `_toposort` ordering instead of letting the LLM burn retry loops. Keeps agent execution bounded and traceable via LangSmith."
+    },
+    {
+      "id": "rag",
+      "rank": "03",
+      "badge": "BENCHMARKED · HYBRID RAG",
+      "name": "Xestal Enterprise RAG Engine",
+      "tagline": "Multi-tenant hybrid retrieval engine (BM25 + Chroma MMR) with Hinglish normalization & empirical eval harness.",
+      "recruiter_summary": "Grounded document Q&A pipeline combining 50/50 BM25 + ChromaDB MMR vector search with SSRF-hardened readers, workspace isolation, and a 53-question evaluation harness achieving 95.8% retrieval hit rate (46/48) and 5/5 out-of-scope refusals.",
+      "status": "LIVE + BENCHMARKED",
+      "live_demo_url": "https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app",
+      "github_url": "https://github.com/XestalNitish/xestal-enterprise-rag-engine",
+      "docker_url": "https://share.streamlit.io/user/xestalnitish",
+      "docker_image": null,
+      "docker_cmd": "git clone https://github.com/XestalNitish/xestal-enterprise-rag-engine.git\ncd xestal-enterprise-rag-engine && pip install -r requirements.txt\nstreamlit run app.py --server.port 8501",
+      "links": [
+        { "label": "Launch Live Demo", "url": "https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app", "kind": "primary" },
+        { "label": "GitHub", "url": "https://github.com/XestalNitish/xestal-enterprise-rag-engine", "kind": "secondary" },
+        { "label": "Streamlit Hub", "url": "https://share.streamlit.io/user/xestalnitish", "kind": "secondary" }
+      ],
+      "overview": [
+        "50/50 EnsembleRetriever fusing BM25 sparse keyword search (k=12) with ChromaDB MMR dense vectors (BAAI/bge-small-en-v1.5, k=10, fetch_k=35) to retrieve top-6 grounded chunks.",
+        "Hinglish-aware NFKC Unicode normalization + stop-word filtering + multi-tenant workspace_id isolation so corpora never bleed across workspaces.",
+        "Hardened reader (tools/_safe.py) blocks private/loopback/link-local IPs across redirect hops (SSRF defense) and enforces a 25 MB download ceiling.",
+        "Dedicated deterministic `no_answer` node refuses out-of-scope queries without calling the LLM when retrieval context is empty; auto-fallback from Groq/Gemini/OpenAI 429s to local llama-server."
+      ],
+      "architecture_summary": "Docs (PDF/DOCX/Web/YT) → NFKC + Chunk(1000/200) → [Chroma MMR + BM25] → Clean Query → 50/50 Ensemble (top-6) → Optional FlashRank → Gate (empty? no_answer : generate) → Cloud/Local Fallback.",
+      "diagram_svg_id": "rag",
+      "metrics": [
+        { "k": "RETRIEVAL HIT", "v": "95.8% (46/48)" },
+        { "k": "OOS REFUSAL", "v": "100% (5/5)" },
+        { "k": "ERROR SPLIT", "v": "28 gen / 2 ret" },
+        { "k": "CPU LATENCY", "v": "30.8s median" }
+      ],
+      "stack": ["Python 3.10+", "LangGraph", "ChromaDB", "BM25", "bge-small-en-v1.5", "FlashRank (opt)", "llama.cpp", "Streamlit"],
+      "failure_modes": [
+        "Honest eval attribution (arXiv:2610.30074v1, 53 questions): 37.5% keyword-match answerable accuracy (43.4% overall pass, 27.1% false refusals on local CPU).",
+        "28 of 30 failures were generation failures (numeric 15.8%, table 0%), while only 2 were retrieval misses—proving the bottleneck is small local CPU synthesis, not search.",
+        "5/5 out-of-scope refusal is scoped strictly to the 53-question benchmark, NOT a universal guarantee against hallucinations on arbitrary corpora."
+      ],
+      "tradeoffs": "Separating retrieval hit rate from generation accuracy revealed immediately that tuning embeddings further has diminishing returns compared to upgrading the generation model or table-extraction parser."
+    }
+  ],
+  "vault": [
+    {
+      "id": "hengseng-sentiment-agent",
+      "name": "hengseng-sentiment-agent",
+      "category": "Quant & Finance",
+      "badge": "WALK-FORWARD CV",
+      "description": "HKEX/KRX multilingual sentiment & n+1 price prediction pipeline across 10 Asian equities (5 HKEX + 5 KRX) with purged walk-forward validation and Apify cheerio-scraper.",
+      "engineer_note": "Live Apify run X1YHbVFhcM7dpINDw: 80/80 requests succeeded, 0 failed (Naver, Daum, Exa.ai). 9/9 unit tests pass. Honest OOS caveat: 8-day sample edge is too small for significance → defaults to Flat / No Trade.",
+      "stack": ["Python 3.14+", "uv", "Apify", "Exa.ai", "Purged WF-CV", "Multilingual NLP"],
+      "github_url": "https://github.com/XestalNitish/hengseng-sentiment-agent",
+      "demo_url": null
+    },
+    {
+      "id": "xestal-research-agent",
+      "name": "xestal-research-agent",
+      "category": "Agentic AI",
+      "badge": "LIVE ON STREAMLIT",
+      "description": "Autonomous LangGraph research agent that decomposes investigative queries, scrapes live web & academic sources, verifies citations, and exports structured dossiers (MD/PDF/DOCX).",
+      "engineer_note": "Typed WebSearchState separates investigation tools (DuckDuckGo, BS4, PyPDF) from delivery tools (report compilation). Bounded by public search rate limits & paywalls.",
+      "stack": ["LangGraph", "LangChain", "BeautifulSoup4", "DuckDuckGo", "PyPDF", "Streamlit"],
+      "github_url": "https://github.com/XestalNitish/xestal-research-agent",
+      "demo_url": "https://xestal-research-agent-by-x-estal-nitish.streamlit.app/"
+    },
+    {
+      "id": "invoice-processing-agent",
+      "name": "invoice-processing-agent",
+      "category": "Agentic AI",
+      "badge": "DOCKER COMPOSE",
+      "description": "Automated B2B invoice intake & structured extraction pipeline with Pydantic validation, math reconciliation, review UI, and Tally XML / CSV export.",
+      "engineer_note": "Docker Compose stack: PostgreSQL 16 (pgvector) + SQLite auto-fallback + FastAPI backend (:8000) + Streamlit split-screen review UI (:8501) with human-in-the-loop correction logs.",
+      "stack": ["FastAPI", "PostgreSQL / pgvector", "Pydantic", "PDFPlumber", "Docker Compose", "Streamlit"],
+      "github_url": "https://github.com/XestalNitish/invoice-processing-agent",
+      "demo_url": null
+    },
+    {
+      "id": "code-dev-agent",
+      "name": "code-dev-agent",
+      "category": "Agentic AI",
+      "badge": "LIVE ON STREAMLIT",
+      "description": "Cloud autonomous coding workflow assistant with architecture planning, pre-execution safety checks, sandboxed runs, and traceback self-healing.",
+      "engineer_note": "Uses StateGraph cycle dampeners to stop runaway retries and classifies SyntaxError/ImportError/AttributeError automatically. Supports Groq, Gemini, OpenAI & offline mode.",
+      "stack": ["Python", "LangGraph", "AST", "Subprocess Sandbox", "Streamlit"],
+      "github_url": "https://github.com/XestalNitish/code-dev-agent",
+      "demo_url": "https://code-dev-agent-by-x-estal-nitish.streamlit.app"
+    },
+    {
+      "id": "brain-tumor-classifier",
+      "name": "Brain Tumor Classifier",
+      "category": "Deep Learning",
+      "badge": "92.00% TEST ACC",
+      "description": "4-class Brain MRI CNN (Glioma, Meningioma, No Tumor, Pituitary) deployed via TensorFlow + ONNX Runtime (~1.0 MB) achieving 92.00% accuracy across 1,600 MRI test scans.",
+      "engineer_note": "259K total params (258.5K trainable), Conv2D(32→64→128→128) + BatchNorm + GlobalAvgPool. Per-class: Glioma 75.75%, Meningioma 93.75%, No Tumor 99.25%, Pituitary 99.25%. Educational demo only.",
+      "stack": ["TensorFlow / Keras", "ONNX Runtime", "OpenCV", "NumPy", "Streamlit"],
+      "github_url": "https://github.com/XestalNitish/Brain-Tumor-Classifier-by-X-ESTAL-NITISH",
+      "demo_url": "https://brain-tumor-classifier-by-x-estal-nitish.streamlit.app"
+    },
+    {
+      "id": "bitcoin-price-predictor",
+      "name": "Bitcoin Close Price Predictor",
+      "category": "Quant & Finance",
+      "badge": "LIVE ON STREAMLIT",
+      "description": "ANN-based Bitcoin close price modeling app using a 9-layer Sequential neural network with StandardScaler feature/target scaling and real-time inference UI.",
+      "engineer_note": "~48K trainable params on 9 engineered features (OHLCV + hour/day/weekday/month/is_weekend) with joblib scalers. Non-stationary markets: statistical educational model only, not financial advice.",
+      "stack": ["TensorFlow / Keras", "Sequential ANN", "Scikit-Learn", "Pandas", "Streamlit"],
+      "github_url": "https://github.com/XestalNitish/Bit-coin-price-predictor",
+      "demo_url": "https://x-estal-nitish-bit-coin-price-predictor.streamlit.app"
+    }
+  ],
+  "archive_repos": [
+    {
+      "name": "plearun-verified-findings",
+      "category": "Deterministic Pipeline",
+      "note": "5-step offline forensic claim verification across VTT/CSV/JSON logs (utf-8-sig/cp1252/latin1, clock drift alignment, zero LLM calls).",
+      "url": "https://github.com/XestalNitish/plearun-verified-findings"
+    },
+    {
+      "name": "heart_stork_prediction",
+      "category": "Tabular ML",
+      "note": "Imbalanced clinical stroke risk classification pipeline with Scikit-Learn & Streamlit UI.",
+      "url": "https://github.com/XestalNitish/heart_stork_prediction"
+    },
+    {
+      "name": "library-management-system",
+      "category": "Foundations",
+      "note": "First public Python + SQL CRUD repo kept openly as an honest chronological milestone.",
+      "url": "https://github.com/XestalNitish/library-management-system"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "adr-01",
+      "code": "ADR-01",
+      "title": "Why I separate deterministic routing from LLM reasoning in multi-agent systems.",
+      "tag": "AGENT ARCHITECTURE",
+      "summary": "Put explicit LangGraph StateGraphs, AST static analysis, SSRF/path guards, and refusal gates around every LLM call—so models only handle genuine ambiguity.",
+      "body": [
+        "Early prototypes let the LLM choose every tool call, syntax retry, and stopping condition. Models routinely wasted tokens fixing trivial typos or looping endlessly when retrieval returned empty chunks.",
+        "In Ultimate Coding Agent, deterministic Python AST repair fixes syntax issues, missing __init__.py files, relative imports, and duplicate classes with zero LLM retries—while _clean_env strips KEY/TOKEN/SECRET/PASSWORD before subprocess runs.",
+        "In Enterprise RAG Engine, empty retrieval routes directly to a deterministic no_answer node (5/5 out-of-scope refusals on the benchmark), and in Plearun Verified Findings, the entire 5-step log audit runs with zero LLM calls.",
+        "Tradeoff: More upfront schema and graph design, less free-form improvisation—in exchange for reproducible debugging, hard security boundaries, and predictable cost."
+      ],
+      "evidence": "ultimate-coding-agent · xestal-enterprise-rag-engine · plearun-verified-findings"
+    },
+    {
+      "id": "adr-02",
+      "code": "ADR-02",
+      "title": "Why I freeze base weights in OS-CMS instead of relying purely on LoRA fine-tuning.",
+      "tag": "CONTINUAL LEARNING",
+      "summary": "Naive SeqLoRA forgets 98.89% of Task 0 on sequential benchmarks. Freezing Spark-X2.6-4B and isolating orthogonal SHA-256-verified memory banks hits 0.00% forgetting.",
+      "body": [
+        "Shared weight updates cause catastrophic interference across sequential tasks. On consumer hardware (i5-10400 CPU, 15.87 GB RAM, GT 710 2 GB), full retraining is also impractical.",
+        "OS-CMS keeps Spark-X2.6-4B strictly frozen (0% base drift) and stores task plasticity inside isolated orthogonal low-rank banks verified byte-identical via SHA-256 checksums.",
+        "Phase 1 (3 seeds): 99.33% accuracy & 0.00% forgetting (vs. SeqLoRA 18.89% / EWC 26.67%). Phase 2: 97.33% generative accuracy with 4.48% of flat-prompt token cost and 100.00% 15-task overlap routing. Phase 3.5 Dual-State Weight-OS-CMS: 100.00% accuracy with 0 extra prompt tokens and 100.00% OOD base passthrough.",
+        "Tradeoff: Adds per-task bank storage and ~850 ms CPU embedding extraction on Track B in exchange for guaranteed zero cross-task weight drift."
+      ],
+      "evidence": "os-cms-continual-learning (Phases 1–3.5, seeds [42, 123, 999])"
+    },
+    {
+      "id": "adr-03",
+      "code": "ADR-03",
+      "title": "How I handle safe runtime API keys and containerization for public AI demos.",
+      "tag": "DEPLOYMENT & SECURITY",
+      "summary": "Free-first defaults ($0 mandatory keys), runtime-only secret injection (.env / st.secrets), strict .dockerignore hygiene, and lean Docker images.",
+      "body": [
+        "Public AI portfolios fail recruiters in two common ways: leaking secrets in Docker layers/commits, or showing a dead login wall requiring paid API keys.",
+        "Every flagship app defaults to zero-cost operation: Xestal Global Alpha runs in Free News-Only mode ($0 / ₹0 via yfinance, RSS, SEC EDGAR, HKEXnews); Coding Agent and RAG Engine support local GGUF inference with automatic multi-cloud 429 fallback.",
+        "Optional keys are injected exclusively at runtime via `--env-file .env` or Streamlit Cloud Secrets UI—never baked into Dockerfiles, code, or commits. `.env`, `.streamlit/secrets.toml`, and runtime caches are blocked in both `.gitignore` and `.dockerignore`.",
+        "Tradeoff: Maintaining both local CPU and cloud fallback paths adds test matrix complexity (e.g., optional `--build-arg INSTALL_TORCH=true` keeps the default Global Alpha image lean), but recruiters can test live apps immediately with zero friction."
+      ],
+      "evidence": "xestalnitish/xestal-global-alpha (82 pulls) · xestalnitish/ultimate_coding_agent (140 pulls)"
+    }
+  ],
+  "skills_matrix": [
+    {
+      "group": "Agentic & LLM Systems",
+      "items": ["LangGraph StateGraph", "LangChain", "LangSmith Tracing", "Multi-Agent Orchestration", "AST Static Analysis", "Prompt & Tool Gating", "llama.cpp / GGUF", "Dual-State OS-CMS"]
+    },
+    {
+      "group": "Retrieval & Data",
+      "items": ["ChromaDB (MMR)", "BM25 Ensemble", "BAAI/bge-small-en-v1.5", "FlashRank Reranking", "Hinglish Normalization", "Eval Harnesses", "pgvector / PostgreSQL", "Pandas / NumPy"]
+    },
+    {
+      "group": "Production & Quant",
+      "items": ["Python 3.10–3.14", "FastAPI", "Streamlit Cloud", "Docker & Compose", "Purged Walk-Forward CV", "TensorFlow / Keras", "ONNX Runtime", "Pytest / Git / uv"]
+    }
+  ],
+  "commands": [
+    { "id": "jump-research", "label": "OS-CMS Continual Learning", "hint": "Original Research · 0.00% Forgetting", "group": "Navigate", "target": "#research" },
+    { "id": "jump-global-alpha", "label": "Xestal Global Alpha", "hint": "Lead Flagship · Live Production", "group": "Navigate", "target": "#global-alpha" },
+    { "id": "jump-coding-agent", "label": "Ultimate Coding Agent", "hint": "Multi-Agent · Docker Hub (140 pulls)", "group": "Navigate", "target": "#coding-agent" },
+    { "id": "jump-rag", "label": "Xestal Enterprise RAG Engine", "hint": "95.8% Retrieval Hit Rate", "group": "Navigate", "target": "#rag" },
+    { "id": "jump-vault", "label": "The Systems Vault", "hint": "6 Filterable AI/Quant/DL Systems", "group": "Navigate", "target": "#vault" },
+    { "id": "jump-decisions", "label": "Engineering Decisions (DECISIONS.md)", "hint": "3 Architectural Tradeoff ADRs", "group": "Navigate", "target": "#decisions" },
+    { "id": "jump-contact", "label": "Contact & Fast-Track Footer", "hint": "Email, GitHub, LinkedIn, Docker, Resume", "group": "Navigate", "target": "#contact" },
+    { "id": "toggle-mode", "label": "Toggle Recruiter / Engineer Mode", "hint": "Switch summaries ↔ architecture & Docker", "group": "Actions", "action": "toggleMode" },
+    { "id": "download-cv", "label": "Download Resume (Nitish_Kumar_CV.pdf)", "hint": "2-page ATS PDF · 177 KB", "group": "Actions", "action": "downloadResume" },
+    { "id": "copy-email", "label": "Copy Primary Email", "hint": "nkumar22573@gmail.com", "group": "Copy", "action": "copy", "value": "nkumar22573@gmail.com" },
+    { "id": "copy-email-2", "label": "Copy Secondary Email", "hint": "estalnitish@gmail.com", "group": "Copy", "action": "copy", "value": "estalnitish@gmail.com" },
+    { "id": "copy-docker-ga", "label": "Copy Docker Pull: Global Alpha", "hint": "xestalnitish/xestal-global-alpha:latest", "group": "Copy", "action": "copy", "value": "docker pull xestalnitish/xestal-global-alpha:latest" },
+    { "id": "copy-docker-uca", "label": "Copy Docker Pull: Coding Agent", "hint": "xestalnitish/ultimate_coding_agent:latest", "group": "Copy", "action": "copy", "value": "docker pull xestalnitish/ultimate_coding_agent:latest" },
+    { "id": "open-github", "label": "Open GitHub (@XestalNitish)", "hint": "github.com/XestalNitish", "group": "Links", "url": "https://github.com/XestalNitish" },
+    { "id": "open-linkedin", "label": "Open LinkedIn (nitish-kumar-ai)", "hint": "linkedin.com/in/nitish-kumar-ai", "group": "Links", "url": "https://www.linkedin.com/in/nitish-kumar-ai" },
+    { "id": "open-streamlit", "label": "Open Streamlit Hub", "hint": "share.streamlit.io/user/xestalnitish", "group": "Links", "url": "https://share.streamlit.io/user/xestalnitish" },
+    { "id": "open-docker", "label": "Open Docker Hub (xestalnitish)", "hint": "hub.docker.com/u/xestalnitish", "group": "Links", "url": "https://hub.docker.com/u/xestalnitish" },
+    { "id": "open-instagram", "label": "Open Instagram (Build-in-Public)", "hint": "instagram.com/x_estal_nitish", "group": "Links", "url": "https://www.instagram.com/x_estal_nitish" }
+  ]
+}

@@ -1,0 +1,81 @@
+# Nitish Kumar (X-ESTAL AI) - X-ESTAL OS
+
+> AI & Agentic Systems Engineer - Multi-Agent Workflows, Continual Learning Research & Production Deployments.
+
+## Identity & Contact
+- Name: Nitish Kumar
+- Brand: X-ESTAL AI / X-ESTAL OS (v2.4.0-os)
+- Role: AI & Agentic Systems Engineer
+- Availability: OPEN TO AI ENGINEER INTERNSHIPS & ENTRY-LEVEL ROLES
+- Location: Patna / Darbhanga, Bihar, India
+- Primary Email: nkumar22573@gmail.com
+- Secondary Email: estalnitish@gmail.com
+- GitHub: https://github.com/XestalNitish
+- LinkedIn: https://www.linkedin.com/in/nitish-kumar-ai
+- Streamlit Hub: https://share.streamlit.io/user/xestalnitish
+- Docker Hub: https://hub.docker.com/u/xestalnitish
+- Instagram (Build-in-Public): https://www.instagram.com/x_estal_nitish
+- Portfolio URL: https://xestal-nitish-portfolio.streamlit.app
+- Resume PDF: Nitish_Kumar_CV.pdf (2 pages, 177 KB)
+
+## Bio
+I'm Nitish Kumar, an AI & Agentic Systems Engineer from India building and researching intelligent systems under X-ESTAL AI. I am at the beginning of my professional career and actively seeking AI Engineer, Agentic AI, LLM Systems, and Python internships or entry-level roles. Most of what I know comes from designing, benchmarking, breaking, and hardening real systems-from deterministic log verification and hybrid RAG evaluation to multi-agent coding studios and original continual learning research (OS-CMS).
+
+## Original Research
+### OS-CMS Continual Learning [PHASES 1-3.5 VERIFIED]
+- Repo: https://github.com/XestalNitish/os-cms-continual-learning
+- Summary: Zero-forgetting continual learning framework running on a frozen base model (Spark-X2.6-4B) without modifying base weights.
+- Key Verified Benchmarks (3 seeds [42, 123, 999], Spark-X2.6-4B frozen backbone):
+  - Phase 1 (Task-Free Classification, 25 classes): 99.33% accuracy, 0.00% forgetting (vs. Naive SeqLoRA 18.89% / 98.89% forgetting, EWC 26.67% / 89.45% forgetting).
+  - Phase 2 (Gen-OS-CMS + 15-Task Overlap): 97.33% generative accuracy, 100.00% 15-task overlap routing, 4.48% of flat-prompt stuffing token budget (+168 vs +3,748 tokens), 0.00% forgetting.
+  - Phase 3.5 (Dual-State Weight-OS-CMS): 100.00% zero-prompt-token accuracy (T0-T3), 0 extra prompt tokens, 0.00% forgetting, 100.00% OOD base passthrough.
+
+## Flagship Production Systems
+### Xestal Global Alpha (LEAD FLAGSHIP | LIVE PRODUCTION)
+- Summary: Live free-first ($0 mandatory APIs) global market analytics app covering NSE India, NASDAQ/NYSE, HKEX, KRX, ETFs, and Crypto. Ships with Streamlit Cloud, Docker Hub (82 pulls), and a FastAPI institutional terminal.
+- Live Demo: https://xestal-global-alpha.streamlit.app
+- GitHub: https://github.com/XestalNitish/xestal-global-alpha
+- Docker Hub: https://hub.docker.com/r/xestalnitish/xestal-global-alpha (`xestalnitish/xestal-global-alpha:latest`)
+- Key Metrics: DOCKER PULLS: 82 | DEFAULT API COST: $0 / INR 0 | VALIDATION: Purged WF-CV | TAGS: latest, v0.1.0
+- Stack: Python, Streamlit, FastAPI, Docker, yfinance, SEC EDGAR / RSS, Purged Walk-Forward CV, Apify Actor (Optional)
+- Tradeoff: Chose free-first public filings/RSS + strict runtime-only env injection over paid market feeds so any recruiter can run the app immediately without secrets. Analytics are research/educational only-not financial advice.
+
+### Ultimate Coding Agent (MULTI-AGENT | DOCKER HUB)
+- Summary: End-to-end multi-agent software engineer built with LangGraph that plans, retrieves context, writes multi-file Python code, security-audits, executes in a sandbox, and self-heals tracebacks. Packaged on Docker Hub (140 pulls) & Streamlit Cloud.
+- Live Demo: https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app
+- GitHub: https://github.com/XestalNitish/ultimate-coding-agent
+- Docker Hub: https://hub.docker.com/r/xestalnitish/ultimate_coding_agent (`xestalnitish/ultimate_coding_agent:latest`)
+- Key Metrics: DOCKER PULLS: 140 | GRAPH NODES: 10 Nodes | LOCAL BACKEND: GGUF / llama | OBSERVABILITY: LangSmith
+- Stack: Python 3.11, LangGraph, LangSmith, ChromaDB, BM25, AST Analysis, llama-server / GGUF, Docker, Streamlit
+- Tradeoff: Offloaded predictable structural fixes to Python's `ast` module and explicit `_toposort` ordering instead of letting the LLM burn retry loops. Keeps agent execution bounded and traceable via LangSmith.
+
+### Xestal Enterprise RAG Engine (BENCHMARKED | HYBRID RAG)
+- Summary: Grounded document Q&A pipeline combining 50/50 BM25 + ChromaDB MMR vector search with SSRF-hardened readers, workspace isolation, and a 53-question evaluation harness achieving 95.8% retrieval hit rate (46/48) and 5/5 out-of-scope refusals.
+- Live Demo: https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app
+- GitHub: https://github.com/XestalNitish/xestal-enterprise-rag-engine
+- Key Metrics: RETRIEVAL HIT: 95.8% (46/48) | OOS REFUSAL: 100% (5/5) | ERROR SPLIT: 28 gen / 2 ret | CPU LATENCY: 30.8s median
+- Stack: Python 3.10+, LangGraph, ChromaDB, BM25, bge-small-en-v1.5, FlashRank (opt), llama.cpp, Streamlit
+- Tradeoff: Separating retrieval hit rate from generation accuracy revealed immediately that tuning embeddings further has diminishing returns compared to upgrading the generation model or table-extraction parser.
+
+## The Systems Vault
+- **hengseng-sentiment-agent** [Quant & Finance]: HKEX/KRX multilingual sentiment & n+1 price prediction pipeline across 10 Asian equities (5 HKEX + 5 KRX) with purged walk-forward validation and Apify cheerio-scraper. (GitHub: https://github.com/XestalNitish/hengseng-sentiment-agent)
+- **xestal-research-agent** [Agentic AI]: Autonomous LangGraph research agent that decomposes investigative queries, scrapes live web & academic sources, verifies citations, and exports structured dossiers (MD/PDF/DOCX). (GitHub: https://github.com/XestalNitish/xestal-research-agent | Live: https://xestal-research-agent-by-x-estal-nitish.streamlit.app/)
+- **invoice-processing-agent** [Agentic AI]: Automated B2B invoice intake & structured extraction pipeline with Pydantic validation, math reconciliation, review UI, and Tally XML / CSV export. (GitHub: https://github.com/XestalNitish/invoice-processing-agent)
+- **code-dev-agent** [Agentic AI]: Cloud autonomous coding workflow assistant with architecture planning, pre-execution safety checks, sandboxed runs, and traceback self-healing. (GitHub: https://github.com/XestalNitish/code-dev-agent | Live: https://code-dev-agent-by-x-estal-nitish.streamlit.app)
+- **Brain Tumor Classifier** [Deep Learning]: 4-class Brain MRI CNN (Glioma, Meningioma, No Tumor, Pituitary) deployed via TensorFlow + ONNX Runtime (~1.0 MB) achieving 92.00% accuracy across 1,600 MRI test scans. (GitHub: https://github.com/XestalNitish/Brain-Tumor-Classifier-by-X-ESTAL-NITISH | Live: https://brain-tumor-classifier-by-x-estal-nitish.streamlit.app)
+- **Bitcoin Close Price Predictor** [Quant & Finance]: ANN-based Bitcoin close price modeling app using a 9-layer Sequential neural network with StandardScaler feature/target scaling and real-time inference UI. (GitHub: https://github.com/XestalNitish/Bit-coin-price-predictor | Live: https://x-estal-nitish-bit-coin-price-predictor.streamlit.app)
+
+## Additional Public Repositories
+- **plearun-verified-findings** [Deterministic Pipeline]: 5-step offline forensic claim verification across VTT/CSV/JSON logs (utf-8-sig/cp1252/latin1, clock drift alignment, zero LLM calls). (GitHub: https://github.com/XestalNitish/plearun-verified-findings)
+- **heart_stork_prediction** [Tabular ML]: Imbalanced clinical stroke risk classification pipeline with Scikit-Learn & Streamlit UI. (GitHub: https://github.com/XestalNitish/heart_stork_prediction)
+- **library-management-system** [Foundations]: First public Python + SQL CRUD repo kept openly as an honest chronological milestone. (GitHub: https://github.com/XestalNitish/library-management-system)
+
+## Engineering Decisions (DECISIONS.md)
+- **ADR-01: Why I separate deterministic routing from LLM reasoning in multi-agent systems.** - Put explicit LangGraph StateGraphs, AST static analysis, SSRF/path guards, and refusal gates around every LLM call-so models only handle genuine ambiguity.
+- **ADR-02: Why I freeze base weights in OS-CMS instead of relying purely on LoRA fine-tuning.** - Naive SeqLoRA forgets 98.89% of Task 0 on sequential benchmarks. Freezing Spark-X2.6-4B and isolating orthogonal SHA-256-verified memory banks hits 0.00% forgetting.
+- **ADR-03: How I handle safe runtime API keys and containerization for public AI demos.** - Free-first defaults ($0 mandatory keys), runtime-only secret injection (.env / st.secrets), strict .dockerignore hygiene, and lean Docker images.
+
+## Core Technical Stack
+- Agentic & LLM Systems: LangGraph StateGraph, LangChain, LangSmith Tracing, Multi-Agent Orchestration, AST Static Analysis, Prompt & Tool Gating, llama.cpp / GGUF, Dual-State OS-CMS
+- Retrieval & Data: ChromaDB (MMR), BM25 Ensemble, BAAI/bge-small-en-v1.5, FlashRank Reranking, Hinglish Normalization, Eval Harnesses, pgvector / PostgreSQL, Pandas / NumPy
+- Production & Quant: Python 3.10-3.14, FastAPI, Streamlit Cloud, Docker & Compose, Purged Walk-Forward CV, TensorFlow / Keras, ONNX Runtime, Pytest / Git / uv
