@@ -10,7 +10,7 @@ const DOCK_ITEMS = [
   { href: "/", label: "Core", icon: Cpu },
   { href: "/research", label: "Research", icon: FlaskConical },
   { href: "/systems", label: "Systems", icon: Layers },
-  { href: "/vault", label: "Vault", icon: Archive },
+  { href: "/projects", label: "Projects", icon: Archive },
   { href: "/contact", label: "Connect", icon: Mail },
 ];
 

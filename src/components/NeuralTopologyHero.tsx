@@ -243,7 +243,7 @@ export function NeuralTopologyHero() {
                     />
                   </div>
                   <span className="absolute -bottom-7 whitespace-nowrap rounded-full border border-white/10 bg-[#090F1F]/90 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-widest text-cyan-300 backdrop-blur-md">
-                    X-ESTAL CORE
+                    X-ESTAL NITISH
                   </span>
                 </div>
               </motion.div>

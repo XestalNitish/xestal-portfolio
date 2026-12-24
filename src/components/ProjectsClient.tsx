@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, Search, X } from "lucide-react";
-import { ARCHIVE_REPOS, VAULT_ITEMS, type AccentTone, type VaultItem } from "@/data/portfolio";
+import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
+import { ALL_PROJECTS, ARCHIVE_REPOS, type AccentTone, type VaultItem } from "@/data/portfolio";
 import { TiltCard } from "./TiltCard";
 
-const CATS = ["All", "Agentic AI", "Quant & Finance", "Deep Learning"] as const;
+const CATS = ["All", "Flagships", "Agentic AI", "Quant & Finance", "Deep Learning"] as const;
 
 const BADGE_TONE: Record<AccentTone, string> = {
   cyan: "border-cyan-400/35 bg-cyan-500/15 text-cyan-300",
@@ -15,7 +16,7 @@ const BADGE_TONE: Record<AccentTone, string> = {
   crimson: "border-rose-400/35 bg-rose-500/15 text-rose-300",
 };
 
-export function VaultClient() {
+export function ProjectsClient() {
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<VaultItem | null>(null);
@@ -32,11 +33,16 @@ export function VaultClient() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return VAULT_ITEMS.filter((v) => {
-      const catOk = cat === "All" || v.category === cat;
+    return ALL_PROJECTS.filter((v) => {
+      const catOk =
+        cat === "All"
+          ? true
+          : cat === "Flagships"
+          ? Boolean(v.isFlagship)
+          : v.category === cat;
       const qOk =
         !q ||
-        `${v.name} ${v.category} ${v.description} ${v.metrics} ${v.stack.join(" ")}`
+        `${v.name} ${v.category} ${v.description} ${v.metrics} ${v.stack.join(" ")} ${v.isFlagship ? "flagship" : ""}`
           .toLowerCase()
           .includes(q);
       return catOk && qOk;
@@ -46,14 +52,19 @@ export function VaultClient() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:px-6">
       <div className="max-w-3xl">
-        <div className="mb-2 font-mono text-[11px] uppercase tracking-widest text-cyan-400">
-          Interactive Systems Vault
+        <div className="mb-3 flex flex-wrap items-center gap-2.5">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+            Unified Project Directory
+          </span>
+          <span className="inline-flex items-center rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-300">
+            {ALL_PROJECTS.length} Shipped AI &amp; Agentic Projects
+          </span>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl">
-          Lab Archive &amp; Prototypes
+          All Projects &amp; Systems
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-          Filter across Agentic AI, Quant &amp; Finance, and Deep Learning. Click any card to inspect specs inside the frosted-glass slide-over drawer.
+          Browse all 3 flagship production architectures alongside 6 Agentic AI, Quant &amp; Finance, and Deep Learning builds. Open flagship case studies directly or click any lab card to inspect details inside the slide-over drawer.
         </p>
       </div>
 
@@ -61,7 +72,12 @@ export function VaultClient() {
       <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
           {CATS.map((c) => {
-            const count = c === "All" ? VAULT_ITEMS.length : VAULT_ITEMS.filter((i) => i.category === c).length;
+            const count =
+              c === "All"
+                ? ALL_PROJECTS.length
+                : c === "Flagships"
+                ? ALL_PROJECTS.filter((i) => i.isFlagship).length
+                : ALL_PROJECTS.filter((i) => i.category === c).length;
             const active = cat === c;
             return (
               <button
@@ -72,7 +88,7 @@ export function VaultClient() {
               >
                 {active && (
                   <motion.span
-                    layoutId="vault-filter-pill"
+                    layoutId="projects-filter-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/25 to-emerald-500/20 ring-1 ring-cyan-400/50"
                   />
@@ -90,32 +106,35 @@ export function VaultClient() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ONNX, HKEX, FastAPI..."
-            aria-label="Search vault systems"
+            placeholder="Search LangGraph, RAG, ONNX..."
+            aria-label="Search projects"
             className="w-full rounded-xl border border-white/10 bg-[#0a1122]/75 py-2 pl-9 pr-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Filterable Card Grid */}
+      {/* Unified Card Grid */}
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((item) => (
-          <TiltCard
-            key={item.id}
-            onClick={() => setSelected(item)}
-            className="cursor-pointer p-5"
-          >
-            <button type="button" className="flex h-full w-full flex-col justify-between gap-4 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60">
+        {filtered.map((item) => {
+          const cardContent = (
+            <>
               <div>
                 <div className="flex flex-wrap gap-1.5">
+                  {item.isFlagship && (
+                    <span className="rounded-full border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                      ★ FLAGSHIP
+                    </span>
+                  )}
                   <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-300">
                     {item.category}
                   </span>
-                  <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${BADGE_TONE[item.tone]}`}>
-                    {item.badge}
-                  </span>
+                  {!item.isFlagship && (
+                    <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${BADGE_TONE[item.tone]}`}>
+                      {item.badge}
+                    </span>
+                  )}
                 </div>
-                <h2 className="mt-3 font-mono text-base font-bold text-white break-words">
+                <h2 className="mt-3 break-words font-mono text-base font-bold text-white">
                   {item.name}
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
@@ -127,25 +146,75 @@ export function VaultClient() {
               </div>
 
               <div>
-                <div className="flex flex-wrap gap-1.5 mb-3">
+                <div className="mb-3 flex flex-wrap gap-1.5">
                   {item.stack.slice(0, 4).map((s) => (
                     <span key={s} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300">
                       {s}
                     </span>
                   ))}
                 </div>
-                <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-cyan-300">
-                  <span>Inspect Details →</span>
-                  {item.demoUrl ? <span className="text-emerald-300">● Live</span> : <span className="text-slate-500">Repo</span>}
-                </div>
+                {item.isFlagship && item.caseStudyRoute ? (
+                  <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                    <Link
+                      href={item.caseStudyRoute}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1.5 font-mono text-[11px] font-semibold text-cyan-200 ring-1 ring-cyan-400/40 transition hover:bg-cyan-500/30"
+                    >
+                      Open Case Study
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                    {item.demoUrl ? (
+                      <a
+                        href={item.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[11px] font-semibold text-emerald-300 hover:underline"
+                      >
+                        ● Live ↗
+                      </a>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-cyan-300">
+                    <span>Inspect Details →</span>
+                    {item.demoUrl ? <span className="text-emerald-300">● Live</span> : <span className="text-slate-500">Repo</span>}
+                  </div>
+                )}
               </div>
-            </button>
-          </TiltCard>
-        ))}
+            </>
+          );
+
+          if (item.isFlagship) {
+            return (
+              <TiltCard
+                key={item.id}
+                className="p-5 ring-1 ring-emerald-400/15"
+              >
+                <div className="flex h-full w-full flex-col justify-between gap-4">
+                  {cardContent}
+                </div>
+              </TiltCard>
+            );
+          }
+
+          return (
+            <TiltCard
+              key={item.id}
+              onClick={() => setSelected(item)}
+              className="cursor-pointer p-5"
+            >
+              <button
+                type="button"
+                className="flex h-full w-full flex-col justify-between gap-4 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+              >
+                {cardContent}
+              </button>
+            </TiltCard>
+          );
+        })}
 
         {filtered.length === 0 && (
           <div className="spatial-glass col-span-full rounded-2xl p-10 text-center font-mono text-xs text-slate-400">
-            No vault systems match &ldquo;{query}&rdquo; in {cat}.
+            No projects match &ldquo;{query}&rdquo; in {cat}.
           </div>
         )}
       </div>
@@ -160,14 +229,14 @@ export function VaultClient() {
             key={repo.name}
             className="grid grid-cols-1 gap-2 border-b border-white/5 px-5 py-3.5 text-sm last:border-b-0 md:grid-cols-[230px_160px_1fr_auto] md:items-center md:gap-4"
           >
-            <span className="font-mono text-xs font-bold text-slate-100 break-words">{repo.name}</span>
+            <span className="break-words font-mono text-xs font-bold text-slate-100">{repo.name}</span>
             <span className="font-mono text-[11px] text-slate-500">{repo.category}</span>
             <span className="text-xs text-slate-300">{repo.note}</span>
             <a
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs font-semibold text-cyan-300 hover:underline whitespace-nowrap"
+              className="whitespace-nowrap font-mono text-xs font-semibold text-cyan-300 hover:underline"
             >
               GitHub ↗
             </a>

@@ -16,23 +16,23 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://xestal-nitish.vercel.app"),
   title: {
-    default: "X-ESTAL Neural Canvas — Nitish Kumar | AI & Agentic Systems",
-    template: "%s | X-ESTAL AI",
+    default: "Nitish Kumar | X-ESTAL — Agentic AI Engineer",
+    template: "%s | X-ESTAL Nitish",
   },
   description:
-    "Interactive AI Systems & Research Portfolio for Nitish Kumar (X-ESTAL AI): OS-CMS Continual Learning, Xestal Global Alpha, Ultimate Coding Agent, Enterprise Hybrid RAG Engine, and Systems Vault.",
+    "Designing reliable LangGraph workflows, continual learning research, multi-market quant pipelines, and Dockerized AI apps — backed by real evals and live demos.",
   openGraph: {
     type: "website",
-    siteName: "X-ESTAL Neural Canvas",
-    title: "X-ESTAL Neural Canvas — Nitish Kumar | AI & Agentic Systems",
+    siteName: "X-ESTAL Nitish",
+    title: "Nitish Kumar | X-ESTAL — Agentic AI Engineer",
     description:
-      "Architecting Verifiable Agentic AI & Zero-Forgetting Systems. Interactive neural topology, live trace simulator, OS-CMS benchmarks, and Dockerized multi-agent systems.",
-    images: [{ url: "/og-preview.png", width: 1200, height: 630, alt: "X-ESTAL AI — Nitish Kumar" }],
+      "Agentic AI Engineer — Building Production Multi-Agent & RAG Systems. Designing reliable LangGraph workflows, continual learning research, multi-market quant pipelines, and Dockerized AI apps — backed by real evals and live demos.",
+    images: [{ url: "/og-preview.png", width: 1200, height: 630, alt: "X-ESTAL Nitish — Nitish Kumar" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "X-ESTAL Neural Canvas — Nitish Kumar",
-    description: "Architecting Verifiable Agentic AI & Zero-Forgetting Systems.",
+    title: "Nitish Kumar | X-ESTAL — Agentic AI Engineer",
+    description: "Agentic AI Engineer — Building Production Multi-Agent & RAG Systems.",
     images: ["/og-preview.png"],
   },
   alternates: {

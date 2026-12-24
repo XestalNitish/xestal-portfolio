@@ -124,6 +124,8 @@ export interface VaultItem {
   stack: string[];
   githubUrl: string;
   demoUrl?: string;
+  isFlagship?: boolean;
+  caseStudyRoute?: string;
 }
 
 export interface DecisionADR {
@@ -138,12 +140,12 @@ export interface DecisionADR {
 
 export const IDENTITY = {
   name: "Nitish Kumar",
-  brand: "X-ESTAL AI",
+  brand: "X-ESTAL Nitish",
   wordmark: "X-ESTAL",
-  role: "AI & Agentic Systems Engineer",
+  role: "Agentic AI Engineer",
   status: "SYSTEM ONLINE · OPEN TO AI & AGENTIC ENGINEER ROLES",
-  tagline: "Architecting Verifiable Agentic AI & Zero-Forgetting Systems.",
-  sub: "Original continual learning research, live multi-market quant pipelines, Dockerized multi-agent studios, and benchmarked hybrid RAG engines.",
+  tagline: "Agentic AI Engineer — Building Production Multi-Agent & RAG Systems.",
+  sub: "Designing reliable LangGraph workflows, continual learning research, multi-market quant pipelines, and Dockerized AI apps — backed by real evals and live demos.",
   location: "Darbhanga, Bihar, India",
   email: "nkumar22573@gmail.com",
   emailSecondary: "estalnitish@gmail.com",
@@ -708,6 +710,25 @@ export const VAULT_ITEMS: VaultItem[] = [
     githubUrl: "https://github.com/XestalNitish/Bit-coin-price-predictor",
     demoUrl: "https://x-estal-nitish-bit-coin-price-predictor.streamlit.app",
   },
+];
+
+export const ALL_PROJECTS: VaultItem[] = [
+  ...FLAGSHIPS.map<VaultItem>((sys) => ({
+    id: sys.slug,
+    name: sys.name,
+    category: sys.slug === "global-alpha" ? "Quant & Finance" : "Agentic AI",
+    badge: sys.badge,
+    tone: sys.tone,
+    description: sys.tagline,
+    metrics: sys.metrics.slice(0, 2).map((m) => `${m.k}: ${m.v}`).join(" · "),
+    engineerNote: sys.tradeoff,
+    stack: sys.stack,
+    githubUrl: sys.githubUrl,
+    demoUrl: sys.liveDemoUrl,
+    isFlagship: true,
+    caseStudyRoute: `/systems/${sys.slug}`,
+  })),
+  ...VAULT_ITEMS,
 ];
 
 export const ARCHIVE_REPOS = [

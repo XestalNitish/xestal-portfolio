@@ -15,7 +15,7 @@ export function Navbar() {
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5"
-          aria-label="X-ESTAL AI Home"
+          aria-label="X-ESTAL Nitish Home"
         >
           <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0B132B]/90 p-1.5 ring-1 ring-cyan-400/40 shadow-[0_0_30px_rgba(6,182,212,0.28)] transition group-hover:ring-cyan-300/70">
             <img
@@ -27,7 +27,7 @@ export function Navbar() {
             />
           </span>
           <span className="flex items-center gap-2 font-display text-sm font-bold tracking-tight text-slate-50 sm:text-[15px]">
-            <span className="whitespace-nowrap">X-ESTAL AI</span>
+            <span className="whitespace-nowrap">X-ESTAL Nitish</span>
             <span className="relative flex h-2 w-2 shrink-0" title="System online">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.85)]" />

@@ -28,7 +28,7 @@ export function CommandPalette() {
       { id: "home", group: "Navigate", label: "The Neural Core", hint: "/", icon: "nav", run: () => router.push("/") },
       { id: "research", group: "Navigate", label: "OS-CMS Continual Learning Lab", hint: "/research", icon: "nav", run: () => router.push("/research") },
       { id: "systems", group: "Navigate", label: "Flagship Systems", hint: "/systems", icon: "nav", run: () => router.push("/systems") },
-      { id: "vault", group: "Navigate", label: "Interactive Systems Vault", hint: "/vault", icon: "nav", run: () => router.push("/vault") },
+      { id: "projects", group: "Navigate", label: "All Projects (9 Shipped)", hint: "/projects", icon: "nav", run: () => router.push("/projects") },
       { id: "contact", group: "Navigate", label: "Engineering Decisions & Connect", hint: "/contact", icon: "nav", run: () => router.push("/contact") },
       { id: "ga", group: "Case Studies", label: "Xestal Global Alpha", hint: "/systems/global-alpha", icon: "nav", run: () => router.push("/systems/global-alpha") },
       { id: "uca", group: "Case Studies", label: "Ultimate Coding Agent", hint: "/systems/ultimate-coding-agent", icon: "nav", run: () => router.push("/systems/ultimate-coding-agent") },

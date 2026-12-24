@@ -1,8 +1,8 @@
 """
-X-ESTAL AI Portal — Streamlit Community Cloud Entrypoint
---------------------------------------------------------
+X-ESTAL Nitish Portal — Streamlit Community Cloud Entrypoint
+------------------------------------------------------------
 Lightweight Midnight-Cobalt (#090F1F) launcher matching the full
-interactive Next.js 15 X-ESTAL Neural Canvas portfolio deployed on Vercel.
+interactive Next.js 15 X-ESTAL Nitish portfolio deployed on Vercel.
 """
 
 import base64
@@ -15,7 +15,7 @@ LOGO_FALLBACK = ROOT / "public" / "xestal-logo-core.png"
 PORTFOLIO_URL = "https://xestal-nitish.vercel.app"
 
 st.set_page_config(
-    page_title="X-ESTAL AI — Nitish Kumar | Portfolio Portal",
+    page_title="Nitish Kumar | X-ESTAL — Agentic AI Engineer",
     page_icon=str(LOGO_FALLBACK) if LOGO_FALLBACK.exists() else "⚡",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -33,7 +33,7 @@ def load_logo_data_uri() -> str:
 
 logo_uri = load_logo_data_uri()
 logo_html = (
-    f'<img src="{logo_uri}" alt="X-ESTAL AI Logo" class="x-logo-img" />'
+    f'<img src="{logo_uri}" alt="X-ESTAL Nitish Logo" class="x-logo-img" />'
     if logo_uri
     else '<span class="x-logo-fallback">X</span>'
 )
@@ -370,11 +370,11 @@ st.markdown(
     f"""<div class="x-portal-card">
 <div class="x-logo-ring">{logo_html}</div>
 <div class="x-status"><span class="x-dot"></span>SYSTEM ONLINE &middot; OPEN TO AI &amp; AGENTIC ENGINEER ROLES</div>
-<h1 class="x-title">X-ESTAL AI &mdash; Nitish Kumar</h1>
-<div class="x-tagline">Architecting Verifiable Agentic AI &amp; Zero-Forgetting Systems.</div>
+<h1 class="x-title">X-ESTAL Nitish &mdash; Nitish Kumar</h1>
+<div class="x-tagline">Agentic AI Engineer &mdash; Building Production Multi-Agent &amp; RAG Systems.</div>
 <p class="x-sub">
-This Streamlit Cloud portal mirrors key live AI deployments and research metrics.
-Launch the full interactive <strong>X-ESTAL Neural Canvas</strong> (Living Neural Topology, Live Trace Simulator, OS-CMS Lab &amp; Systems Vault) on Vercel.
+Designing reliable LangGraph workflows, continual learning research, multi-market quant pipelines, and Dockerized AI apps &mdash; backed by real evals and live demos.
+Launch the full interactive <strong>X-ESTAL Nitish</strong> portfolio (Neural Topology, Live Trace Simulator, OS-CMS Lab &amp; all 9 Projects) on Vercel.
 </p>
 <a href="{PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer" class="x-primary-cta">
 Open Full Interactive Portfolio (Next.js) &#8599;
@@ -449,7 +449,7 @@ Open Full Interactive Portfolio (Next.js) &#8599;
 </div>
 
 <div class="x-footer">
-Nitish Kumar &middot; X-ESTAL AI &middot; Darbhanga, Bihar, India
+Nitish Kumar &middot; X-ESTAL Nitish &middot; Darbhanga, Bihar, India
 </div>""",
     unsafe_allow_html=True,
 )

@@ -30,7 +30,7 @@ export function ContactClient() {
             Playbook &amp; Direct Connect
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Three real architectural decisions shaping X-ESTAL AI systems — followed by direct hiring channels.
+            Three real architectural decisions shaping X-ESTAL Nitish systems — followed by direct hiring channels.
           </p>
         </div>
         <a

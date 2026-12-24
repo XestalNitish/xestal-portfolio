@@ -1,26 +1,28 @@
-# Nitish Kumar (X-ESTAL AI) - X-ESTAL Neural Canvas
+# Nitish Kumar | X-ESTAL Nitish - Agentic AI Engineer
 
-> Architecting Verifiable Agentic AI & Zero-Forgetting Systems.
+> Agentic AI Engineer - Building Production Multi-Agent & RAG Systems.
+> Designing reliable LangGraph workflows, continual learning research, multi-market quant pipelines, and Dockerized AI apps - backed by real evals and live demos.
 
 ## Stack & Hosting
-- Framework: Next.js 15 (App Router, static export) + React 19 + TypeScript + Tailwind CSS + Framer Motion
+- Framework: Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion
 - Font Loading: Direct Google Fonts `<link>` tags (zero `next/font/google`)
 - Live AI Demos: Hosted separately on Streamlit Community Cloud and Docker Hub
 
 ## Routes
-- `/` - The Neural Core (45/55 Living Neural Topology Hero + Live Agent Execution Trace Simulator + Verified Proof Strip)
+- `/` - X-ESTAL Nitish Home (45/55 Interactive Neural Topology Hero + Live Agent Execution Trace Simulator + Verified Proof Strip)
 - `/research` - OS-CMS Continual Learning Lab (Lens-adaptive architecture explorer + OS-CMS vs LoRA comparison toggle + animated Phase 1-3.5 SVG benchmarks)
-- `/systems` - Flagship Systems (3D-tilt glass showcase cards)
+- `/systems` - Flagship Systems (3 deep-dive architecture case study cards)
 - `/systems/global-alpha` - Case Study: Xestal Global Alpha (Live: https://xestal-global-alpha.streamlit.app)
 - `/systems/ultimate-coding-agent` - Case Study: Ultimate Coding Agent (Docker Hub: xestalnitish/ultimate_coding_agent, 140 pulls)
 - `/systems/enterprise-rag` - Case Study: Xestal Enterprise RAG Engine (95.8% retrieval hit rate on 46/48 arXiv:2610.30074v1)
-- `/vault` - Interactive Systems Vault (Filterable, searchable 6-project archive + slide-over drawer)
+- `/projects` - Unified Projects Directory (All 9 shipped projects: 3 Flagship Systems + 6 Agentic AI, Quant & Finance, and Deep Learning builds)
+- `/vault` - Redirects cleanly to `/projects`
 - `/contact` - Engineering Decisions (DECISIONS.md ADRs) & Direct Connect Hub
 
 ## Identity & Contact
 - Name: Nitish Kumar
-- Brand: X-ESTAL AI
-- Role: AI & Agentic Systems Engineer
+- Brand: X-ESTAL Nitish
+- Role: Agentic AI Engineer
 - Availability: Open to AI & Agentic Engineer internships and entry-level roles
 - Location: Darbhanga, Bihar, India
 - Primary Email: nkumar22573@gmail.com
@@ -45,12 +47,13 @@
 - Phase 2 (Gen-OS-CMS + 15-Task Overlap): 97.33% generative accuracy | 100.00% 15-task overlap routing | 4.48% of flat stuffing token budget
 - Phase 3.5 (Dual-State Weight-OS-CMS): 100.00% zero-prompt-token accuracy (T0-T3) | 0 extra prompt tokens | 0.00% forgetting
 
-## Flagship Production Systems
-- Xestal Global Alpha (/systems/global-alpha): https://github.com/XestalNitish/xestal-global-alpha | Live: https://xestal-global-alpha.streamlit.app | Docker: xestalnitish/xestal-global-alpha (82 pulls) | $0 free-first default | Purged WF-CV
-- Ultimate Coding Agent (/systems/ultimate-coding-agent): https://github.com/XestalNitish/ultimate-coding-agent | Live: https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app | Docker: xestalnitish/ultimate_coding_agent (140 pulls) | 10-node LangGraph | AST repair + _clean_env
-- Xestal Enterprise RAG Engine (/systems/enterprise-rag): https://github.com/XestalNitish/xestal-enterprise-rag-engine | Live: https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app | 50/50 BM25 + Chroma MMR | 46/48 (95.8%) retrieval hit rate | 5/5 OOS refusal | 28 gen vs 2 retrieval failures
+## All 9 Shipped Projects (/projects)
+### Flagships (3)
+- [FLAGSHIP] Xestal Global Alpha (/systems/global-alpha): https://github.com/XestalNitish/xestal-global-alpha | Live: https://xestal-global-alpha.streamlit.app | Docker: xestalnitish/xestal-global-alpha (82 pulls) | $0 free-first default | Purged WF-CV
+- [FLAGSHIP] Ultimate Coding Agent (/systems/ultimate-coding-agent): https://github.com/XestalNitish/ultimate-coding-agent | Live: https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app | Docker: xestalnitish/ultimate_coding_agent (140 pulls) | 10-node LangGraph | AST repair + _clean_env
+- [FLAGSHIP] Xestal Enterprise RAG Engine (/systems/enterprise-rag): https://github.com/XestalNitish/xestal-enterprise-rag-engine | Live: https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app | 50/50 BM25 + Chroma MMR | 46/48 (95.8%) retrieval hit rate | 5/5 OOS refusal | 28 gen vs 2 retrieval failures
 
-## Interactive Systems Vault (/vault)
+### Lab & Archive Projects (6)
 - hengseng-sentiment-agent [Quant & Finance]: HKEX/KRX multilingual sentiment & n+1 prediction, Apify 80/80 reqs, purged WF-CV | https://github.com/XestalNitish/hengseng-sentiment-agent
 - xestal-research-agent [Agentic AI]: Autonomous LangGraph research agent | https://github.com/XestalNitish/xestal-research-agent | Live: https://xestal-research-agent-by-x-estal-nitish.streamlit.app/
 - invoice-processing-agent [Agentic AI]: Docker Compose FastAPI + Postgres pgvector B2B invoice extractor | https://github.com/XestalNitish/invoice-processing-agent

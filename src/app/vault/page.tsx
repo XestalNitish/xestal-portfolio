@@ -1,12 +1,5 @@
-import type { Metadata } from "next";
-import { VaultClient } from "@/components/VaultClient";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Systems Vault",
-  description:
-    "Filterable lab archive across Agentic AI, Quant & Finance, and Deep Learning.",
-};
-
-export default function VaultPage() {
-  return <VaultClient />;
+export default function VaultRedirectPage() {
+  redirect("/projects");
 }
