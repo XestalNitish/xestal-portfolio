@@ -57,7 +57,7 @@ export function TraceSimulator() {
   const inspectedStep = activeStep >= 0 ? scenario.steps[activeStep] : scenario.steps[0];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6">
       <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-cyan-400">
@@ -138,8 +138,23 @@ export function TraceSimulator() {
           </span>
         </div>
 
+        {/* Sequential Signal Progress Bar */}
+        <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+          <motion.div
+            animate={{
+              width: completed
+                ? "100%"
+                : activeStep >= 0
+                ? `${((activeStep + 1) / scenario.steps.length) * 100}%`
+                : "0%",
+            }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.6)]"
+          />
+        </div>
+
         {/* Horizontal Animated Node Pipeline */}
-        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-5">
+        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-5">
           {scenario.steps.map((st, idx) => {
             const isPast = activeStep > idx || completed;
             const isNow = activeStep === idx && !completed;

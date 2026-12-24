@@ -14,10 +14,11 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-ROOT = Path(__file__).resolve().parent
-LOGO_PATH = ROOT / "public" / "xestal-logo-core.png"
-RESUME_PATH = ROOT / "public" / "Nitish_Kumar_CV.pdf"
-HTML_PATH = ROOT / "streamlit_portal.html"
+LEGACY_DIR = Path(__file__).resolve().parent
+REPO_ROOT = LEGACY_DIR.parent
+LOGO_PATH = REPO_ROOT / "public" / "xestal-logo-core.png"
+RESUME_PATH = REPO_ROOT / "public" / "Nitish_Kumar_CV.pdf"
+HTML_PATH = LEGACY_DIR / "streamlit_portal.html"
 
 st.set_page_config(
     page_title="X-ESTAL Nitish — Nitish Kumar | AI & Agentic Systems",

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Copy, ExternalLink, ShieldCheck, Sparkles } from "lucide-react";
 import type { AccentTone, FlagshipSystem } from "@/data/portfolio";
-import { useApp } from "./AppContext";
+import { useLens } from "@/context/LensContext";
 
 const BADGE_TONE: Record<AccentTone, string> = {
   cyan: "border-cyan-400/35 bg-cyan-500/15 text-cyan-300",
@@ -14,7 +14,7 @@ const BADGE_TONE: Record<AccentTone, string> = {
 };
 
 export function CaseStudyClient({ system }: { system: FlagshipSystem }) {
-  const { lens, setLens, copyText } = useApp();
+  const { lens, setLens, copyText } = useLens();
   const [stageId, setStageId] = useState(system.pipeline[0].id);
 
   const stage = system.pipeline.find((p) => p.id === stageId) ?? system.pipeline[0];

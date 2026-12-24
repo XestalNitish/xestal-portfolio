@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { AppProvider } from "@/components/AppContext";
+import { LensProvider } from "@/context/LensContext";
 import { AuroraSpotlight } from "@/components/AuroraSpotlight";
-import { TopBar } from "@/components/TopBar";
+import { Navbar } from "@/components/Navbar";
 import { FloatingDock } from "@/components/FloatingDock";
 import { CommandPalette } from "@/components/CommandPalette";
 import { PageTransition } from "@/components/PageTransition";
 
 export const viewport: Viewport = {
-  themeColor: "#0B1120",
+  themeColor: "#090F1F",
   width: "device-width",
   initialScale: 1,
 };
@@ -16,23 +16,23 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://xestal-nitish.vercel.app"),
   title: {
-    default: "X-ESTAL Nitish — Nitish Kumar | AI & Agentic Systems",
-    template: "%s | X-ESTAL Nitish",
+    default: "X-ESTAL Neural Canvas — Nitish Kumar | AI & Agentic Systems",
+    template: "%s | X-ESTAL AI",
   },
   description:
-    "Interactive AI Systems Portfolio for Nitish Kumar (X-ESTAL Nitish): OS-CMS Continual Learning, Xestal Global Alpha, Ultimate Coding Agent, Enterprise Hybrid RAG Engine, and Systems Vault.",
+    "Interactive AI Systems & Research Portfolio for Nitish Kumar (X-ESTAL AI): OS-CMS Continual Learning, Xestal Global Alpha, Ultimate Coding Agent, Enterprise Hybrid RAG Engine, and Systems Vault.",
   openGraph: {
     type: "website",
-    siteName: "X-ESTAL Nitish",
-    title: "X-ESTAL Nitish — Nitish Kumar | AI & Agentic Systems",
+    siteName: "X-ESTAL Neural Canvas",
+    title: "X-ESTAL Neural Canvas — Nitish Kumar | AI & Agentic Systems",
     description:
-      "Architecting Agentic AI Systems. Interactive neural topology, live trace simulator, OS-CMS benchmarks, and Dockerized multi-agent systems.",
-    images: [{ url: "/og-preview.png", width: 1200, height: 630, alt: "X-ESTAL Nitish" }],
+      "Architecting Verifiable Agentic AI & Zero-Forgetting Systems. Interactive neural topology, live trace simulator, OS-CMS benchmarks, and Dockerized multi-agent systems.",
+    images: [{ url: "/og-preview.png", width: 1200, height: 630, alt: "X-ESTAL AI — Nitish Kumar" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "X-ESTAL Nitish — Nitish Kumar",
-    description: "Architecting Agentic AI Systems.",
+    title: "X-ESTAL Neural Canvas — Nitish Kumar",
+    description: "Architecting Verifiable Agentic AI & Zero-Forgetting Systems.",
     images: ["/og-preview.png"],
   },
   alternates: {
@@ -52,17 +52,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans text-slate-50 antialiased">
-        <AppProvider>
+        <LensProvider>
           <AuroraSpotlight />
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <TopBar />
+          <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip">
+            <Navbar />
             <main className="flex-1">
               <PageTransition>{children}</PageTransition>
             </main>
           </div>
           <FloatingDock />
           <CommandPalette />
-        </AppProvider>
+        </LensProvider>
       </body>
     </html>
   );

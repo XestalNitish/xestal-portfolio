@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, ArrowRight, Copy, FileDown, ExternalLink, ToggleLeft } from "lucide-react";
-import { useApp } from "./AppContext";
+import { useLens } from "@/context/LensContext";
 import { IDENTITY } from "@/data/portfolio";
 
 interface CmdAction {
@@ -17,7 +17,7 @@ interface CmdAction {
 }
 
 export function CommandPalette() {
-  const { cmdOpen, setCmdOpen, toggleLens, copyText } = useApp();
+  const { cmdOpen, setCmdOpen, toggleLens, copyText } = useLens();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);

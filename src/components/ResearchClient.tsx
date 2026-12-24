@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, Copy, ExternalLink, FlaskConical } from "lucide-react";
-import { RESEARCH_DATA, type AccentTone } from "@/data/portfolio";
-import { useApp } from "./AppContext";
+import { ArrowDown, CheckCircle2, Copy, ExternalLink, FlaskConical, ShieldAlert } from "lucide-react";
+import { OSCMS_COMPARISON, RESEARCH_DATA, type AccentTone } from "@/data/portfolio";
+import { useLens } from "@/context/LensContext";
 
 const TONE_RING: Record<AccentTone, string> = {
   cyan: "border-cyan-400/70 bg-cyan-500/15 shadow-[0_0_28px_rgba(6,182,212,0.22)]",
@@ -19,9 +19,10 @@ const TONE_TEXT: Record<AccentTone, string> = {
 };
 
 export function ResearchClient() {
-  const { copyText } = useApp();
+  const { lens, setLens, copyText } = useLens();
   const [nodeId, setNodeId] = useState(RESEARCH_DATA.nodes[0].id);
   const [phaseKey, setPhaseKey] = useState<"phase1" | "phase2" | "phase35">("phase1");
+  const [compareMode, setCompareMode] = useState<"oscms" | "lora">("oscms");
 
   const activeNode = RESEARCH_DATA.nodes.find((n) => n.id === nodeId) ?? RESEARCH_DATA.nodes[0];
   const activePhase = RESEARCH_DATA.phases.find((p) => p.key === phaseKey) ?? RESEARCH_DATA.phases[0];
@@ -66,13 +67,21 @@ export function ResearchClient() {
 
       {/* Interactive Clickable Architecture Explorer */}
       <section className="mt-12">
-        <div className="mb-4">
-          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
-            Interactive Architecture Explorer
+        <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+              Interactive Architecture Explorer
+            </div>
+            <h2 className="mt-1 font-display text-2xl font-bold text-slate-50">
+              Click any stage to inspect mechanics &amp; zero-forgetting guarantees
+            </h2>
           </div>
-          <h2 className="mt-1 font-display text-2xl font-bold text-slate-50">
-            Click any stage to inspect mechanics &amp; zero-forgetting guarantees
-          </h2>
+          <span className="font-mono text-[11px] text-slate-400">
+            Active view:{" "}
+            <strong className={lens === "engineer" ? "text-cyan-300" : "text-emerald-300"}>
+              {lens === "engineer" ? "Engineer Lens" : "Recruiter Lens"}
+            </strong>
+          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -88,10 +97,10 @@ export function ResearchClient() {
                     className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition ${
                       active
                         ? TONE_RING[node.tone]
-                        : "border-white/10 bg-[#0b1224]/70 hover:border-white/25 hover:bg-white/[0.04]"
+                        : "border-white/10 bg-[#090F1F]/70 hover:border-white/25 hover:bg-white/[0.04]"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-bold ${
                           active
@@ -102,10 +111,10 @@ export function ResearchClient() {
                         {node.step}
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display text-sm font-bold text-slate-50 sm:text-base truncate">
+                        <div className="truncate font-display text-sm font-bold text-slate-50 sm:text-base">
                           {node.title}
                         </div>
-                        <div className="font-mono text-[11px] text-slate-400 truncate">{node.sub}</div>
+                        <div className="truncate font-mono text-[11px] text-slate-400">{node.sub}</div>
                       </div>
                     </div>
                     <span className={`shrink-0 font-mono text-[10px] font-semibold ${active ? TONE_TEXT[node.tone] : "text-slate-500"}`}>
@@ -125,43 +134,177 @@ export function ResearchClient() {
           <div className="spatial-glass rounded-3xl p-5 sm:p-6 lg:col-span-6">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeNode.id}
+                key={`${activeNode.id}-${lens}`}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
               >
                 <div className={`font-mono text-[11px] font-semibold uppercase tracking-widest ${TONE_TEXT[activeNode.tone]}`}>
-                  Stage {activeNode.step} · Technical Inspector
+                  Stage {activeNode.step} · {lens === "engineer" ? "Engineer Inspector" : "Executive Overview"}
                 </div>
                 <h3 className="mt-1 font-display text-2xl font-bold text-white">
                   {activeNode.title}
                 </h3>
 
-                <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
-                  How It Works
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{activeNode.how}</p>
+                {lens === "recruiter" ? (
+                  <>
+                    <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                      Plain-English Summary
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
+                      {activeNode.recruiterSummary}
+                    </p>
 
-                <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
-                  Why Base Weights Stay Frozen
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">{activeNode.why}</p>
+                    <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-emerald-400">
+                      Why It Matters
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                      {activeNode.recruiterImpact}
+                    </p>
 
-                <div className="mt-5 overflow-x-auto rounded-xl border border-emerald-400/25 bg-[#070d1c]/80 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
-                  {activeNode.spec}
-                </div>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-500/[0.06] p-4">
+                      <span className="text-xs text-slate-300">
+                        Want tensor formulas, <code className="font-mono text-cyan-300">llama.cpp</code> flags &amp; checksum modules?
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setLens("engineer")}
+                        className="rounded-xl bg-cyan-500/20 px-3.5 py-1.5 font-mono text-xs font-semibold text-cyan-200 ring-1 ring-cyan-400/40 transition hover:bg-cyan-500/30"
+                      >
+                        Switch to Engineer Lens →
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                      How It Works
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{activeNode.how}</p>
 
-                <div className="mt-4 font-mono text-[11px] text-slate-400">
-                  Source modules: <span className="text-slate-200">{activeNode.modules}</span>
-                </div>
+                    <div className="mt-5 font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                      Why Base Weights Stay Frozen
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{activeNode.why}</p>
+
+                    <div className="mt-5 overflow-x-auto rounded-xl border border-emerald-400/25 bg-[#070d1c]/80 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
+                      {activeNode.spec}
+                    </div>
+
+                    <div className="mt-4 font-mono text-[11px] text-slate-400">
+                      Source modules: <span className="text-slate-200">{activeNode.modules}</span>
+                    </div>
+                  </>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
       </section>
 
-      {/* Animated Benchmark Visualizer */}
+      {/* Comparison Toggle: OS-CMS (Frozen Backbone) vs Standard Fine-Tuning / LoRA */}
+      <section className="mt-12">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-400">
+              Architectural Comparison
+            </div>
+            <h2 className="mt-1 font-display text-2xl font-bold text-slate-50">
+              OS-CMS (Frozen Backbone) vs. Standard Fine-Tuning / LoRA
+            </h2>
+          </div>
+
+          <div
+            className="inline-flex w-fit items-center rounded-xl border border-white/10 bg-[#090F1F]/80 p-1"
+            role="tablist"
+            aria-label="Comparison Focus"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={compareMode === "oscms"}
+              onClick={() => setCompareMode("oscms")}
+              className={`rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                compareMode === "oscms"
+                  ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              OS-CMS (Frozen)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={compareMode === "lora"}
+              onClick={() => setCompareMode("lora")}
+              className={`rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                compareMode === "lora"
+                  ? "bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/40"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Fine-Tuning / LoRA
+            </button>
+          </div>
+        </div>
+
+        <div className="spatial-glass overflow-hidden rounded-3xl">
+          <div className="hidden grid-cols-12 border-b border-white/10 bg-white/[0.03] px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400 md:grid">
+            <div className="col-span-4">Dimension</div>
+            <div className={`col-span-4 ${compareMode === "oscms" ? "text-emerald-300" : ""}`}>
+              OS-CMS (Frozen Backbone)
+            </div>
+            <div className={`col-span-4 ${compareMode === "lora" ? "text-rose-300" : ""}`}>
+              Standard Fine-Tuning / LoRA
+            </div>
+          </div>
+
+          <div className="divide-y divide-white/5">
+            {OSCMS_COMPARISON.map((row) => (
+              <div
+                key={row.metric}
+                className="grid grid-cols-1 gap-3 px-5 py-4 md:grid-cols-12 md:items-center md:gap-4"
+              >
+                <div className="font-display text-sm font-semibold text-slate-100 md:col-span-4">
+                  {row.metric}
+                </div>
+
+                <div
+                  className={`rounded-xl border px-3 py-2 text-xs transition md:col-span-4 ${
+                    compareMode === "oscms"
+                      ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.12)]"
+                      : "border-white/5 bg-white/[0.02] text-slate-400"
+                  }`}
+                >
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${compareMode === "oscms" ? "text-emerald-400" : "text-slate-500"}`} />
+                    <span className="font-mono leading-relaxed">{row.oscms}</span>
+                  </div>
+                </div>
+
+                <div
+                  className={`rounded-xl border px-3 py-2 text-xs transition md:col-span-4 ${
+                    compareMode === "lora"
+                      ? "border-rose-400/40 bg-rose-500/10 text-rose-200 shadow-[0_0_20px_rgba(244,63,94,0.12)]"
+                      : "border-white/5 bg-white/[0.02] text-slate-400"
+                  }`}
+                >
+                  <div className="flex items-start gap-2">
+                    <ShieldAlert className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${compareMode === "lora" ? "text-rose-400" : "text-slate-500"}`} />
+                    <div>
+                      <div className="font-mono leading-relaxed">{row.lora}</div>
+                      <div className="mt-0.5 text-[11px] text-slate-400">{row.loraNote}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Animated SVG Benchmark Visualizer */}
       <section className="mt-12">
         <div className="mb-4">
           <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
@@ -222,18 +365,30 @@ export function ResearchClient() {
                         </span>
                       </div>
                     </div>
-                    <div className="h-4 overflow-hidden rounded-full border border-white/10 bg-[#080d1b]/90">
-                      <motion.div
+                    <svg
+                      viewBox="0 0 1000 18"
+                      className="h-4 w-full overflow-visible"
+                      role="img"
+                      aria-label={`${bar.label}: ${bar.accuracy.toFixed(2)}% accuracy, ${bar.forgetting.toFixed(2)}% forgetting`}
+                    >
+                      <defs>
+                        <linearGradient id={`barGrad-${activePhase.key}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#22d3ee" />
+                          <stop offset="100%" stopColor="#34d399" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="1" width="1000" height="16" rx="8" fill="#080d1b" stroke="rgba(255,255,255,0.10)" />
+                      <motion.rect
+                        x="0"
+                        y="1"
+                        height="16"
+                        rx="8"
                         initial={{ width: 0 }}
-                        animate={{ width: `${bar.accuracy}%` }}
+                        animate={{ width: bar.accuracy * 10 }}
                         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-                        className={`h-full rounded-full ${
-                          bar.highlight
-                            ? "bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-[0_0_18px_rgba(16,185,129,0.45)]"
-                            : "bg-slate-600/70"
-                        }`}
+                        fill={bar.highlight ? `url(#barGrad-${activePhase.key})` : "rgba(100,116,139,0.65)"}
                       />
-                    </div>
+                    </svg>
                     <div className="mt-1 font-mono text-[11px] text-slate-400">{bar.note}</div>
                   </div>
                 ))}
@@ -244,7 +399,7 @@ export function ResearchClient() {
       </section>
 
       {/* Reproducibility & Hardware Caveats */}
-      <section className="mt-10 spatial-glass rounded-3xl p-5 sm:p-6">
+      <section className="spatial-glass mt-10 rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-bold text-white">Reproducibility &amp; Honest Constraints</h2>

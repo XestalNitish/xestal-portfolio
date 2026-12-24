@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { NeuralTopology } from "@/components/NeuralTopology";
+import { NeuralTopologyHero } from "@/components/NeuralTopologyHero";
 import { TraceSimulator } from "@/components/TraceSimulator";
+import { ProofStrip } from "@/components/ProofStrip";
 import { IDENTITY } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
     <>
-      <NeuralTopology />
+      <NeuralTopologyHero />
       <TraceSimulator />
+      <ProofStrip />
 
       {/* Minimal sleek footer (above floating dock padding) */}
       <footer className="mx-auto max-w-6xl border-t border-white/10 px-4 pb-24 pt-6 sm:px-6">

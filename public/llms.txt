@@ -1,14 +1,15 @@
-# Nitish Kumar (X-ESTAL Nitish)
+# Nitish Kumar (X-ESTAL AI) - X-ESTAL Neural Canvas
 
-> Architecting Agentic AI Systems.
+> Architecting Verifiable Agentic AI & Zero-Forgetting Systems.
 
 ## Stack & Hosting
 - Framework: Next.js 15 (App Router, static export) + React 19 + TypeScript + Tailwind CSS + Framer Motion
+- Font Loading: Direct Google Fonts `<link>` tags (zero `next/font/google`)
 - Live AI Demos: Hosted separately on Streamlit Community Cloud and Docker Hub
 
 ## Routes
-- `/` - The Neural Core (Interactive Living Neural Topology Hero + Live Agent Execution Trace Simulator)
-- `/research` - OS-CMS Continual Learning Lab (Clickable architecture explorer + animated Phase 1-3.5 benchmark charts)
+- `/` - The Neural Core (45/55 Living Neural Topology Hero + Live Agent Execution Trace Simulator + Verified Proof Strip)
+- `/research` - OS-CMS Continual Learning Lab (Lens-adaptive architecture explorer + OS-CMS vs LoRA comparison toggle + animated Phase 1-3.5 SVG benchmarks)
 - `/systems` - Flagship Systems (3D-tilt glass showcase cards)
 - `/systems/global-alpha` - Case Study: Xestal Global Alpha (Live: https://xestal-global-alpha.streamlit.app)
 - `/systems/ultimate-coding-agent` - Case Study: Ultimate Coding Agent (Docker Hub: xestalnitish/ultimate_coding_agent, 140 pulls)
@@ -20,7 +21,7 @@
 - Name: Nitish Kumar
 - Brand: X-ESTAL AI
 - Role: AI & Agentic Systems Engineer
-- Availability: Open to AI Engineer internships and entry-level roles
+- Availability: Open to AI & Agentic Engineer internships and entry-level roles
 - Location: Darbhanga, Bihar, India
 - Primary Email: nkumar22573@gmail.com
 - Secondary Email: estalnitish@gmail.com
@@ -30,6 +31,12 @@
 - Streamlit Hub: https://share.streamlit.io/user/xestalnitish
 - Docker Hub: https://hub.docker.com/u/xestalnitish
 - Instagram: https://www.instagram.com/x_estal_nitish
+
+## Verified Proof Strip
+- 0.00% Catastrophic Forgetting (OS-CMS Phases 1-3.5)
+- 95.8% RAG Hit Rate (46/48 arXiv:2610.30074v1 benchmark)
+- 6+ Live Deployed AI Apps (Streamlit Cloud)
+- 222+ Docker Hub Pulls (140 Coding Agent + 82 Global Alpha)
 
 ## Original Research: OS-CMS Continual Learning (/research)
 - Repo: https://github.com/XestalNitish/os-cms-continual-learning

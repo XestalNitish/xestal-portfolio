@@ -7,12 +7,12 @@
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --cobalt-deep: #0b1120;
-  --cobalt-mid: #111a33;
-  --glass-bg: rgba(19, 28, 54, 0.55);
-  --glass-strong: rgba(14, 22, 44, 0.78);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-spec: rgba(255, 255, 255, 0.16);
+  --cobalt-deep: #090f1f;
+  --cobalt-mid: #0f172a;
+  --glass-bg: rgba(17, 27, 51, 0.65);
+  --glass-strong: rgba(11, 19, 43, 0.86);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-spec: rgba(255, 255, 255, 0.2);
   --cyan: #06b6d4;
   --emerald: #10b981;
   --crimson: #f43f5e;
@@ -40,10 +40,11 @@
 
 html,
 body {
-  background: linear-gradient(155deg, #0b1120 0%, #0e1629 48%, #111a33 100%);
+  background: linear-gradient(155deg, #090f1f 0%, #0c1428 52%, #0f172a 100%);
   background-attachment: fixed;
   color: #f8fafc;
   min-height: 100vh;
+  overflow-x: hidden;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -55,16 +56,22 @@ body {
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-glass);
     border-top-color: var(--border-spec);
-    box-shadow: 0 20px 55px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+  }
+
+  .spatial-glass:hover {
+    border-color: rgba(34, 211, 238, 0.35);
+    border-top-color: rgba(103, 232, 249, 0.45);
   }
 
   .spatial-glass-strong {
     background: var(--glass-strong);
     backdrop-filter: blur(26px);
     -webkit-backdrop-filter: blur(26px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 28px 80px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 24px 72px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   .text-gradient-neural {
@@ -74,11 +81,9 @@ body {
     color: transparent;
   }
 
-  .subtle-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-    background-size: 56px 56px;
+  .dot-matrix {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 

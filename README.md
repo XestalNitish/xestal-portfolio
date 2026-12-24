@@ -1,17 +1,18 @@
-# X-ESTAL Nitish — Interactive AI Systems Portfolio
+# X-ESTAL Neural Canvas — Interactive AI Systems Portfolio
 
-Out-of-the-box interactive AI Systems & Research portfolio for **Nitish Kumar (`X-ESTAL Nitish`)**, built with **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion**.
+Interactive AI Systems & Research portfolio for **Nitish Kumar (`X-ESTAL AI`)**, built with **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion**.
 
-- **Aesthetic:** Atmospheric Midnight Cobalt-Glass (`#0B1120` → `#111A33`) with volumetric Cyan (`#06B6D4`), Emerald (`#10B981`), and Crimson (`#F43F5E`) aurora mesh gradients, subtle cursor-following spotlight, frosted spatial glass, and the custom X-ESTAL holographic core logo (no white box).
-- **Deploy Target:** Static export (`output: "export"`) ready for **Vercel**, **Netlify**, **Cloudflare Pages**, or **GitHub Pages** — Streamlit is strictly used for linking out to the live AI demos.
+- **Aesthetic:** Atmospheric Midnight Cobalt-Glass (`#090F1F` → `#0F172A`) with a subtle `24px` dot-matrix texture, volumetric Cyan (`#06B6D4`), Emerald (`#10B981`), and Crimson (`#F43F5E`) aurora mesh gradients, a `320px` desktop cursor spotlight (disabled on touch devices), frosted spatial glass, and the custom X-ESTAL holographic core logo (no white box).
+- **Vercel Build Safety:** Uses direct Google Fonts `<link>` tags in `src/app/layout.tsx` (zero `next/font/google`) and `images: { unoptimized: true }` with `output: "export"`. Legacy Streamlit compatibility files are isolated inside `streamlit-legacy/`.
 
 ---
 
 ## Signature Interactive Features
 
-1. **Living Neural Topology Hero (`/`):** Central holographic X-ESTAL core logo with rotating orbital rings, 4 connected satellite nodes (`OS-CMS Research`, `Global Alpha`, `Ultimate Coding Agent`, `Enterprise RAG`) via animated bezier synapses and traveling light-pulse data packets, magnetic pointer parallax, hover illumination + live telemetry card, and a tappable mobile orbital stack.
-2. **Live Agent Execution Trace Simulator (`/`):** "Watch It Think" pipeline simulator across 3 real scenarios (`OS-CMS: Recall Task #15`, `Global Alpha: Route & Analyze RELIANCE.NS`, `Coding Agent: Fix & Verify PR`) highlighting deterministic code vs. model reasoning nodes with simulated latency ticks.
-3. **Spatial Floating Bottom Dock + OS-Aware `Ctrl+K` / `⌘K` Palette:** Frosted-glass bottom navigation dock with Framer Motion `layoutId` active pill across all 5 routes plus global `Recruiter / Engineer Lens` toggle.
+1. **Living Neural Topology Hero (`/`):** 45/55 split desktop hero pairing status, display headline, CTAs, and social link pills with an interactive Neural Graph (holographic X-ESTAL core logo, dual orbital rings, 4 balanced quadrant satellites, curved SVG bezier synapses with traveling light pulses, live telemetry strip directly beneath, and a tappable `2×2` grid on mobile `< 768px`).
+2. **Live Agent Execution Trace Simulator (`/`):** "Watch It Think" sequential simulator across 3 workflows (`OS-CMS: Zero-Token Recall (Task #15)`, `Global Alpha: Route & Analyze RELIANCE.NS`, `Coding Agent: Autonomous PR Fix & Verify`) with latency ticks and Deterministic Code vs. LLM Reasoning badges.
+3. **Verified Proof Strip (`/`):** 4 animated counter cards (`0.00%` forgetting, `95.8%` RAG hit rate, `6+` live Streamlit apps, `222+` Docker Hub pulls).
+4. **Spatial Floating Bottom Dock + OS-Aware `Ctrl+K` / `⌘K` Palette:** Frosted-glass bottom navigation dock with Framer Motion `layoutId` active pill across all 5 routes plus global `Recruiter / Engineer Lens` toggle.
 
 ---
 
@@ -19,8 +20,8 @@ Out-of-the-box interactive AI Systems & Research portfolio for **Nitish Kumar (`
 
 | Route | Experience |
 | :--- | :--- |
-| `/` | **The Neural Core** — Living Neural Topology Hero + Live Agent Trace Simulator |
-| `/research` | **OS-CMS Continual Learning Lab** — Clickable 4-node architecture explorer + animated Phase 1 / 2 / 3.5 benchmark visualizer |
+| `/` | **The Neural Core** — Split Living Neural Topology Hero + Live Agent Trace Simulator + Verified Proof Strip |
+| `/research` | **OS-CMS Continual Learning Lab** — Lens-adaptive architecture explorer + `OS-CMS` vs. `LoRA` comparison toggle + animated Phase 1 / 2 / 3.5 SVG benchmark charts |
 | `/systems` | **Flagship Systems** — 3 cinematic 3D-tilt glass showcase cards |
 | `/systems/global-alpha` | **Xestal Global Alpha** — Lens-adaptive case study, interactive pipeline, Docker command, live Streamlit demo |
 | `/systems/ultimate-coding-agent` | **Ultimate Coding Agent** — 10-node LangGraph, AST repair, `_clean_env`, Docker Hub (`140` pulls) |

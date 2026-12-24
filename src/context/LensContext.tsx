@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import type { LensMode } from "@/data/portfolio";
 
-interface AppContextValue {
+interface LensContextValue {
   lens: LensMode;
   setLens: (lens: LensMode) => void;
   toggleLens: () => void;
@@ -17,9 +17,9 @@ interface AppContextValue {
   copyText: (text: string, label?: string) => void;
 }
 
-const AppContext = createContext<AppContextValue | null>(null);
+const LensContext = createContext<LensContextValue | null>(null);
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
+export function LensProvider({ children }: { children: React.ReactNode }) {
   const [lens, setLensState] = useState<LensMode>("recruiter");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -45,28 +45,39 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const setLens = useCallback((next: LensMode) => {
-    setLensState(next);
-    try {
-      localStorage.setItem("xestal_neural_lens", next);
-    } catch {}
-    notify(next === "engineer" ? "Engineer Lens active — architecture & tradeoffs" : "Recruiter Lens active — impact & live demos");
-  }, [notify]);
+  const setLens = useCallback(
+    (next: LensMode) => {
+      setLensState(next);
+      try {
+        localStorage.setItem("xestal_neural_lens", next);
+      } catch {}
+      notify(
+        next === "engineer"
+          ? "Engineer Lens active — architecture & tradeoffs"
+          : "Recruiter Lens active — impact & live demos"
+      );
+    },
+    [notify]
+  );
 
   const toggleLens = useCallback(() => {
     setLens(lens === "recruiter" ? "engineer" : "recruiter");
   }, [lens, setLens]);
 
-  const copyText = useCallback((text: string, label?: string) => {
-    const done = () => notify(`Copied ${label ?? text}`);
-    if (typeof navigator !== "undefined" && navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(() => {
+  const copyText = useCallback(
+    (text: string, label?: string) => {
+      const done = () => notify(`Copied ${label ?? text}`);
+      if (typeof navigator !== "undefined" && navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard
+          .writeText(text)
+          .then(done)
+          .catch(() => fallbackCopy(text, done));
+      } else {
         fallbackCopy(text, done);
-      });
-    } else {
-      fallbackCopy(text, done);
-    }
-  }, [notify]);
+      }
+    },
+    [notify]
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,7 +93,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AppContext.Provider
+    <LensContext.Provider
       value={{ lens, setLens, toggleLens, cmdOpen, setCmdOpen, isMac, toast, notify, copyText }}
     >
       {children}
@@ -104,7 +115,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           )}
         </AnimatePresence>
       </div>
-    </AppContext.Provider>
+    </LensContext.Provider>
   );
 }
 
@@ -122,8 +133,8 @@ function fallbackCopy(text: string, onSuccess: () => void) {
   } catch {}
 }
 
-export function useApp() {
-  const ctx = useContext(AppContext);
-  if (!ctx) throw new Error("useApp must be used inside AppProvider");
+export function useLens() {
+  const ctx = useContext(LensContext);
+  if (!ctx) throw new Error("useLens must be used inside LensProvider");
   return ctx;
 }

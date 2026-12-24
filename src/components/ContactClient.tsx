@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Copy, ExternalLink, FileDown, Mail, Plus } from "lucide-react";
 import { DECISIONS, IDENTITY } from "@/data/portfolio";
-import { useApp } from "./AppContext";
+import { useLens } from "@/context/LensContext";
 
 const CHANNELS = [
   { label: "GitHub", handle: "@XestalNitish", url: IDENTITY.links.github },
@@ -15,7 +15,7 @@ const CHANNELS = [
 ];
 
 export function ContactClient() {
-  const { copyText } = useApp();
+  const { copyText } = useLens();
   const [openId, setOpenId] = useState<string | null>(DECISIONS[0].id);
 
   return (

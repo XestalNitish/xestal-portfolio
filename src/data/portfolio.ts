@@ -38,11 +38,31 @@ export interface ResearchNode {
   step: string;
   title: string;
   sub: string;
+  recruiterSummary: string;
+  recruiterImpact: string;
   how: string;
   why: string;
   spec: string;
   modules: string;
   tone: AccentTone;
+}
+
+export interface ProofStat {
+  id: string;
+  value: number;
+  decimals: number;
+  suffix: string;
+  label: string;
+  sub: string;
+  tone: AccentTone;
+}
+
+export interface ComparisonRow {
+  metric: string;
+  oscms: string;
+  oscmsGood: boolean;
+  lora: string;
+  loraNote: string;
 }
 
 export interface BenchmarkPhase {
@@ -121,8 +141,8 @@ export const IDENTITY = {
   brand: "X-ESTAL AI",
   wordmark: "X-ESTAL",
   role: "AI & Agentic Systems Engineer",
-  status: "SYSTEM ONLINE · OPEN TO AI ENGINEER ROLES",
-  tagline: "Architecting Agentic AI Systems.",
+  status: "SYSTEM ONLINE · OPEN TO AI & AGENTIC ENGINEER ROLES",
+  tagline: "Architecting Verifiable Agentic AI & Zero-Forgetting Systems.",
   sub: "Original continual learning research, live multi-market quant pipelines, Dockerized multi-agent studios, and benchmarked hybrid RAG engines.",
   location: "Darbhanga, Bihar, India",
   email: "nkumar22573@gmail.com",
@@ -137,6 +157,90 @@ export const IDENTITY = {
   },
 };
 
+export const PROOF_STATS: ProofStat[] = [
+  {
+    id: "forgetting",
+    value: 0.0,
+    decimals: 2,
+    suffix: "%",
+    label: "Catastrophic Forgetting",
+    sub: "OS-CMS Phases 1–3.5 verified",
+    tone: "emerald",
+  },
+  {
+    id: "rag-hit",
+    value: 95.8,
+    decimals: 1,
+    suffix: "%",
+    label: "RAG Hit Rate",
+    sub: "46/48 ArXiv:2610.30074v1",
+    tone: "cyan",
+  },
+  {
+    id: "live-apps",
+    value: 6,
+    decimals: 0,
+    suffix: "+",
+    label: "Live Deployed AI Apps",
+    sub: "Public Streamlit Cloud Hub",
+    tone: "emerald",
+  },
+  {
+    id: "docker-pulls",
+    value: 222,
+    decimals: 0,
+    suffix: "+",
+    label: "Docker Hub Pulls",
+    sub: "140 Coding Agent · 82 Global Alpha",
+    tone: "crimson",
+  },
+];
+
+export const OSCMS_COMPARISON: ComparisonRow[] = [
+  {
+    metric: "Task 0 Retention / Forgetting",
+    oscms: "100.00% retained · 0.00% forgetting",
+    oscmsGood: true,
+    lora: "0.00% retained · 98.89% forgetting (SeqLoRA)",
+    loraNote: "EWC (λ=5000) still lost 89.45%",
+  },
+  {
+    metric: "Task-Free Routing Accuracy",
+    oscms: "100.00% across 15 overlapping tasks",
+    oscmsGood: true,
+    lora: "Requires external task ID or full re-train",
+    loraNote: "Intra-pair interference collapses shared weights",
+  },
+  {
+    metric: "Determinism & Auditability",
+    oscms: "Byte-identical SHA-256 frozen banks",
+    oscmsGood: true,
+    lora: "Stochastic gradient drift across updates",
+    loraNote: "No checksum guarantee for sealed skills",
+  },
+  {
+    metric: "Prompt-Token Overhead",
+    oscms: "0 extra tokens (Phase 3.5) · 4.48% (Phase 2)",
+    oscmsGood: true,
+    lora: "+3,748 flat tokens in naive prompt stuffing",
+    loraNote: "22× context cost vs Gen-OS-CMS (+168 tok)",
+  },
+  {
+    metric: "Base Model Weight Drift",
+    oscms: "0.00% (strictly frozen Spark-X2.6-4B)",
+    oscmsGood: true,
+    lora: "Base weights mutated on every run",
+    loraNote: "Risk of silently degrading prior QA/code skills",
+  },
+  {
+    metric: "Hardware Footprint",
+    oscms: "4,402 MB Peak RAM (Track B CPU · ~850 ms embed)",
+    oscmsGood: true,
+    lora: "Typically requires GPU VRAM per adapter re-merge",
+    loraNote: "Higher infra cost for continual multi-task updates",
+  },
+];
+
 export const TOPOLOGY_NODES: TopologyNode[] = [
   {
     id: "os-cms",
@@ -145,7 +249,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     badge: "0.00% Forgetting",
     tone: "emerald",
     route: "/research",
-    position: { x: 185, y: 120 },
+    position: { x: 180, y: 108 },
     metrics: [
       { k: "P3.5 Zero-Token", v: "100.00%" },
       { k: "Forgetting", v: "0.00%" },
@@ -161,7 +265,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     badge: "Live Multi-Market",
     tone: "cyan",
     route: "/systems/global-alpha",
-    position: { x: 815, y: 120 },
+    position: { x: 820, y: 108 },
     metrics: [
       { k: "Docker Pulls", v: "82" },
       { k: "Mandatory Cost", v: "$0 / ₹0" },
@@ -177,7 +281,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     badge: "Dockerized",
     tone: "crimson",
     route: "/systems/ultimate-coding-agent",
-    position: { x: 190, y: 480 },
+    position: { x: 180, y: 492 },
     metrics: [
       { k: "Docker Pulls", v: "140" },
       { k: "StateGraph", v: "10 Nodes" },
@@ -193,7 +297,7 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     badge: "95.8% Hit Rate",
     tone: "emerald",
     route: "/systems/enterprise-rag",
-    position: { x: 810, y: 480 },
+    position: { x: 820, y: 492 },
     metrics: [
       { k: "Retrieval Hit", v: "46 / 48" },
       { k: "OOS Refusals", v: "5 / 5" },
@@ -207,17 +311,17 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
 export const TRACE_SCENARIOS: TraceScenario[] = [
   {
     id: "oscms-recall",
-    pill: "OS-CMS: Recall Task #15 (0 Prompt Tokens)",
+    pill: "OS-CMS: Zero-Token Recall (Task #15)",
     label: "OS-CMS Continual Learning — Zero-Token Recall",
     inputPrompt: 'Query: "Execute Payment API v2 idempotency policy (Task #15)"',
     finalOutput: "Bank #15 routed (100.00% overlap acc) -> Dual-State logit bias applied -> 0 extra prompt tokens -> 0.00% drift across Tasks #0–#14.",
     summaryStat: "0 Extra Tokens · 0.00% Drift · SHA-256 Verified",
     steps: [
       { id: "i", stage: "INPUT", title: "Raw Query", nodeType: "deterministic", latency: "2ms", detail: "Tokenizes prompt without stuffing prior task descriptions or system rules.", telemetry: "prompt_overhead = 0 tokens" },
-      { id: "r", stage: "ROUTER", title: "Contrastive Router", nodeType: "deterministic", latency: "14ms", detail: "Scores cosine + centroid + shrinkage Mahalanobis distance across 15 sealed banks.", telemetry: "selected = bank_15 (margin +6.25 pp)" },
+      { id: "r", stage: "ROUTER", title: "Deterministic Router", nodeType: "deterministic", latency: "14ms", detail: "Scores cosine + centroid + shrinkage Mahalanobis distance across 15 sealed banks.", telemetry: "selected = bank_15 (margin +6.25 pp)" },
       { id: "m", stage: "MEMORY", title: "SHA-256 Bank #15", nodeType: "deterministic", latency: "9ms", detail: "Verifies bank checksum byte-identical, loads frozen rank-32 orthogonal A_15, B_pos[s].", telemetry: "max_frob <= 2.8e-7 · hash OK" },
-      { id: "e", stage: "EVALUATOR", title: "Dual-State Backbone", nodeType: "llm", latency: "38ms", detail: "Single frozen Spark-X2.6-4B pass yields (h_t, h_mean); OOD gate confirms in-domain.", telemetry: "base_weight_drift = 0.00%" },
-      { id: "o", stage: "OUTPUT", title: "Verified Recall", nodeType: "deterministic", latency: "4ms", detail: "Emits policy response deterministically with Tasks #0–#14 untouched.", telemetry: "forgetting = 0.00% · PASS" },
+      { id: "e", stage: "GUARDRAIL", title: "Dual-State Backbone", nodeType: "llm", latency: "38ms", detail: "Single frozen Spark-X2.6-4B pass yields (h_t, h_mean); OOD gate confirms in-domain.", telemetry: "base_weight_drift = 0.00%" },
+      { id: "o", stage: "OUTPUT", title: "Verified Output", nodeType: "deterministic", latency: "4ms", detail: "Emits policy response deterministically with Tasks #0–#14 untouched.", telemetry: "forgetting = 0.00% · PASS" },
     ],
   },
   {
@@ -229,25 +333,25 @@ export const TRACE_SCENARIOS: TraceScenario[] = [
     summaryStat: "$0 API Cost · Purged WF-CV · Anti-Leakage",
     steps: [
       { id: "i", stage: "INPUT", title: "Ticker Input", nodeType: "deterministic", latency: "1ms", detail: "Validates symbol format and checks runtime-only environment key availability.", telemetry: "mode = FREE_NEWS_ONLY ($0)" },
-      { id: "r", stage: "ROUTER", title: "Exchange Router", nodeType: "deterministic", latency: "5ms", detail: "Resolves .NS suffix to NSE India calendar, INR currency, and ^NSEI benchmark.", telemetry: "ccy = INR · bench = ^NSEI" },
+      { id: "r", stage: "ROUTER", title: "Deterministic Router", nodeType: "deterministic", latency: "5ms", detail: "Resolves .NS suffix to NSE India calendar, INR currency, and ^NSEI benchmark.", telemetry: "ccy = INR · bench = ^NSEI" },
       { id: "m", stage: "TOOL NODE", title: "OHLC + RSS Ingest", nodeType: "deterministic", latency: "62ms", detail: "Fetches yfinance candles + localized RSS headlines with strict timestamp cutoffs.", telemetry: "lookahead_leak = BLOCKED" },
       { id: "e", stage: "EVALUATOR", title: "Sentiment + WF-CV", nodeType: "llm", latency: "44ms", detail: "Scores multilingual headlines and evaluates n+1 forecast via purged walk-forward splits.", telemetry: "CV = purged_walk_forward" },
-      { id: "o", stage: "OUTPUT", title: "OOS Verdict", nodeType: "deterministic", latency: "6ms", detail: "Gates signal honestly (BUY / SELL / WAIT) and attaches ±1σ uncertainty band.", telemetry: "verdict = OOS_GATED" },
+      { id: "o", stage: "OUTPUT", title: "Verified Output", nodeType: "deterministic", latency: "6ms", detail: "Gates signal honestly (BUY / SELL / WAIT) and attaches ±1σ uncertainty band.", telemetry: "verdict = OOS_GATED" },
     ],
   },
   {
     id: "coding-agent",
-    pill: "Coding Agent: Fix & Verify PR",
+    pill: "Coding Agent: Autonomous PR Fix & Verify",
     label: "Ultimate Coding Agent — AST-First Self-Healing",
     inputPrompt: 'Task: "Add FastAPI health endpoint with unit test & fix relative import"',
     finalOutput: "AST static repair fixed import in 0 LLM retries · _clean_env sandbox passed pytest (15s cap) · Trace logged to LangSmith.",
     summaryStat: "AST Zero-Token Fix · _clean_env Scrubbed · LangSmith",
     steps: [
       { id: "i", stage: "INPUT", title: "PR Specification", nodeType: "deterministic", latency: "3ms", detail: "Parses issue scope and hydrates repo file tree via hybrid Chroma + BM25 search.", telemetry: "graph = 10_node_StateGraph" },
-      { id: "r", stage: "ROUTER", title: "Topological Planner", nodeType: "deterministic", latency: "11ms", detail: "Orders target files via _toposort so module contracts exist before consumers.", telemetry: "deps_cycle = NONE" },
+      { id: "r", stage: "ROUTER", title: "Deterministic Router", nodeType: "deterministic", latency: "11ms", detail: "Orders target files via _toposort so module contracts exist before consumers.", telemetry: "deps_cycle = NONE" },
       { id: "m", stage: "TOOL NODE", title: "AST Static Fixer", nodeType: "deterministic", latency: "8ms", detail: "Repairs relative import, missing __init__.py & syntax deterministically — no LLM call.", telemetry: "llm_retries_saved = 2" },
-      { id: "e", stage: "EVALUATOR", title: "Scrubbed Sandbox", nodeType: "llm", latency: "51ms", detail: "Code review checks diff while _clean_env strips SECRET/KEY/TOKEN before 15s pytest run.", telemetry: "env_secrets = SCRUBBED" },
-      { id: "o", stage: "OUTPUT", title: "Verified Patch", nodeType: "deterministic", latency: "5ms", detail: "All assertions pass; execution span recorded under LangSmith trace.", telemetry: "status = VERIFIED_PASS" },
+      { id: "e", stage: "GUARDRAIL", title: "Scrubbed Sandbox", nodeType: "llm", latency: "51ms", detail: "Code review checks diff while _clean_env strips SECRET/KEY/TOKEN before 15s pytest run.", telemetry: "env_secrets = SCRUBBED" },
+      { id: "o", stage: "OUTPUT", title: "Verified Output", nodeType: "deterministic", latency: "5ms", detail: "All assertions pass; execution span recorded under LangSmith trace.", telemetry: "status = VERIFIED_PASS" },
     ],
   },
 ];
@@ -269,6 +373,8 @@ export const RESEARCH_DATA = {
       step: "01",
       title: "Frozen Spark-X2.6-4B",
       sub: "Read-only backbone · 0% drift",
+      recruiterSummary: "The base AI model is locked read-only on an ordinary consumer CPU desktop — zero expensive GPU retraining required when adding new skills.",
+      recruiterImpact: "Guarantees existing capabilities never degrade during updates while keeping hosting footprint around 4.4 GB RAM.",
       how: "Runs bartowski/Spark-X2.6-4B-GGUF (Q4_K_M, 2.44 GiB, 290 tensors) via official ggml-org/llama.cpp b13640 (--pooling none --embd-normalize -1, thinking OFF). Track A sets requires_grad=False across BF16 safetensors.",
       why: "Sequential gradient updates overwrite earlier task manifolds. Freezing eliminates base weight drift permanently on consumer CPU hardware.",
       spec: "dim = 2560 · GGUF v3 · 4,189–4,401.6 MB RAM",
@@ -280,6 +386,8 @@ export const RESEARCH_DATA = {
       step: "02",
       title: "Dual-State h_t / h_mean",
       sub: "Step-factored B_pos[s] + ht_swap",
+      recruiterSummary: "Reads two complementary signals from the same model pass — capturing both the overall prompt topic and the exact current word position.",
+      recruiterImpact: "Eliminated edge-case accuracy collapse, lifting Phase 3.5 benchmark reliability from 75.00% to 100.00%.",
       how: "Extracts both the live decoding step state h_t and final-layer mean-pooled prompt state h_mean in one pass. Combines normalized, mean-centered views with ht_swap_p=0.50 regularization and step-factored readout B_pos[s].",
       why: "Removes the </think> pooling bottleneck (lifting T3 66.7%→100% and T4 63.3%→100%) and eliminates post-hyphen h_t collapse (lifting Phase 3 from 75.00% to 100.00%).",
       spec: "z_t = norm([norm(h_t - h_μ_k), 4.0 · norm(h_mean - m_μ_k)])",
@@ -291,6 +399,8 @@ export const RESEARCH_DATA = {
       step: "03",
       title: "SHA-256 Frozen Memory Banks",
       sub: "Orthogonal A_k · rank=32",
+      recruiterSummary: "Every new task is stored in its own sealed digital vault stamped with a cryptographic checksum — physically unreachable by future updates.",
+      recruiterImpact: "Delivers auditable 0.00% catastrophic forgetting across all completed tasks (proven across 3 independent random seeds).",
       how: "Allocates per-task isolated low-rank residual banks (rank=32, max_frob <= 2.8e-7) or sparse memory banks (32 slots, plain SGD, zero momentum/weight decay). Seals every completed task with a SHA-256 checksum.",
       why: "verify_all_frozen_banks() enforces byte-identical immutability: training Task #4 physically cannot alter a single byte of Tasks #0–#3.",
       spec: "max_frob <= 2.8e-7 · byte-identical SHA-256",
@@ -302,6 +412,8 @@ export const RESEARCH_DATA = {
       step: "04",
       title: "Deterministic Zero-Token Recall",
       sub: "0 extra tokens · OOD passthrough",
+      recruiterSummary: "A lightweight router automatically picks the right memory bank without bloating prompts with old instructions or burning extra API tokens.",
+      recruiterImpact: "Achieves 100.00% 15-task overlap routing and cuts prompt stuffing overhead by 95.5% (Phase 2) to 100% (Phase 3.5).",
       how: "Task-free routing combines calibrated prototype cosine, centroid similarity, and shrinkage diagonal Mahalanobis distance (plus Contrastive Margin in Phase 2). Out-of-distribution queries trigger Base-Passthrough (logit_bias=None).",
       why: "Cuts flat-prompt stuffing from +3,748 tokens down to +168 in Phase 2 (4.48%) and 0 extra prompt tokens in Phase 3.5 while keeping 100.00% OOD base retention.",
       spec: "0 extra tokens (P3.5) · 100.00% OOD Passthrough",
