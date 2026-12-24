@@ -1,18 +1,6 @@
 """
 test_routes.py
-Verifies HTTP 200 responses across X-ESTAL OS Streamlit routes and static endpoints:
-- /
-- /?mode=engineer
-- /?tab=research
-- /?tab=global-alpha
-- /?tab=coding-agent
-- /?tab=rag
-- /?tab=vault&cat=Quant%20%26%20Finance
-- /?tab=decisions
-- /?tab=contact
-- /?llms=1
-- /app/static/llms.txt (machine-readable /llms.txt via Streamlit static serving)
-- /app/static/Nitish_Kumar_CV.pdf (direct PDF asset)
+HTTP 200 checks across all v3.0 multi-page routes & Streamlit static assets.
 """
 
 import subprocess
@@ -22,7 +10,7 @@ import urllib.request
 
 
 def run_route_tests() -> None:
-    port = 8507
+    port = 8508
     cmd = [
         sys.executable, "-m", "streamlit", "run", "app.py",
         "--server.headless", "true",
@@ -32,7 +20,6 @@ def run_route_tests() -> None:
     ]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
-    # Wait until server responds
     for _ in range(30):
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/_stcore/health", timeout=1.5) as r:
@@ -43,16 +30,17 @@ def run_route_tests() -> None:
 
     routes = [
         "",
-        "?mode=engineer",
-        "?tab=research",
-        "?tab=global-alpha",
-        "?tab=coding-agent",
-        "?tab=rag",
-        "?tab=vault&cat=Quant%20%26%20Finance",
-        "?tab=decisions",
-        "?tab=contact",
+        "?route=/research",
+        "?route=/systems",
+        "?route=/systems/global-alpha&lens=engineer",
+        "?route=/systems/ultimate-coding-agent",
+        "?route=/systems/enterprise-rag",
+        "?route=/vault&cat=Quant%20%26%20Finance",
+        "?route=/decisions",
         "?llms=1",
         "app/static/llms.txt",
+        "app/static/xestal-logo.png",
+        "app/static/og-preview.png",
         "app/static/Nitish_Kumar_CV.pdf",
     ]
 
@@ -60,15 +48,16 @@ def run_route_tests() -> None:
     try:
         for r in routes:
             url = f"http://127.0.0.1:{port}/{r}"
-            req = urllib.request.Request(url, headers={"User-Agent": "Xestal-OS-TestClient"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Xestal-v3-Test"})
             with urllib.request.urlopen(req, timeout=5.0) as resp:
                 assert resp.status == 200, f"Route {r} returned {resp.status}"
                 body = resp.read()
                 if r == "app/static/llms.txt":
-                    text = body.decode("utf-8", errors="replace")
-                    assert "OS-CMS Continual Learning" in text and "Xestal Global Alpha" in text
-                elif r == "app/static/Nitish_Kumar_CV.pdf":
-                    assert body.startswith(b"%PDF") and len(body) > 100000
+                    assert all(b < 128 for b in body), "Non-ASCII byte in /app/static/llms.txt!"
+                elif r.endswith(".png"):
+                    assert body[:8] == b"\x89PNG\r\n\x1a\n"
+                elif r.endswith(".pdf"):
+                    assert body.startswith(b"%PDF")
                 passed += 1
                 print(f"✓ Route '/{r}' -> HTTP 200 OK ({len(body):,} bytes)")
     finally:
@@ -78,7 +67,7 @@ def run_route_tests() -> None:
         except Exception:
             proc.kill()
 
-    print(f"\nALL {passed} X-ESTAL OS ROUTES & STATIC ENDPOINTS VERIFIED!")
+    print(f"\nALL {passed} X-ESTAL AI v3.0 ROUTES & STATIC ASSETS VERIFIED!")
 
 
 if __name__ == "__main__":

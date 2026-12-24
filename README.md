@@ -1,59 +1,33 @@
-# X-ESTAL OS — AI & Agentic Systems Control Plane
+# X-ESTAL AI — Multi-Page AI Research & Systems Portfolio (v3.0)
 
-Interactive dark-mode **AI Systems Control Plane** portfolio for **Nitish Kumar (`X-ESTAL AI`)** — featuring original continual learning research (`OS-CMS`), multi-market AI analytics (`Xestal Global Alpha`), Dockerized multi-agent engineering (`Ultimate Coding Agent`), benchmarked Hybrid RAG (`Xestal Enterprise RAG Engine`), a filterable Systems Vault, and real architectural decision records (`DECISIONS.md`).
-
----
-
-## Key Features
-
-- **Dark-Mode Engineering Control Room Aesthetic:** Obsidian (`#09090B`), card surfaces (`#111114`), crisp 1px borders (`#27272A`), electric cyan (`#06B6D4`), emerald (`#10B981`), `Space Grotesk` / `Inter` / `JetBrains Mono`.
-- **Recruiter vs. Engineer Mode Toggle (Top Navbar):**
-  - *Recruiter Mode (Default):* Crisp impact summaries, prominent live demo buttons, 1-click resume download & contact actions.
-  - *Engineer Mode:* Reveals inline SVG architecture diagrams, Docker run commands, verified benchmarks, failure modes, and engineering tradeoffs across every system.
-- **Command Palette (`Ctrl + K` / `Cmd + K`):** Keyboard-accessible launcher to jump to any section, toggle lens mode, copy emails/Docker commands, download the PDF resume, or open links.
-- **Interactive "Ask X-ESTAL" Hero Terminal:** Zero-latency local CLI console (no API rate limits) with clickable chips (`> explain --project global-alpha`, `> read --research os-cms`, `> stack --production`, `> hire --nitish`) plus custom command parsing.
-- **Future-Proof `/llms.txt` Endpoint:** Generated automatically from centralized `data/portfolio.json` into:
-  - `llms.txt` (repo root)
-  - `public/llms.txt` (static host deploy)
-  - `static/llms.txt` (served by Streamlit at `/app/static/llms.txt`)
-  - `/?llms=1` query fallback inside `app.py`
-  - Built-in interactive modal viewer in the footer.
-- **Dual Deployment Targets (Zero Node Build Required):**
-  1. **Streamlit Community Cloud** (`app.py`, branch `main`) — renders the full-viewport X-ESTAL OS control plane.
-  2. **Standalone Static Build** (`public/index.html` via `python scripts/build_static.py`) — ready for Vercel, Netlify, or GitHub Pages with full `<head>` OpenGraph / Twitter / JSON-LD tags.
+Agency-grade editorial AI research & systems portfolio for **Nitish Kumar (`X-ESTAL AI`)** — featuring a warm alabaster editorial palette (`#F7F6F2`, `#FFFFFF`, `#0F172A`, `#2563EB` Cobalt, `#059669` Emerald, `#E11D48` Coral), custom X-ESTAL brand logo across Navbar/Hero/Favicon/OpenGraph, true multi-page routing, interactive node-graph architecture explorers, animated benchmark charts, and a Slide-Over Systems Vault drawer.
 
 ---
 
-## Featured Research & Production Systems
+## Multi-Page Architecture
 
-| System | Role | Highlights | Links |
-| :--- | :--- | :--- | :--- |
-| **OS-CMS Continual Learning** | Original Research | Frozen `Spark-X2.6-4B` + Dual-State `(h_t, h_mean)` + SHA-256 bank freezing · P1 `99.33%` / P2 `97.33%` / P3.5 `100.00%` zero-token (`0.00%` forgetting) | [GitHub](https://github.com/XestalNitish/os-cms-continual-learning) |
-| **Xestal Global Alpha** | Lead Flagship (Live) | Free-first multi-market AI analytics (India, US, ETFs, Crypto) · Purged WF-CV · Docker (`82` pulls) | [Live Demo](https://xestal-global-alpha.streamlit.app) · [GitHub](https://github.com/XestalNitish/xestal-global-alpha) · [Docker Hub](https://hub.docker.com/r/xestalnitish/xestal-global-alpha) |
-| **Ultimate Coding Agent** | Multi-Agent Studio | 10-node LangGraph · Research + RAG + Code + AST fix · Docker (`140` pulls) | [Live Demo](https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app) · [GitHub](https://github.com/XestalNitish/ultimate-coding-agent) · [Docker Hub](https://hub.docker.com/r/xestalnitish/ultimate_coding_agent) |
-| **Xestal Enterprise RAG Engine** | Hybrid RAG | 50/50 BM25 + Chroma MMR · `95.8%` retrieval hit rate (`46/48`), `5/5` OOS refusal | [Live Demo](https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app) · [GitHub](https://github.com/XestalNitish/xestal-enterprise-rag-engine) · [Streamlit Hub](https://share.streamlit.io/user/xestalnitish) |
-
-See [DECISIONS.md](DECISIONS.md) for architectural tradeoff records and [llms.txt](llms.txt) for the machine-readable summary.
+| Route | Page | Key Interactive Features |
+| :--- | :--- | :--- |
+| `/` | **Home** | Split hero with embossed X-ESTAL logo badge (3D tilt), live 3-system mini-preview (`OS-CMS`, `Global Alpha`, `Coding Agent`) with animated counters, and 4 tactile Bento portal cards |
+| `/research` | **Research Lab (`OS-CMS`)** | Clickable 4-node architecture flow with right-side Inspector Panel + animated Phase 1 / Phase 2 / Phase 3.5 benchmark charts + CLI repro notes |
+| `/systems` | **Flagship Directory** | Visual overview of Top 3 flagships with mini pipeline thumbnails and key outcome KPIs |
+| `/systems/global-alpha` | **Xestal Global Alpha** | Recruiter / Engineer lens toggle, deterministic vs. model pipeline inspector, Docker run command, live demo CTA |
+| `/systems/ultimate-coding-agent` | **Ultimate Coding Agent** | 10-node LangGraph case study, Docker Hub (`140` pulls), `_clean_env` + AST safety boundary breakdown |
+| `/systems/enterprise-rag` | **Enterprise RAG Engine** | 50/50 BM25 + Chroma MMR case study, `95.8%` retrieval hit rate (`46/48`), honest `28 gen / 2 ret` split |
+| `/vault` | **Systems Vault** | Category pills (`All`, `Agentic AI`, `Quant & Finance`, `Deep Learning`) + live search + **Slide-Over Quick-Inspect Drawer** |
+| `/decisions` | **Playbook & Contact** | Expandable `DECISIONS.md` ADR accordions + 1-click Copy Email, Resume PDF download, and verified social links |
 
 ---
 
-## Architecture
+## Highlights & Endpoints
 
-```text
-data/portfolio.json        # Centralized single source of truth
-frontend/
-  ├── template.html        # Semantic HTML5 shell + SEO / OpenGraph / JSON-LD
-  ├── styles.css           # Obsidian IDE design system (375px–1440px+)
-  └── app.js               # Zero-dependency OS controller
-services/
-  ├── portfolio_service.py # Loader, /llms.txt generator & HTML bundler
-  ├── data_service.py      # Backwards-compatible wrapper
-  └── resume_service.py    # Real PDF resume handler
-scripts/build_static.py    # Builds public/index.html + llms.txt + static assets
-app.py                     # Streamlit Community Cloud entrypoint
-DECISIONS.md               # Standalone ADR documentation
-tests/                     # Automated unit & HTTP route verification suites
-```
+- **Theme Toggle:** Defaults to **Warm Alabaster Light (`#F7F6F2`)**, with an optional **Slate-Navy (`#0F172A`)** toggle in the navbar.
+- **Command Palette (`Ctrl + K` / `Cmd + K`):** Frosted-glass quick launcher for all pages, case studies, lens/theme toggles, copy actions, and resume download.
+- **Custom X-ESTAL Brand Assets:** Integrated from `assets/xestal-logo.png` (optimized into `xestal-logo-badge.png`, `xestal-favicon.png`, and `assets/og-preview.png`).
+- **Machine-Readable `/llms.txt`:** Pure 7-bit ASCII summary at [llms.txt](llms.txt), `public/llms.txt`, `/app/static/llms.txt`, `/?llms=1`, and in-app modal viewer.
+- **Dual Deployment Ready:**
+  - **Streamlit Community Cloud:** `app.py` on branch `main` (zero Node build required).
+  - **Standalone Static Host (Vercel / Netlify / GitHub Pages):** `public/` built by `python scripts/build_static.py` with full `<head>` OpenGraph / Twitter / JSON-LD tags.
 
 ---
 
@@ -61,21 +35,21 @@ tests/                     # Automated unit & HTTP route verification suites
 
 ```bash
 pip install -r requirements.txt
-python scripts/build_static.py   # Regenerate public/index.html, llms.txt & static assets
-python tests/test_services.py    # Validate data, metrics, /llms.txt, CV, SEO & build
-python tests/test_routes.py      # Verify HTTP 200 across Streamlit & /app/static/llms.txt
+python scripts/build_static.py   # Compile public/index.html, llms.txt & static assets
+python tests/test_services.py    # Validate schema, routes, assets, ASCII /llms.txt, SEO
+python tests/test_routes.py      # Verify HTTP 200 across Streamlit routes & static assets
 streamlit run app.py             # Launch locally at http://localhost:8501
 ```
 
 ---
 
-## Links
+## Verified Links
 
 - **GitHub:** [github.com/XestalNitish](https://github.com/XestalNitish)
 - **LinkedIn:** [linkedin.com/in/nitish-kumar-ai](https://www.linkedin.com/in/nitish-kumar-ai)
 - **Streamlit Hub:** [share.streamlit.io/user/xestalnitish](https://share.streamlit.io/user/xestalnitish)
 - **Docker Hub:** [hub.docker.com/u/xestalnitish](https://hub.docker.com/u/xestalnitish)
-- **Instagram (Build-in-Public):** [@x_estal_nitish](https://www.instagram.com/x_estal_nitish)
+- **Instagram:** [@x_estal_nitish](https://www.instagram.com/x_estal_nitish)
 - **Email:** [nkumar22573@gmail.com](mailto:nkumar22573@gmail.com)
 
 MIT License · © Nitish Kumar (`X-ESTAL AI`)

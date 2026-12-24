@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="recruiter">
+<html lang="en" data-theme="light" data-lens="recruiter">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>__SEO_TITLE__</title>
   <meta name="description" content="__SEO_DESC__" />
   <meta name="author" content="Nitish Kumar (X-ESTAL AI)" />
-  <meta name="keywords" content="Nitish Kumar, X-ESTAL AI, X-ESTAL OS, AI Engineer, Agentic AI, LangGraph, Continual Learning, OS-CMS, RAG, Xestal Global Alpha, Docker, Python" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="keywords" content="Nitish Kumar, X-ESTAL AI, Agentic AI, Continual Learning, OS-CMS, Xestal Global Alpha, Ultimate Coding Agent, Hybrid RAG, LangGraph, Docker, Python" />
+  <meta name="theme-color" content="#F7F6F2" />
   <link rel="canonical" href="__SEO_URL__" />
+  <link rel="icon" type="image/png" href="__FAVICON_DATA_URI__" />
+  <link rel="apple-touch-icon" href="__FAVICON_DATA_URI__" />
   <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
 
   <!-- OpenGraph (LinkedIn / WhatsApp / Slack) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="X-ESTAL OS" />
+  <meta property="og:site_name" content="X-ESTAL AI" />
   <meta property="og:title" content="__SEO_TITLE__" />
   <meta property="og:description" content="__SEO_DESC__" />
   <meta property="og:url" content="__SEO_URL__" />
@@ -27,302 +29,142 @@
   <meta name="twitter:description" content="__SEO_DESC__" />
   <meta name="twitter:image" content="__SEO_OG_IMAGE__" />
 
-  <!-- Structured Data (JSON-LD) -->
+  <!-- Structured Data -->
   <script type="application/ld+json">__JSON_LD__</script>
 
-  <!-- Fonts -->
+  <!-- Typography: Plus Jakarta Sans + Space Grotesk + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>__INLINE_CSS__</style>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="paper-texture" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       PINNED CONTROL PLANE NAVBAR
+       STICKY EDITORIAL TOP NAVBAR
        ===================================================================== -->
-  <header class="navbar" id="top">
+  <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" data-scroll="#top" aria-label="X-ESTAL OS Home">
-        <span class="status-pulse" aria-hidden="true"></span>
-        <span class="brand-text">X-ESTAL <span class="brand-cyan">OS</span></span>
-        <span class="brand-ver mono">v2.4</span>
+      <a href="#/" class="brand" data-route="/" aria-label="X-ESTAL AI Home">
+        <img alt="X-ESTAL Logo" class="nav-logo" data-brand-logo width="38" height="38" />
+        <span class="brand-wordmark">
+          X-ESTAL<span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-tag mono">AI LAB</span>
+        </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#research" data-scroll="#research">Research</a>
-        <a href="#systems" data-scroll="#systems">Flagships</a>
-        <a href="#vault" data-scroll="#vault">Vault</a>
-        <a href="#decisions" data-scroll="#decisions">Decisions</a>
-        <a href="#contact" data-scroll="#contact">Contact</a>
+      <nav class="nav-links" aria-label="Primary pages">
+        <a href="#/" data-route="/" class="nav-link">Home</a>
+        <a href="#/research" data-route="/research" class="nav-link">Research</a>
+        <a href="#/systems" data-route="/systems" class="nav-link">Systems</a>
+        <a href="#/vault" data-route="/vault" class="nav-link">Vault</a>
+        <a href="#/decisions" data-route="/decisions" class="nav-link">Decisions</a>
       </nav>
 
       <div class="nav-controls">
-        <!-- Recruiter vs Engineer Mode Toggle -->
-        <div class="mode-toggle" role="group" aria-label="View mode toggle">
-          <button type="button" class="mode-btn active" data-set-mode="recruiter" aria-pressed="true" title="Clean impact summaries and quick actions">
-            <span class="mode-label-full">Recruiter</span>
-            <span class="mode-label-short">REC</span>
-          </button>
-          <button type="button" class="mode-btn" data-set-mode="engineer" aria-pressed="false" title="Architecture diagrams, Docker commands, metrics & failure modes">
-            <span class="mode-label-full">Engineer</span>
-            <span class="mode-label-short">ENG</span>
-          </button>
-        </div>
-
-        <!-- Command Palette Trigger -->
-        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette">
-          <span class="cmd-trigger-icon" aria-hidden="true">⌘</span>
-          <span class="cmd-trigger-text mono">Ctrl+K</span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Light or Slate-Navy theme" title="Switch Warm Alabaster Light / Slate-Navy">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
         </button>
 
-        <!-- Mobile Menu Toggle -->
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <button type="button" class="cmd-btn" id="cmdTrigger" aria-label="Open command palette">
+          <span class="cmd-btn-label">Search</span>
+          <kbd class="mono">⌘K</kbd>
+        </button>
+
+        <button type="button" class="nav-resume-btn" data-action="download-resume">Resume ↓</button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <a href="#research" data-scroll="#research">01 // Research Lab (OS-CMS)</a>
-      <a href="#systems" data-scroll="#systems">02 // Flagship Systems</a>
-      <a href="#vault" data-scroll="#vault">03 // Systems Vault</a>
-      <a href="#decisions" data-scroll="#decisions">04 // Engineering Decisions</a>
-      <a href="#contact" data-scroll="#contact">05 // Contact &amp; Links</a>
-      <div class="mobile-drawer-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-action="download-resume">Download Resume ↓</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="copy-email">Copy Email</button>
+      <a href="#/" data-route="/" class="mobile-link">Home</a>
+      <a href="#/research" data-route="/research" class="mobile-link">Research Lab · OS-CMS</a>
+      <a href="#/systems" data-route="/systems" class="mobile-link">Flagship Systems (3)</a>
+      <a href="#/vault" data-route="/vault" class="mobile-link">Systems Vault (6)</a>
+      <a href="#/decisions" data-route="/decisions" class="mobile-link">Playbook &amp; Contact</a>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-cobalt btn-sm" data-action="download-resume">Download Resume ↓</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="copy-email">Copy Email</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===================================================================
-         HERO + INTERACTIVE "ASK X-ESTAL" TERMINAL
-         =================================================================== -->
-    <section class="hero section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="status-badge mono">
-            <span class="status-pulse"></span>
-            <span id="heroAvailability">OPEN TO AI ENGINEER INTERNSHIPS &amp; ENTRY-LEVEL ROLES</span>
-          </div>
-
-          <h1 class="hero-title">
-            Nitish Kumar
-            <span class="hero-brand-sub">X-ESTAL AI · Control Plane</span>
-          </h1>
-
-          <p class="hero-headline" id="heroHeadline"></p>
-          <p class="hero-sub" id="heroSub"></p>
-
-          <div class="hero-cta-row">
-            <a href="#systems" data-scroll="#systems" class="btn btn-primary">Explore Systems →</a>
-            <button type="button" class="btn btn-cyan" data-action="download-resume">Download Resume ↓</button>
-            <button type="button" class="btn btn-ghost" data-action="copy-email">Copy Email</button>
-          </div>
-
-          <div class="hero-quick-links mono">
-            <a href="https://github.com/XestalNitish" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <span class="sep">·</span>
-            <a href="https://www.linkedin.com/in/nitish-kumar-ai" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <span class="sep">·</span>
-            <a href="https://hub.docker.com/u/xestalnitish" target="_blank" rel="noopener noreferrer">Docker Hub ↗</a>
-            <span class="sep">·</span>
-            <a href="https://share.streamlit.io/user/xestalnitish" target="_blank" rel="noopener noreferrer">Streamlit ↗</a>
-          </div>
-        </div>
-
-        <!-- Interactive Ask X-ESTAL Hero Terminal -->
-        <div class="terminal-window" aria-label="Interactive Ask X-ESTAL Terminal">
-          <div class="terminal-bar">
-            <div class="term-dots" aria-hidden="true">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-amber"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <div class="term-title mono">ask-xestal — zero-latency local console</div>
-            <button type="button" class="term-clear mono" id="termClear" title="Clear console">clear</button>
-          </div>
-
-          <div class="terminal-body mono" id="termOutput" role="log" aria-live="polite"></div>
-
-          <div class="term-chips" id="termChips" aria-label="Quick terminal commands"></div>
-
-          <form class="term-input-row" id="termForm" autocomplete="off">
-            <label for="termInput" class="term-prompt mono" aria-label="Terminal prompt">❯</label>
-            <input
-              type="text"
-              id="termInput"
-              class="term-input mono"
-              placeholder="Try: help, explain --project global-alpha, mode engineer"
-              spellcheck="false"
-            />
-            <button type="submit" class="term-send mono" aria-label="Run command">RUN</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- Mode Indicator Banner + Telemetry Strip -->
-      <div class="container">
-        <div class="telemetry-strip" id="telemetryStrip"></div>
-        <div class="mode-status-bar mono" id="modeStatusBar">
-          <span>
-            <span class="mode-dot"></span>
-            Active Lens: <strong id="modeStatusLabel">RECRUITER MODE</strong>
-            <span class="mode-status-desc" id="modeStatusDesc">— Showing concise impact summaries, live demos &amp; 1-click resume/contact.</span>
-          </span>
-          <button type="button" class="inline-switch" data-action="toggle-mode" id="modeInlineBtn">Switch to Engineer Mode →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 1: RESEARCH LAB SPOTLIGHT (OS-CMS)
-         =================================================================== -->
-    <section class="section" id="research">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker mono">01 // RESEARCH LAB SPOTLIGHT</div>
-          <h2 class="section-title">Original Continual Learning Research</h2>
-          <p class="section-desc">Zero-forgetting adaptation on frozen consumer-grade LLM weights with verifiable multi-seed benchmarks.</p>
-        </div>
-        <div id="researchRoot"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 2: FLAGSHIP PRODUCTION SYSTEMS
-         =================================================================== -->
-    <section class="section" id="systems">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker mono">02 // FLAGSHIP PRODUCTION SYSTEMS</div>
-          <h2 class="section-title">Deployed Multi-Agent, Quant &amp; RAG Systems</h2>
-          <p class="section-desc">Toggle <strong>Engineer Mode</strong> in the navbar (or press <kbd>Ctrl+K</kbd>) to inspect architecture diagrams, Docker commands, benchmarks, and real failure modes.</p>
-        </div>
-        <div class="flagships-list" id="flagshipsRoot"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 3: THE SYSTEMS VAULT
-         =================================================================== -->
-    <section class="section" id="vault">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <div class="section-kicker mono">03 // THE SYSTEMS VAULT</div>
-            <h2 class="section-title">Additional Deployed &amp; Benchmarked Systems</h2>
-            <p class="section-desc">Filterable repository index across Agentic AI, Quant &amp; Finance, and Deep Learning.</p>
-          </div>
-          <div class="filter-pills" id="vaultFilters" role="tablist" aria-label="Filter systems by category"></div>
-        </div>
-        <div class="vault-grid" id="vaultRoot"></div>
-
-        <!-- Compact Earlier / Additional Public Repos -->
-        <div class="archive-box">
-          <div class="archive-head mono">
-            <span>// OTHER PUBLIC REPOSITORIES (FOUNDATIONS &amp; DETERMINISTIC PIPELINES)</span>
-          </div>
-          <div class="archive-rows" id="archiveRoot"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 4: ENGINEERING DECISIONS (DECISIONS.md)
-         =================================================================== -->
-    <section class="section" id="decisions">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <div class="section-kicker mono">04 // ENGINEERING DECISIONS (DECISIONS.md)</div>
-            <h2 class="section-title">Real Architectural Tradeoffs</h2>
-            <p class="section-desc">Why these systems look the way they do—grounded in failure logs, hardware limits, and benchmark splits.</p>
-          </div>
-          <a href="https://github.com/XestalNitish/xestal-portfolio/blob/main/DECISIONS.md" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm mono">View DECISIONS.md ↗</a>
-        </div>
-        <div class="accordion-list" id="decisionsRoot"></div>
-
-        <!-- Compact Technical Stack Matrix -->
-        <div class="skills-strip" id="skillsRoot"></div>
-      </div>
-    </section>
+  <!-- =====================================================================
+       ACTIVE PAGE OUTLET (Multi-Page SPA)
+       ===================================================================== -->
+  <main class="main-shell">
+    <div id="pageView" class="page-view"></div>
   </main>
 
   <!-- =====================================================================
-       SECTION 5: FAST-TRACK CONTACT FOOTER
+       CLEAN EDITORIAL FOOTER
        ===================================================================== -->
-  <footer class="footer section" id="contact">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="contact-left">
-          <div class="section-kicker mono">05 // FAST-TRACK CONTACT</div>
-          <h2 class="contact-title">Let's build reliable AI systems.</h2>
-          <p class="contact-desc" id="contactBio"></p>
-          <div class="contact-meta mono" id="contactMeta"></div>
-          <div class="contact-actions">
-            <button type="button" class="btn btn-primary" data-action="copy-email" id="copyPrimaryEmailBtn">Copy Email (nkumar22573@gmail.com)</button>
-            <button type="button" class="btn btn-cyan" data-action="download-resume">Download Resume (PDF) ↓</button>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nkumar22573@gmail.com&su=AI%20Engineering%20Inquiry%20-%20Nitish%20Kumar%20(X-ESTAL)" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Gmail Web ↗</a>
-          </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <img alt="X-ESTAL" class="footer-logo" data-brand-logo width="28" height="28" />
+        <div>
+          <div class="footer-title">Nitish Kumar · X-ESTAL AI</div>
+          <div class="footer-sub mono">Verifiable Agentic AI &amp; Continual Learning · © <span id="footerYear">2026</span></div>
         </div>
-
-        <div class="contact-links-grid mono" id="contactLinksGrid"></div>
       </div>
 
-      <div class="footer-bottom mono">
-        <div>
-          <span class="status-pulse"></span>
-          <span>X-ESTAL OS · Nitish Kumar (X-ESTAL AI) · © <span id="footerYear">2026</span></span>
-        </div>
-        <div class="footer-bottom-right">
-          <button type="button" class="link-btn" id="llmsBtn" title="Inspect machine-readable /llms.txt">View /llms.txt</button>
-          <span class="sep">·</span>
-          <a href="#top" data-scroll="#top">Back to Top ↑</a>
-        </div>
+      <div class="footer-links mono">
+        <a href="#/research" data-route="/research">Research</a>
+        <a href="#/systems" data-route="/systems">Systems</a>
+        <a href="#/vault" data-route="/vault">Vault</a>
+        <a href="#/decisions" data-route="/decisions">Contact</a>
+        <span class="footer-sep">·</span>
+        <button type="button" class="footer-link-btn" id="openLlmsBtn">/llms.txt</button>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       COMMAND PALETTE (Ctrl+K / Cmd+K)
+       SLIDE-OVER QUICK-INSPECT DRAWER (Vault)
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="slide-drawer" role="dialog" aria-modal="true" aria-label="System quick inspect">
+      <div class="drawer-head">
+        <div id="drawerHeadMeta"></div>
+        <button type="button" class="icon-close" id="drawerClose" aria-label="Close drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       FROSTED-GLASS COMMAND PALETTE (Ctrl+K / Cmd+K)
        ===================================================================== -->
   <div class="modal-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="X-ESTAL OS Command Palette">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-search-row">
-        <span class="cmd-search-icon mono">❯</span>
-        <input
-          type="text"
-          id="cmdSearch"
-          class="cmd-search mono"
-          placeholder="Jump to project, copy email, toggle mode, download CV..."
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <kbd class="cmd-esc mono" id="cmdClose">ESC</kbd>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cmd-search-svg" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdSearch" class="cmd-search" placeholder="Jump to /research, /systems/global-alpha, copy email..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="cmd-esc mono" id="cmdClose">ESC</button>
       </div>
       <div class="cmd-results" id="cmdResults" role="listbox"></div>
       <div class="cmd-footer mono">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-        <span><kbd>↵</kbd> execute</span>
-        <span><kbd>ESC</kbd> close</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>ESC</kbd> Close</span>
       </div>
     </div>
   </div>
 
-  <!-- /llms.txt Viewer Modal -->
+  <!-- /llms.txt Modal -->
   <div class="modal-backdrop" id="llmsBackdrop" hidden>
     <div class="cmd-modal llms-modal" role="dialog" aria-modal="true" aria-label="Machine-readable llms.txt">
       <div class="cmd-search-row" style="justify-content:space-between;">
-        <span class="mono" style="color:var(--cyan);font-size:0.82rem;font-weight:600;">/llms.txt — AI Recruiter Agent Summary</span>
-        <div style="display:flex;gap:0.5rem;align-items:center;">
-          <button type="button" class="btn btn-ghost btn-xs mono" id="copyLlmsBtn">Copy</button>
+        <span class="mono" style="font-size:0.8rem;font-weight:700;color:var(--cobalt);">/llms.txt — AI Recruiter Manifest</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-secondary btn-xs" id="copyLlmsBtn">Copy</button>
           <button type="button" class="cmd-esc mono" id="llmsClose">ESC</button>
         </div>
       </div>
@@ -330,15 +172,15 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Injected Data -->
   <script>
     window.__XESTAL_DATA__ = __PORTFOLIO_JSON__;
     window.__XESTAL_LLMS_TXT__ = __LLMS_JSON__;
     window.__XESTAL_INITIAL__ = __INITIAL_STATE_JSON__;
     window.__XESTAL_RESUME_B64__ = __RESUME_B64_JSON__;
+    window.__XESTAL_LOGO_URI__ = __LOGO_BADGE_JSON__;
   </script>
   <script>__INLINE_JS__</script>
 </body>

@@ -1,7 +1,6 @@
 """
 data_service.py
-Backwards-compatible access layer over centralized data/portfolio.json
-(with graceful fallback to legacy JSON files if referenced by older helpers).
+Backwards-compatible access layer over centralized data/portfolio.json (v3.0).
 """
 
 import json
@@ -23,7 +22,6 @@ def load_json_file(filename: str) -> Any:
 
 
 def get_profile() -> Dict[str, Any]:
-    """Returns developer identity normalized from centralized portfolio.json."""
     p = load_portfolio()
     ident = p["identity"]
     links = ident["links"]
@@ -39,7 +37,7 @@ def get_profile() -> Dict[str, Any]:
         "email": ident["email"],
         "email_secondary": ident["email_secondary"],
         "headline": ident["headline"],
-        "bio_short": ident["bio_short"],
+        "bio_short": ident["value_prop"],
         "bio_full": ident["bio_full"],
         "location": ident["location"],
         "status_text": ident["availability"],
@@ -50,29 +48,28 @@ def get_profile() -> Dict[str, Any]:
 
 
 def get_all_projects() -> List[Dict[str, Any]]:
-    """Returns unified project list (research + flagships + vault)."""
     p = load_portfolio()
     items: List[Dict[str, Any]] = []
     r = p["research"]
     items.append({
-        "id": r["id"],
+        "id": "os-cms",
         "name": r["title"],
         "flagship": True,
         "category": ["Research", "Continual Learning"],
         "repo_url": r["repo_url"],
         "live_demo_url": None,
-        "description": r["summary"],
+        "description": r["subtitle"],
         "tech_stack": ["Spark-X2.6-4B", "llama.cpp", "Dual-State OS-CMS", "SHA-256"],
     })
     for f in p["flagships"]:
         items.append({
-            "id": f["id"],
+            "id": f["slug"],
             "name": f["name"],
             "flagship": True,
             "category": ["Flagship", "Agentic AI"],
             "repo_url": f["github_url"],
             "live_demo_url": f.get("live_demo_url"),
-            "description": f["recruiter_summary"],
+            "description": f["executive_impact"],
             "tech_stack": f["stack"],
         })
     for v in p["vault"]:

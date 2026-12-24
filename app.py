@@ -1,37 +1,40 @@
 """
-app.py — X-ESTAL OS: Interactive AI Systems Control Plane
-=========================================================
+app.py — X-ESTAL AI Multi-Page Portfolio (v3.0)
+================================================
 Streamlit Community Cloud entrypoint for Nitish Kumar (X-ESTAL AI).
-Renders the full-viewport zero-latency X-ESTAL OS frontend (HTML5/CSS3/JS/SVG)
-hydrated directly from centralized data/portfolio.json, while keeping 100%
-Streamlit Cloud compatibility, static /app/static/llms.txt serving, and
-raw ?llms=1 crawler support.
+Serves the editorial Warm Alabaster multi-page application with custom
+X-ESTAL brand logo favicon, query-param deep linking (?route=/research),
+static asset serving (/app/static/llms.txt, /app/static/xestal-logo.png),
+and raw ?llms=1 crawler fallback.
 """
 
 import urllib.parse
+from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
 from services.portfolio_service import build_app_html, generate_llms_txt, load_portfolio
 
-# 1. Load metadata & configure Streamlit page
+ROOT_DIR = Path(__file__).resolve().parent
+FAVICON_FILE = ROOT_DIR / "assets" / "xestal-favicon.png"
+
 PORTFOLIO = load_portfolio()
 META = PORTFOLIO["meta"]
 
 st.set_page_config(
     page_title=META["title"],
-    page_icon="⚡",
+    page_icon=str(FAVICON_FILE) if FAVICON_FILE.exists() else "⚡",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# 2. Machine-readable /llms.txt query fallback (also served statically at /app/static/llms.txt)
+# Machine-readable /llms.txt query fallback
 query_llms = st.query_params.get("llms", "")
 query_view = st.query_params.get("view", "")
 if query_llms in ("1", "true", "txt") or query_view in ("llms", "llms.txt"):
     st.markdown(
         """<style>
-        html, body, .stApp { background: #09090B; color: #FAFAFA; }
+        html, body, .stApp { background: #F7F6F2; color: #0F172A; }
         #MainMenu, footer, header, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
         </style>""",
         unsafe_allow_html=True,
@@ -39,48 +42,58 @@ if query_llms in ("1", "true", "txt") or query_view in ("llms", "llms.txt"):
     st.code(generate_llms_txt(PORTFOLIO), language="markdown")
     st.stop()
 
-# 3. Map URL query params -> initial OS state
-TAB_TO_SECTION = {
-    "home": "top",
-    "research": "research",
-    "os-cms": "research",
-    "systems": "systems",
-    "projects": "systems",
-    "global-alpha": "global-alpha",
-    "coding-agent": "coding-agent",
-    "rag": "rag",
-    "vault": "vault",
-    "decisions": "decisions",
-    "case_studies": "decisions",
-    "skills": "decisions",
-    "about": "contact",
-    "contact": "contact",
+# Map URL query params -> multi-page route & lens
+ALIAS_TO_ROUTE = {
+    "": "/",
+    "/": "/",
+    "home": "/",
+    "/home": "/",
+    "research": "/research",
+    "/research": "/research",
+    "os-cms": "/research",
+    "systems": "/systems",
+    "/systems": "/systems",
+    "projects": "/systems",
+    "global-alpha": "/systems/global-alpha",
+    "/systems/global-alpha": "/systems/global-alpha",
+    "coding-agent": "/systems/ultimate-coding-agent",
+    "ultimate-coding-agent": "/systems/ultimate-coding-agent",
+    "/systems/ultimate-coding-agent": "/systems/ultimate-coding-agent",
+    "rag": "/systems/enterprise-rag",
+    "enterprise-rag": "/systems/enterprise-rag",
+    "/systems/enterprise-rag": "/systems/enterprise-rag",
+    "vault": "/vault",
+    "/vault": "/vault",
+    "decisions": "/decisions",
+    "/decisions": "/decisions",
+    "contact": "/decisions",
+    "/contact": "/decisions",
 }
 
-raw_tab = st.query_params.get("section", st.query_params.get("tab", ""))
-tab_key = urllib.parse.unquote_plus(raw_tab).strip().lower() if raw_tab else ""
-initial_section = TAB_TO_SECTION.get(tab_key, "")
+raw_route = st.query_params.get("route", st.query_params.get("tab", ""))
+route_key = urllib.parse.unquote_plus(raw_route).strip().lower() if raw_route else ""
+initial_route = ALIAS_TO_ROUTE.get(route_key, "/")
 
-raw_mode = st.query_params.get("mode", "")
-initial_mode = raw_mode.strip().lower() if raw_mode.strip().lower() in ("recruiter", "engineer") else ""
+raw_lens = st.query_params.get("lens", st.query_params.get("mode", ""))
+initial_lens = raw_lens.strip().lower() if raw_lens.strip().lower() in ("recruiter", "engineer") else ""
 
 raw_cat = st.query_params.get("cat", "")
 initial_cat = urllib.parse.unquote_plus(raw_cat).strip() if raw_cat else "All"
 
 initial_state = {
-    "section": initial_section,
-    "mode": initial_mode,
+    "route": initial_route,
+    "lens": initial_lens,
     "cat": initial_cat,
 }
 
-# 4. Strip Streamlit chrome & stretch the X-ESTAL OS iframe edge-to-edge (100vw x 100dvh)
+# Remove Streamlit boxy chrome and stretch the app edge-to-edge on Warm Alabaster canvas
 st.markdown(
     """<style>
     html, body, .stApp, [data-testid="stAppViewContainer"] {
-        color-scheme: dark !important;
+        color-scheme: light !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #09090B !important;
+        background: #F7F6F2 !important;
         overflow: hidden !important;
         height: 100vh !important;
         height: 100dvh !important;
@@ -116,12 +129,11 @@ st.markdown(
         margin: 0 !important;
         padding: 0 !important;
         z-index: 999999 !important;
-        background: #09090B !important;
+        background: #F7F6F2 !important;
     }
     </style>""",
     unsafe_allow_html=True,
 )
 
-# 5. Render self-contained interactive X-ESTAL OS control plane
 app_html = build_app_html(initial_state=initial_state, include_resume_b64=True)
 components.html(app_html, height=900, scrolling=True)
