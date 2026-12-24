@@ -1,5 +1,6 @@
 # Exclude Streamlit-only compatibility files from Vercel builds
 app.py
+streamlit_portal.html
 requirements.txt
 .streamlit/
 __pycache__/

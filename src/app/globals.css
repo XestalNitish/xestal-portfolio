@@ -4,6 +4,9 @@
 
 :root {
   color-scheme: dark;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --cobalt-deep: #0b1120;
   --cobalt-mid: #111a33;
   --glass-bg: rgba(19, 28, 54, 0.55);

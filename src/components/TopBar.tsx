@@ -11,7 +11,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl px-3.5 sm:px-4 spatial-glass">
-        <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="X-ESTAL Neural Canvas Home">
+        <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="X-ESTAL Nitish Home">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#0b1328]/90 ring-1 ring-cyan-400/40 shadow-[0_0_20px_rgba(6,182,212,0.22)] transition group-hover:ring-cyan-300/70">
             <img
               src="/xestal-logo-core.png"
@@ -25,7 +25,7 @@ export function TopBar() {
             X-ESTAL
             <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
             <span className="hidden font-mono text-[10px] font-medium tracking-widest text-cyan-300/80 sm:inline">
-              NEURAL
+              NITISH
             </span>
           </span>
         </Link>

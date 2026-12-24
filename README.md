@@ -1,6 +1,6 @@
-# X-ESTAL Neural Canvas — Interactive AI Systems Portfolio
+# X-ESTAL Nitish — Interactive AI Systems Portfolio
 
-Out-of-the-box interactive AI Systems & Research portfolio for **Nitish Kumar (`X-ESTAL AI`)**, built with **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion**.
+Out-of-the-box interactive AI Systems & Research portfolio for **Nitish Kumar (`X-ESTAL Nitish`)**, built with **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS + Framer Motion**.
 
 - **Aesthetic:** Atmospheric Midnight Cobalt-Glass (`#0B1120` → `#111A33`) with volumetric Cyan (`#06B6D4`), Emerald (`#10B981`), and Crimson (`#F43F5E`) aurora mesh gradients, subtle cursor-following spotlight, frosted spatial glass, and the custom X-ESTAL holographic core logo (no white box).
 - **Deploy Target:** Static export (`output: "export"`) ready for **Vercel**, **Netlify**, **Cloudflare Pages**, or **GitHub Pages** — Streamlit is strictly used for linking out to the live AI demos.

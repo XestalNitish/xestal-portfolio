@@ -1,6 +1,6 @@
-# Nitish Kumar (X-ESTAL AI) - X-ESTAL Neural Canvas
+# Nitish Kumar (X-ESTAL Nitish)
 
-> Architecting Agentic AI & Zero-Forgetting Systems.
+> Architecting Agentic AI Systems.
 
 ## Stack & Hosting
 - Framework: Next.js 15 (App Router, static export) + React 19 + TypeScript + Tailwind CSS + Framer Motion
@@ -21,7 +21,7 @@
 - Brand: X-ESTAL AI
 - Role: AI & Agentic Systems Engineer
 - Availability: Open to AI Engineer internships and entry-level roles
-- Location: Patna / Darbhanga, Bihar, India
+- Location: Darbhanga, Bihar, India
 - Primary Email: nkumar22573@gmail.com
 - Secondary Email: estalnitish@gmail.com
 - Resume PDF: /Nitish_Kumar_CV.pdf (2 pages, 177 KB)

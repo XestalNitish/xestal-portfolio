@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>X-ESTAL Nitish — Nitish Kumar | AI &amp; Agentic Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:dark;--cyan:#06b6d4;--emerald:#10b981;--crimson:#f43f5e;--bg1:#0b1120;--bg2:#111a33;--glass:rgba(19,28,54,.58);--glass-s:rgba(14,22,44,.82);--bd:rgba(255,255,255,.09);--spec:rgba(255,255,255,.17);--fd:"Space Grotesk",system-ui,sans-serif;--fs:"Inter",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.25) transparent}
+*::-webkit-scrollbar{width:7px;height:7px}*::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:999px}
+html,body{margin:0;padding:0;min-height:100vh;background:linear-gradient(155deg,#0b1120 0%,#0e1629 48%,#111a33 100%);background-attachment:fixed;color:#f8fafc;font-family:var(--fs);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.mono{font-family:var(--fm)}.disp{font-family:var(--fd)}
+.bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.032) 1px,transparent 1px);background-size:56px 56px;opacity:.8}
+.aur{position:absolute;border-radius:50%;filter:blur(115px)}
+.a1{top:-18%;left:-10%;width:60vw;height:60vw;max-width:740px;max-height:740px;background:radial-gradient(circle,rgba(6,182,212,.13),transparent 70%);animation:da 22s ease-in-out infinite}
+.a2{bottom:-20%;right:-8%;width:56vw;height:56vw;max-width:700px;max-height:700px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);animation:db 26s ease-in-out infinite}
+.a3{top:14%;right:14%;width:40vw;height:40vw;max-width:500px;max-height:500px;background:radial-gradient(circle,rgba(244,63,94,.07),transparent 70%);animation:dc 30s ease-in-out infinite}
+#spot{position:absolute;inset:0}
+@keyframes da{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5vw,4vh,0) scale(1.08)}}
+@keyframes db{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-5vw,-4vh,0) scale(.95)}}
+@keyframes dc{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-3vw,5vh,0)}}
+@keyframes spinS{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinR{from{transform:rotate(360deg)}to{transform:rotate(0)}}
+.glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--bd);border-top-color:var(--spec);box-shadow:0 20px 55px rgba(2,6,23,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.glass-s{background:var(--glass-s);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,255,255,.22);box-shadow:0 28px 80px rgba(2,6,23,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:40;padding:12px 16px 0}
+.tb-in{max-width:1120px;margin:0 auto;height:56px;border-radius:16px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:15px}
+.ring-sm{width:36px;height:36px;border-radius:50%;background:rgba(11,19,40,.92);border:1px solid rgba(6,182,212,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(6,182,212,.22)}
+.ring-sm img{width:28px;height:28px;object-fit:contain}
+.rdot{width:6px;height:6px;border-radius:50%;background:var(--crimson);box-shadow:0 0 8px rgba(244,63,94,.8)}
+.submark{font-family:var(--fm);font-size:10px;color:#67e8f9;letter-spacing:.12em}
+.tb-r{display:flex;align-items:center;gap:8px}
+.lens-grp{display:flex;padding:2px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(11,17,32,.7)}
+.lbtn{padding:4px 10px;border-radius:9px;font-family:var(--fm);font-size:11px;font-weight:600;color:#94a3b8}
+.lbtn.act-r{background:rgba(16,185,129,.22);color:#6ee7b7;box-shadow:inset 0 0 0 1px rgba(52,211,153,.4)}
+.lbtn.act-e{background:rgba(6,182,212,.22);color:#67e8f9;box-shadow:inset 0 0 0 1px rgba(34,211,238,.4)}
+.srch{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(11,17,32,.7);font-size:12px;color:#cbd5e1}
+.srch kbd{font-family:var(--fm);font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06)}
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 16px)}
+.dock-in{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px}
+.dbtn{padding:8px 14px;border-radius:999px;font-family:var(--fm);font-size:11px;font-weight:600;color:#94a3b8;display:inline-flex;align-items:center;gap:6px;transition:.16s}
+.dbtn:hover{color:#fff}
+.dbtn.act{color:#fff;background:linear-gradient(90deg,rgba(6,182,212,.24),rgba(16,185,129,.22));box-shadow:inset 0 0 0 1px rgba(34,211,238,.45)}
+.grad-tx{background:linear-gradient(110deg,#f8fafc 0%,#67e8f9 55%,#6ee7b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;font-family:var(--fm);font-size:10.5px;font-weight:600;border:1px solid rgba(52,211,153,.35);background:rgba(16,185,129,.12);color:#6ee7b7}
+.b-cyan{border-color:rgba(34,211,238,.38);background:rgba(6,182,212,.14);color:#67e8f9}
+.b-em{border-color:rgba(52,211,153,.38);background:rgba(16,185,129,.14);color:#6ee7b7}
+.b-cr{border-color:rgba(251,113,133,.38);background:rgba(244,63,94,.14);color:#fda4af}
+.btn-p{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:600;background:linear-gradient(90deg,#06b6d4,#10b981);color:#04101c;box-shadow:0 0 26px rgba(6,182,212,.3);transition:.15s}
+.btn-p:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-g{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;color:#e2e8f0}
+.btn-g:hover{border-color:rgba(34,211,238,.45);color:#67e8f9}
+.btn-s{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:500;color:#cbd5e1;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05)}
+.hero{text-align:center;padding:34px 0 18px}
+.hero h1{font-family:var(--fd);font-size:clamp(2.2rem,5vw,3.75rem);font-weight:700;letter-spacing:-.035em;margin:16px 0 0;line-height:1.05}
+.hero .tag{display:block;margin-top:8px;font-size:clamp(1.35rem,3vw,2.35rem);font-weight:600}
+.hero p{max-width:650px;margin:14px auto 0;font-size:15px;color:#cbd5e1;line-height:1.6}
+.ctas{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.topo{position:relative;max-width:960px;height:490px;margin:30px auto 0}
+.topo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:170px;height:170px;display:flex;align-items:center;justify-content:center;z-index:3}
+.core-glow{position:absolute;inset:0;border-radius:50%;filter:blur(26px);background:radial-gradient(circle,rgba(6,182,212,.38),rgba(16,185,129,.22) 50%,rgba(244,63,94,.12) 75%,transparent)}
+.orb1{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(34,211,238,.42);animation:spinS 34s linear infinite}
+.orb2{position:absolute;inset:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.08);animation:spinR 26s linear infinite}
+.core-disc{position:relative;width:138px;height:138px;border-radius:50%;background:linear-gradient(180deg,rgba(19,32,64,.92),rgba(10,16,32,.96));border:2px solid rgba(34,211,238,.52);box-shadow:0 0 46px rgba(6,182,212,.34);display:flex;align-items:center;justify-content:center}
+.core-disc img{width:108px;height:108px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(6,182,212,.45))}
+.core-lbl{position:absolute;bottom:-28px;font-family:var(--fm);font-size:10px;letter-spacing:.14em;color:#67e8f9;background:rgba(11,17,32,.85);border:1px solid rgba(255,255,255,.1);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.sat{position:absolute;transform:translate(-50%,-50%);width:205px;padding:13px 14px;border-radius:16px;text-align:left;z-index:4;transition:.2s}
+.sat.lit{border-color:rgba(103,232,249,.6);box-shadow:0 0 32px rgba(6,182,212,.25);transform:translate(-50%,-50%) scale(1.05)}
+.sat .t{font-family:var(--fd);font-weight:700;font-size:14px;margin-top:6px;color:#fff}
+.sat .m{display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;color:#94a3b8;margin-top:4px}
+.sat .m b{color:#6ee7b7}
+.tel{max-width:900px;margin:18px auto 0;border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.tel-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm{background:rgba(8,13,26,.7);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;text-align:center}
+.tm b{display:block;font-family:var(--fm);font-size:13px;color:#6ee7b7;white-space:nowrap}.tm span{font-family:var(--fm);font-size:9px;color:#94a3b8}
+.mob-topo{display:none}
+.sec{padding:44px 0 112px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.card{border-radius:20px;padding:20px}
+.node-btn{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(10,16,32,.68);transition:.16s}
+.node-btn:hover{border-color:rgba(255,255,255,.28)}
+.node-btn.act{border-color:rgba(34,211,238,.7);background:rgba(6,182,212,.15);box-shadow:0 0 24px rgba(6,182,212,.22)}
+.node-btn.llm.act{border-color:rgba(251,113,133,.7);background:rgba(244,63,94,.15);box-shadow:0 0 24px rgba(244,63,94,.22)}
+.bar-t{height:15px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(8,13,27,.88);overflow:hidden;margin:6px 0 4px}
+.bar-f{height:100%;border-radius:999px;background:rgba(100,116,139,.65);transition:width .65s cubic-bezier(.22,1,.36,1)}
+.bar-f.win{background:linear-gradient(90deg,#22d3ee,#34d399);box-shadow:0 0 16px rgba(16,185,129,.45)}
+.pre{background:rgba(6,11,22,.9);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-family:var(--fm);font-size:11.5px;line-height:1.6;color:#e0f2fe;overflow-x:auto;white-space:pre;margin:10px 0}
+.fpill{padding:6px 13px;border-radius:999px;font-family:var(--fm);font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#94a3b8}
+.fpill.act{border-color:rgba(34,211,238,.55);background:linear-gradient(90deg,rgba(6,182,212,.25),rgba(16,185,129,.2));color:#fff}
+.modal-bd{position:fixed;inset:0;z-index:110;background:rgba(5,9,20,.72);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 24px}
+.modal-bd[hidden]{display:none}
+.dr-bd{position:fixed;inset:0;z-index:110;background:rgba(5,9,20,.72);backdrop-filter:blur(6px);display:flex;justify-content:flex-end}
+.dr-bd[hidden]{display:none}
+.dr-panel{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.16);padding:20px;overflow-y:auto}
+.toast-wrap{pointer-events:none;position:fixed;inset:auto 0 88px 0;z-index:120;display:flex;justify-content:center;padding:0 16px}
+.toast{padding:9px 16px;border-radius:999px;font-family:var(--fm);font-size:11.5px;color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+.toast[hidden]{display:none}
+.inp{width:100%;background:rgba(10,17,34,.78);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 13px;color:#f8fafc;font-size:13px}
+.inp:focus{outline:none;border-color:rgba(34,211,238,.55)}
+.row-link{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(8,13,27,.68);font-size:13.5px;font-weight:600}
+.row-link:hover{border-color:rgba(34,211,238,.45);color:#67e8f9}
+@media(max-width:900px){.topo{display:none}.mob-topo{display:block;margin-top:26px}.grid-3,.grid-5{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.submark,.srch-lbl,.srch kbd{display:none}.dbtn{padding:7px 10px;font-size:10px}.tel-m{width:100%}}
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div id="spot"></div></div>
+
+<header class="topbar">
+  <div class="tb-in glass">
+    <a class="brand" href="#/" data-go="/">
+      <span class="ring-sm"><img id="navLogo" alt="X-ESTAL"/></span>
+      <span>X-ESTAL</span><span class="rdot"></span><span class="submark">NITISH</span>
+    </a>
+    <div class="tb-r">
+      <div class="lens-grp" role="group" aria-label="Lens toggle">
+        <button type="button" class="lbtn" data-lens="recruiter" id="btnRec">Recruiter</button>
+        <button type="button" class="lbtn" data-lens="engineer" id="btnEng">Engineer</button>
+      </div>
+      <button type="button" class="srch" id="openCmd"><span style="color:#22d3ee">⌕</span><span class="srch-lbl">Search</span><kbd>Ctrl+K</kbd></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="dock" aria-label="Navigation dock">
+  <div class="dock-in glass-s">
+    <button type="button" class="dbtn" data-go="/">Core</button>
+    <button type="button" class="dbtn" data-go="/research">Research</button>
+    <button type="button" class="dbtn" data-go="/systems">Systems</button>
+    <button type="button" class="dbtn" data-go="/vault">Vault</button>
+    <button type="button" class="dbtn" data-go="/contact">Connect</button>
+  </div>
+</nav>
+
+<div class="dr-bd" id="drawerBd" hidden><aside class="dr-panel glass-s" id="drawerBody"></aside></div>
+
+<div class="modal-bd" id="cmdBd" hidden>
+  <div class="glass-s" style="width:100%;max-width:520px;border-radius:18px;overflow:hidden">
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)">
+      <span style="color:#22d3ee">⌕</span>
+      <input id="cmdInp" class="inp" style="border:none;background:transparent;padding:2px" placeholder="Jump to route, copy email, download CV..."/>
+      <button type="button" id="cmdClose" class="mono" style="font-size:10px;padding:3px 7px;border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#94a3b8">ESC</button>
+    </div>
+    <div id="cmdList" style="max-height:320px;overflow-y:auto;padding:8px"></div>
+  </div>
+</div>
+
+<div class="toast-wrap"><div class="toast glass-s" id="toast" hidden></div></div>
+
+<script>
+const LOGO_URI = __LOGO_URI_JSON__;
+const RESUME_B64 = __RESUME_B64_JSON__;
+document.getElementById("navLogo").src = LOGO_URI;
+
+const EMAIL = "nkumar22573@gmail.com";
+const EMAIL2 = "estalnitish@gmail.com";
+const LINKS = {
+  github: "https://github.com/XestalNitish",
+  linkedin: "https://www.linkedin.com/in/nitish-kumar-ai",
+  streamlit: "https://share.streamlit.io/user/xestalnitish",
+  docker: "https://hub.docker.com/u/xestalnitish",
+  instagram: "https://www.instagram.com/x_estal_nitish",
+};
+
+const NODES = [
+  {id:"os-cms",label:"OS-CMS Research",badge:"0.00% Forgetting",cls:"b-em",color:"#10b981",route:"/research",x:190,y:120,m:[["P3.5 Acc","100.00%"],["Forgetting","0.00%"],["P1 3-Seed","99.33%"]],sum:"Dual-State continual learning on frozen Spark-X2.6-4B with SHA-256 immutable banks — eliminating catastrophic forgetting on consumer CPU RAM."},
+  {id:"global-alpha",label:"Global Alpha",badge:"Live Multi-Market",cls:"b-cyan",color:"#06b6d4",route:"/systems/global-alpha",x:810,y:120,m:[["Docker Pulls","82"],["API Cost","$0 / ₹0"],["CV","Purged WF"]],sum:"Free-first global equity, ETF, and crypto analytics engine (NSE, US, HK, KR, BTC) with OOS-gated BUY/SELL/WAIT verdicts and ±1σ RMSE bands."},
+  {id:"coding-agent",label:"Ultimate Coding Agent",badge:"Dockerized",cls:"b-cr",color:"#f43f5e",route:"/systems/ultimate-coding-agent",x:190,y:480,m:[["Docker Pulls","140"],["StateGraph","10 Nodes"],["Tracing","LangSmith"]],sum:"Autonomous LangGraph multi-agent SWE studio pairing deterministic AST repair and _clean_env secret scrubbing with dual local GGUF inference."},
+  {id:"enterprise-rag",label:"Enterprise RAG",badge:"95.8% Hit Rate",cls:"b-em",color:"#10b981",route:"/systems/enterprise-rag",x:810,y:480,m:[["Retrieval","46 / 48"],["OOS Refuse","5 / 5"],["Error Split","28g / 2r"]],sum:"Multi-tenant 50/50 BM25 + ChromaDB MMR retrieval with Hinglish NFKC normalization, SSRF IP defenses, and deterministic no_answer gating."}
+];
+
+const TRACES = [
+  {id:"oscms",pill:"OS-CMS: Recall Task #15 (0 Tokens)",inp:'Query: "Execute Payment API v2 idempotency policy (Task #15)"',out:"Bank #15 routed (100.00% overlap acc) -> Dual-State logit bias applied -> 0 extra prompt tokens -> 0.00% drift across Tasks #0–#14.",steps:[
+    ["INPUT","Raw Query","det",2,"Tokenizes prompt without stuffing prior task rules."],
+    ["ROUTER","Contrastive Router","det",14,"Scores cosine + centroid + Mahalanobis across 15 sealed banks."],
+    ["MEMORY","SHA-256 Bank #15","det",9,"Verifies checksum byte-identical; loads frozen rank-32 A_15."],
+    ["EVALUATOR","Dual-State 4B","llm",38,"Single frozen Spark-X2.6-4B pass extracts (h_t, h_mean)."],
+    ["OUTPUT","Verified Recall","det",4,"Emits response with Tasks #0–#14 completely untouched."]
+  ]},
+  {id:"ga",pill:"Global Alpha: RELIANCE.NS",inp:'Ticker: "RELIANCE.NS" (Free News-Only Mode · $0 Keys)',out:"Exchange: NSE India (INR / ^NSEI) · Verdict: WAIT (Flat) when OOS edge is unmet · ±1σ RMSE band rendered.",steps:[
+    ["INPUT","Ticker Input","det",1,"Validates symbol and checks runtime-only API env keys."],
+    ["ROUTER","Exchange Router","det",5,"Maps .NS to NSE India calendar, INR currency & ^NSEI."],
+    ["TOOL NODE","OHLC + RSS","det",62,"Fetches yfinance candles + localized RSS with cutoff timestamps."],
+    ["EVALUATOR","Sentiment + WF-CV","llm",44,"Scores multilingual news inside purged walk-forward splits."],
+    ["OUTPUT","OOS Verdict","det",6,"Gates BUY / SELL / WAIT with ±1σ RMSE uncertainty band."]
+  ]},
+  {id:"uca",pill:"Coding Agent: Fix & Verify PR",inp:'Task: "Add FastAPI health endpoint & fix relative import"',out:"AST static repair fixed import in 0 LLM retries · _clean_env sandbox passed pytest (15s cap) · Trace logged to LangSmith.",steps:[
+    ["INPUT","PR Spec","det",3,"Hydrates repo file tree via hybrid Chroma + BM25 search."],
+    ["ROUTER","Topo Planner","det",11,"Orders target modules via _toposort to avoid circular imports."],
+    ["TOOL NODE","AST Fixer","det",8,"Repairs relative import & syntax deterministically (0 LLM retries)."],
+    ["EVALUATOR","Scrubbed Sandbox","llm",51,"Diff review + _clean_env secret scrub inside 15s pytest cap."],
+    ["OUTPUT","Verified Patch","det",5,"All tests pass; trace recorded under LangSmith."]
+  ]}
+];
+
+const RES_NODES = [
+  ["01","Frozen Spark-X2.6-4B","Read-only backbone · 0% drift","Runs bartowski/Spark-X2.6-4B-GGUF (Q4_K_M, 2.44 GiB) via llama.cpp b13640 (--pooling none --embd-normalize -1). Track A freezes BF16 weights.","Prevents sequential gradient updates from overwriting old task manifolds on consumer CPU hardware.","dim = 2560 · Peak RAM 4,189–4,401.6 MB"],
+  ["02","Dual-State h_t / h_mean","Step-factored B_pos[s] + ht_swap","Extracts both step hidden state h_t and final-layer mean-pooled prompt state h_mean in one pass with ht_swap_p=0.50.","Removes </think> bottleneck (T3 66.7%→100%, T4 63.3%→100%) and fixes post-hyphen collapse (75%→100%).","z_t = norm([norm(h_t-h_μ), 4.0·norm(h_mean-m_μ)])"],
+  ["03","SHA-256 Frozen Banks","Orthogonal A_k · rank=32","Isolates each task inside rank-32 residual banks sealed with SHA-256 checksums post-training.","verify_all_frozen_banks() enforces byte-identical immutability across completed tasks.","max_frob <= 2.8e-7 · SHA-256 verified"],
+  ["04","Zero-Token Recall","0 extra tokens · OOD gate","Task-free routing scores cosine, centroid & Mahalanobis distance. OOD queries hit Base-Passthrough (logit_bias=None).","Cuts flat-prompt stuffing (+3,748 tok) to +168 in P2 and 0 extra prompt tokens in P3.5.","0 extra tokens (P3.5) · 100% OOD passthrough"]
+];
+
+const PHASES = {
+  p1:{lbl:"Phase 1 · 99.33%",t:"Phase 1: Task-Free Classification (25 Unified Classes, 3 Seeds)",bars:[["OS-CMS (Task-Free)",99.33,0,1],["Zero-Shot Base",66.67,0,0],["EWC (λ=5000)",26.67,89.45,0],["Naive SeqLoRA",18.89,98.89,0]]},
+  p2:{lbl:"Phase 2 · 97.33% & 100%",t:"Phase 2: Gen-OS-CMS & 15-Task Overlap Stress Test",bars:[["15-Task Overlap Route",100,0,1],["Gen-OS-CMS (+168 tok)",97.33,0,1],["Flat Stuffing (+3,748 tok)",88,0,0],["Zero-Shot Base",21.33,0,0]]},
+  p35:{lbl:"Phase 3.5 · 100% Zero-Token",t:"Phase 3.5: Dual-State Weight-OS-CMS (0 Extra Prompt Tokens)",bars:[["Phase 3.5 (Dual-State)",100,0,1],["Phase 3 (h_t only)",75,0,0],["Naive Shared (Fair)",25,94.44,0],["Zero-Shot Base",25,0,0]]}
+};
+
+const FLAGSHIPS = [
+  {slug:"global-alpha",name:"Xestal Global Alpha",badge:"LEAD FLAGSHIP · LIVE",cls:"b-cyan",tag:"Global multi-market AI analytics engine (India, US, ETFs, Crypto) with leak-free n+1 forecasting.",impact:"100% free-first ($0 mandatory APIs) global analytics across NSE India, US, HKEX, KRX, Japan, Europe, ETFs & Crypto — live on Streamlit Cloud, Docker Hub (82 pulls) & local FastAPI.",demo:"https://xestal-global-alpha.streamlit.app",gh:"https://github.com/XestalNitish/xestal-global-alpha",dk:"https://hub.docker.com/r/xestalnitish/xestal-global-alpha",cmd:"docker pull xestalnitish/xestal-global-alpha:latest\ndocker run --rm -p 8501:8501 --env-file .env xestalnitish/xestal-global-alpha:latest",m:[["82","Docker Pulls"],["$0 / ₹0","API Cost"],["Purged WF-CV","Validation"],["2 UIs","Streamlit+API"]],pipe:[["01","Exchange Router","det"],["02","Free News+OHLC","det"],["03","Sentiment","llm"],["04","Purged WF-CV","det"],["05","OOS Verdict","det"]],fm:["Low-edge regimes default to WAIT when OOS ΔRMSE% fails gating.","Public RSS/yfinance can throttle; graceful snapshot caching.","Optional PyTorch CPU gated via INSTALL_TORCH=true."]},
+  {slug:"ultimate-coding-agent",name:"Ultimate Coding Agent",badge:"MULTI-AGENT · DOCKER",cls:"b-cr",tag:"Autonomous multi-agent SWE studio with Research, RAG, Coding, AST Repair & Docker packaging.",impact:"10-node LangGraph StateGraph with deterministic AST repair, _clean_env secret scrubbing, dual local GGUF inference & LangSmith tracing — Docker Hub (140 pulls) & Streamlit Cloud.",demo:"https://ultimate-coding-agent-by-x-estal-nitish.streamlit.app",gh:"https://github.com/XestalNitish/ultimate-coding-agent",dk:"https://hub.docker.com/r/xestalnitish/ultimate_coding_agent",cmd:"docker pull xestalnitish/ultimate_coding_agent:latest\ndocker run --rm -p 8501:8501 --env-file .env xestalnitish/ultimate_coding_agent:latest",m:[["140","Docker Pulls"],["10 Nodes","StateGraph"],["15s Cap","Sandbox"],["LangSmith","Telemetry"]],pipe:[["01","Research+RAG","llm"],["02","Topo Planner","det"],["03","Writer","llm"],["04","AST+_clean_env","det"],["05","Sandbox+Heal","det"]],fm:["4B local GGUF models can drift on deeply nested refactors.","Full untrusted execution requires Docker sidecars.","Dynamic runtime imports still need test execution."]},
+  {slug:"enterprise-rag",name:"Xestal Enterprise RAG Engine",badge:"BENCHMARKED · HYBRID RAG",cls:"b-em",tag:"Multi-tenant hybrid retrieval (BM25 + Chroma MMR) with Hinglish normalization & 53-Q eval harness.",impact:"50/50 BM25 + ChromaDB MMR retrieval with workspace isolation, SSRF IP defense, and arXiv:2610.30074v1 harness hitting 95.8% retrieval hit rate (46/48) & 5/5 OOS refusals.",demo:"https://xestal-enterprise-rag-engine-by-x-estal-nitish.streamlit.app",gh:"https://github.com/XestalNitish/xestal-enterprise-rag-engine",dk:LINKS.streamlit,cmd:"git clone https://github.com/XestalNitish/xestal-enterprise-rag-engine.git\ncd xestal-enterprise-rag-engine && pip install -r requirements.txt\nstreamlit run app.py --server.port 8501",m:[["95.8%","Retrieval Hit"],["5 / 5","OOS Refused"],["28g / 2r","Error Split"],["30.8s","CPU Median"]],pipe:[["01","SSRF Ingest","det"],["02","Dual Index","det"],["03","50/50 Hybrid","det"],["04","Empty Gate","det"],["05","Gen+Fallback","llm"]],fm:["43.4% overall pass (27.1% false refusals) on local CPU.","28 of 30 failures are small-model generation, not retrieval.","5/5 OOS refusal is scoped to the 53-Q benchmark only."]}
+];
+
+const VAULT = [
+  {id:"hs",name:"hengseng-sentiment-agent",cat:"Quant & Finance",badge:"Walk-Forward CV",cls:"b-cyan",d:"HKEX/KRX multilingual sentiment & n+1 prediction across 10 Asian equities with purged WF-CV.",m:"Apify 80/80 reqs · 9/9 tests PASS",gh:"https://github.com/XestalNitish/hengseng-sentiment-agent"},
+  {id:"ra",name:"xestal-research-agent",cat:"Agentic AI",badge:"Live",cls:"b-em",d:"Autonomous LangGraph web & academic research agent exporting MD/PDF/DOCX dossiers.",m:"WebSearchState · Citations",gh:"https://github.com/XestalNitish/xestal-research-agent",demo:"https://xestal-research-agent-by-x-estal-nitish.streamlit.app/"},
+  {id:"ip",name:"invoice-processing-agent",cat:"Agentic AI",badge:"Docker Compose",cls:"b-cyan",d:"B2B invoice intake & extraction pipeline with Pydantic, Postgres pgvector, FastAPI & Tally XML.",m:"Postgres 16 + Review UI",gh:"https://github.com/XestalNitish/invoice-processing-agent"},
+  {id:"cd",name:"code-dev-agent",cat:"Agentic AI",badge:"Live",cls:"b-em",d:"Cloud autonomous coding workflow studio with sandboxed execution & traceback repair.",m:"Cycle dampeners · Cloud+Offline",gh:"https://github.com/XestalNitish/code-dev-agent",demo:"https://code-dev-agent-by-x-estal-nitish.streamlit.app"},
+  {id:"bt",name:"Brain Tumor Classifier",cat:"Deep Learning",badge:"92.00% Test Acc",cls:"b-cr",d:"4-class Brain MRI CNN (TensorFlow + ONNX ~1 MB) achieving 92.00% accuracy across 1,600 scans.",m:"1,472 / 1,600 scans · 259K params",gh:"https://github.com/XestalNitish/Brain-Tumor-Classifier-by-X-ESTAL-NITISH",demo:"https://brain-tumor-classifier-by-x-estal-nitish.streamlit.app"},
+  {id:"bp",name:"Bitcoin Close Price Predictor",cat:"Quant & Finance",badge:"Live",cls:"b-em",d:"9-layer Sequential ANN (~48K params) with StandardScaler real-time price inference.",m:"9 engineered features",gh:"https://github.com/XestalNitish/Bit-coin-price-predictor",demo:"https://x-estal-nitish-bit-coin-price-predictor.streamlit.app"}
+];
+
+const ADRS = [
+  ["ADR-01","Why I separate deterministic routing from LLM reasoning in multi-agent systems.","Wrap LLM calls inside LangGraph StateGraphs, AST static checks, SSRF guards & refusal gates so models handle only genuine ambiguity."],
+  ["ADR-02","Why I freeze base weights in OS-CMS instead of relying purely on LoRA fine-tuning.","SeqLoRA forgets 98.89% of Task 0. Freezing Spark-X2.6-4B with SHA-256 orthogonal banks hits 0.00% forgetting."],
+  ["ADR-03","How I handle safe runtime API keys and containerization for public AI demos.","Free-first defaults ($0 mandatory keys), runtime-only .env/st.secrets injection & strict .dockerignore hygiene."]
+];
+
+let route = "/", lens = "recruiter", activeNode = "os-cms", traceIdx = 0, traceStep = -1, traceRun = false, traceDone = false, resNode = 0, resPhase = "p1", vCat = "All", vQ = "", openAdr = 0;
+
+function toast(msg){const t=document.getElementById("toast");t.textContent="✓ "+msg;t.hidden=false;clearTimeout(window._tt);window._tt=setTimeout(()=>t.hidden=true,2400)}
+function copyTxt(s,l){(navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast("Copied "+(l||s))).catch(()=>{const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Copied "+(l||s))})}
+function dlCV(){if(!RESUME_B64)return;const b=atob(RESUME_B64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:"application/pdf"})),a=document.createElement("a");a.href=url;a.download="Nitish_Kumar_CV.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Downloading Nitish_Kumar_CV.pdf")}
+
+function go(r){route=r;render();window.scrollTo({top:0,behavior:"smooth"})}
+function setLens(l){lens=l;document.getElementById("btnRec").className="lbtn"+(l==="recruiter"?" act-r":"");document.getElementById("btnEng").className="lbtn"+(l==="engineer"?" act-e":"");toast(l==="engineer"?"Engineer Lens active":"Recruiter Lens active");render()}
+
+function renderHome(){
+  const n=NODES.find(x=>x.id===activeNode)||NODES[0];
+  const tr=TRACES[traceIdx];
+  const elapsed=tr.steps.slice(0,traceStep+1).reduce((s,x)=>s+x[3],0);
+  const syn = NODES.map((nd,i)=>{
+    const dx=nd.x-500, d=`M 500 300 C ${500+dx*.42} 300, ${nd.x-dx*.25} ${nd.y}, ${nd.x} ${nd.y}`;
+    const lit=nd.id===activeNode;
+    return `<g style="opacity:${lit?1:.24};transition:.24s"><path d="${d}" fill="none" stroke="${nd.color}" stroke-width="${lit?2.6:1.4}"/><circle r="${lit?4.5:3}" fill="${nd.color}"><animateMotion dur="${2.5+i*.4}s" repeatCount="indefinite" path="${d}"/></circle></g>`;
+  }).join("");
+  const sats = NODES.map(nd=>`<button class="sat glass ${nd.id===activeNode?'lit':''}" style="left:${nd.x/10}%;top:${nd.y/6}%" data-node="${nd.id}" data-go-click="${nd.route}"><span class="pill ${nd.cls}" style="font-size:9px;padding:2px 8px">${nd.badge}</span><div class="t">${nd.label}</div><div class="m"><span>${nd.m[0][0]}</span><b>${nd.m[0][1]}</b></div></button>`).join("");
+  return `
+  <section class="hero">
+    <div class="pill">● SYSTEM ONLINE · OPEN TO AI ENGINEER ROLES</div>
+    <h1>Nitish Kumar<span class="tag grad-tx">Architecting Agentic AI Systems.</span></h1>
+    <p>Original continual learning research, live multi-market quant pipelines, Dockerized multi-agent studios, and benchmarked hybrid RAG engines.</p>
+    <div class="ctas">
+      <button class="btn-p" data-go="/systems">Launch Systems →</button>
+      <button class="btn-g glass" data-go="/research">Read OS-CMS Research</button>
+      <button class="btn-s" id="heroCv">Download Resume ↓</button>
+    </div>
+    <div class="topo">
+      <svg viewBox="0 0 1000 600" aria-hidden="true">
+        <circle cx="500" cy="300" r="138" fill="none" stroke="rgba(6,182,212,.18)" stroke-dasharray="5 8"/>
+        <circle cx="500" cy="300" r="196" fill="none" stroke="rgba(255,255,255,.06)"/>
+        ${syn}
+      </svg>
+      <div class="core"><div class="core-glow"></div><div class="orb1"></div><div class="orb2"></div><div class="core-disc"><img src="${LOGO_URI}" alt="X-ESTAL"/></div><span class="core-lbl">X-ESTAL NITISH</span></div>
+      ${sats}
+    </div>
+    <div class="mob-topo">
+      <div style="position:relative;width:110px;height:110px;margin:0 auto 24px"><div class="orb1" style="inset:-6px"></div><div class="core-disc" style="width:110px;height:110px"><img src="${LOGO_URI}" style="width:86px;height:86px" alt="X-ESTAL"/></div></div>
+      <div class="grid-2">${NODES.map(nd=>`<button class="glass" style="border-radius:14px;padding:12px;text-align:left;${nd.id===activeNode?'border-color:rgba(34,211,238,.6)':''}" data-node="${nd.id}"><div style="display:flex;justify-content:space-between;gap:6px"><b class="disp">${nd.label}</b><span class="pill ${nd.cls}" style="font-size:9px;padding:2px 6px">${nd.badge}</span></div><div class="mono" style="font-size:11px;color:#6ee7b7;margin-top:4px">${nd.m[0][0]}: ${nd.m[0][1]}</div></button>`).join("")}</div>
+    </div>
+    <div class="tel glass" style="text-align:left">
+      <div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="font-size:10px;color:#94a3b8">LIVE TELEMETRY</span><span class="pill ${n.cls}" style="font-size:9px;padding:2px 8px">${n.badge}</span></div><h3 class="disp" style="margin:6px 0 4px;font-size:18px">${n.label}</h3><div style="font-size:13px;color:#cbd5e1">${n.sum}</div></div>
+      <div class="tel-m">${n.m.map(x=>`<div class="tm"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div>
+      <button class="btn-g glass" style="padding:9px 14px;font-size:12px;color:#67e8f9;border-color:rgba(34,211,238,.4)" data-go="${n.route}">Inspect →</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="mono" style="font-size:11px;color:#22d3ee;letter-spacing:.12em;text-transform:uppercase">Watch It Think · Live Trace Simulator</div>
+    <h2 class="disp" style="font-size:28px;margin:4px 0 14px">Live Agent Execution Trace</h2>
+    <div class="card glass">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${TRACES.map((t,i)=>`<button class="fpill ${i===traceIdx?'act':''}" data-tr="${i}">${t.pill}</button>`).join("")}</div>
+        <button class="btn-p" id="runTr" style="padding:8px 14px;font-size:12px">${traceRun?"Tracing...":traceDone?"↻ Replay Trace":"▶ Run Live Trace"}</button>
+      </div>
+      <div class="mono" style="margin:14px 0;padding:10px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(7,12,25,.8);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px"><span>${tr.inp}</span><span style="color:#6ee7b7">${traceStep>=0?"elapsed "+elapsed+"ms":"zero-latency local sim"}</span></div>
+      <div class="grid-5">${tr.steps.map((s,i)=>{const act=traceStep===i&&!traceDone,done=traceStep>i||traceDone;return `<div class="node-btn ${s[2]==='llm'?'llm':''} ${act?'act':''}" style="${done?'border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.11)':''}"><div class="mono" style="font-size:9px;color:#94a3b8;display:flex;justify-content:space-between"><span>${s[0]}</span><span style="color:#6ee7b7">${act||done?s[3]+"ms":"--"}</span></div><div class="disp" style="font-weight:700;font-size:13.5px;margin:5px 0">${s[1]}</div><span class="pill ${s[2]==='llm'?'b-cr':'b-cyan'}" style="font-size:9px;padding:1px 7px">${s[2]==='llm'?'LLM':'CODE'}</span></div>`}).join("")}</div>
+      <div class="grid-2" style="margin-top:12px">
+        <div style="border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(8,14,29,.8);padding:12px"><div class="mono" style="font-size:10px;color:#67e8f9">STEP INSPECTOR</div><div style="font-size:12.5px;color:#cbd5e1;margin-top:4px">${tr.steps[Math.max(0,traceStep)][4]}</div></div>
+        <div style="border-radius:12px;border:1px solid rgba(52,211,153,.3);background:rgba(16,185,129,.07);padding:12px"><div class="mono" style="font-size:10px;color:#6ee7b7">${traceDone?"✓ VERIFIED OUTPUT":"EXPECTED OUTPUT"}</div><div style="font-size:12.5px;color:#e2e8f0;margin-top:4px">${tr.out}</div></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderResearch(){
+  const rn=RES_NODES[resNode], ph=PHASES[resPhase];
+  return `<section class="sec" style="padding-top:34px">
+    <span class="pill b-em">ORIGINAL RESEARCH · PHASES 1–3.5 VERIFIED</span>
+    <h1 class="disp" style="font-size:clamp(2rem,4vw,3rem);margin:10px 0 8px">OS-CMS Continual Learning</h1>
+    <p style="color:#cbd5e1;max-width:760px">Orthogonal Sparse Continuum Memory System on frozen Spark-X2.6-4B — eliminating catastrophic forgetting with 100% task-free inference.</p>
+    <div style="margin:16px 0"><a class="btn-p" href="https://github.com/XestalNitish/os-cms-continual-learning" target="_blank" rel="noopener noreferrer">View Research Repo ↗</a></div>
+    <div class="grid-4" style="margin:22px 0">
+      <div class="card glass"><div class="mono" style="font-size:24px;font-weight:700;color:#6ee7b7">99.33%</div><div style="font-size:13px;font-weight:600">Phase 1 Acc</div></div>
+      <div class="card glass"><div class="mono" style="font-size:24px;font-weight:700;color:#67e8f9">97.33%</div><div style="font-size:13px;font-weight:600">Phase 2 Gen</div></div>
+      <div class="card glass"><div class="mono" style="font-size:24px;font-weight:700;color:#6ee7b7">100.00%</div><div style="font-size:13px;font-weight:600">P3.5 Zero-Token</div></div>
+      <div class="card glass"><div class="mono" style="font-size:24px;font-weight:700;color:#fda4af">4,402 MB</div><div style="font-size:13px;font-weight:600">Peak CPU RAM</div></div>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card glass" style="display:flex;flex-direction:column;gap:10px">${RES_NODES.map((n,i)=>`<button class="node-btn ${i===resNode?'act':''}" data-rnode="${i}"><div class="mono" style="font-size:10px;color:#67e8f9">${n[0]} · ${n[2]}</div><div class="disp" style="font-size:16px;font-weight:700;margin-top:2px">${n[1]}</div></button>`).join("")}</div>
+      <div class="card glass"><div class="mono" style="font-size:10px;color:#67e8f9">STAGE ${rn[0]} · INSPECTOR</div><h3 class="disp" style="font-size:22px;margin:6px 0 12px">${rn[1]}</h3><div class="mono" style="font-size:10px;color:#94a3b8">HOW IT WORKS</div><p style="font-size:13.5px;color:#cbd5e1;margin:4px 0 12px">${rn[3]}</p><div class="mono" style="font-size:10px;color:#94a3b8">WHY WEIGHTS STAY FROZEN</div><p style="font-size:13.5px;color:#cbd5e1;margin:4px 0 14px">${rn[4]}</p><div class="pre" style="color:#6ee7b7">${rn[5]}</div></div>
+    </div>
+    <div class="card glass" style="margin-top:18px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${Object.entries(PHASES).map(([k,v])=>`<button class="fpill ${k===resPhase?'act':''}" data-ph="${k}">${v.lbl}</button>`).join("")}</div>
+      <h3 class="disp" style="margin:0 0 14px">${ph.t}</h3>
+      ${ph.bars.map(b=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${b[0]}</b><span class="mono" style="color:${b[3]?'#6ee7b7':'#cbd5e1'}">${b[1].toFixed(2)}% acc · ${b[2].toFixed(2)}% forget</span></div><div class="bar-t"><div class="bar-f ${b[3]?'win':''}" style="width:${b[1]}%"></div></div></div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderSystems(){
+  return `<section class="sec" style="padding-top:34px">
+    <div class="mono" style="font-size:11px;color:#22d3ee;letter-spacing:.12em">FLAGSHIP SYSTEMS</div>
+    <h1 class="disp" style="font-size:clamp(2rem,4vw,3rem);margin:8px 0 18px">Three Deployed AI Architectures</h1>
+    <div class="grid-3">${FLAGSHIPS.map(f=>`<div class="card glass" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px"><div><span class="pill ${f.cls}">${f.badge}</span><h2 class="disp" style="font-size:22px;margin:12px 0 6px">${f.name}</h2><p style="font-size:13.5px;color:#cbd5e1">${f.impact}</p><div class="grid-2" style="margin-top:12px;gap:8px">${f.m.map(x=>`<div class="tm" style="text-align:left"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div><div style="display:flex;gap:8px"><button class="btn-p" style="flex:1;justify-content:center;padding:9px;font-size:12px" data-go="/systems/${f.slug}">Case Study →</button><a class="btn-s" style="padding:9px 12px;font-size:12px" href="${f.demo}" target="_blank" rel="noopener noreferrer">Live ↗</a></div></div>`).join("")}</div>
+  </section>`;
+}
+
+function renderCase(slug){
+  const f=FLAGSHIPS.find(x=>x.slug===slug)||FLAGSHIPS[0];
+  return `<section class="sec" style="padding-top:34px">
+    <button class="mono" style="font-size:12px;color:#94a3b8;margin-bottom:14px" data-go="/systems">← All Flagship Systems</button>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end">
+      <div><span class="pill ${f.cls}">${f.badge}</span><h1 class="disp" style="font-size:clamp(2rem,4vw,3rem);margin:10px 0 6px">${f.name}</h1><p style="color:#cbd5e1;max-width:680px">${f.tag}</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn-p" href="${f.demo}" target="_blank" rel="noopener noreferrer">Launch Live Demo ↗</a><a class="btn-s" href="${f.gh}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </div>
+    <div class="grid-4" style="margin:22px 0">${f.m.map(x=>`<div class="card glass"><div class="mono" style="font-size:20px;font-weight:700;color:#6ee7b7">${x[0]}</div><div class="mono" style="font-size:11px;color:#94a3b8;margin-top:3px">${x[1]}</div></div>`).join("")}</div>
+    ${lens==="recruiter"
+      ? `<div class="card glass"><div class="mono" style="font-size:10px;color:#6ee7b7">EXECUTIVE IMPACT</div><p style="font-size:15px;color:#e2e8f0;line-height:1.65;margin:8px 0 18px">${f.impact}</p><button class="btn-g glass" style="font-size:12px;color:#67e8f9;border-color:rgba(34,211,238,.4)" id="flipEng">Open Engineer Lens →</button></div>`
+      : `<div class="card glass"><div class="mono" style="font-size:10px;color:#67e8f9;margin-bottom:10px">ENGINEER LENS · PIPELINE (CODE vs MODEL)</div><div class="grid-5">${f.pipe.map(p=>`<div class="node-btn ${p[2]==='llm'?'llm':''}"><div class="mono" style="font-size:9px;color:#94a3b8">${p[0]} · ${p[2].toUpperCase()}</div><div class="disp" style="font-size:13px;font-weight:700;margin-top:4px">${p[1]}</div></div>`).join("")}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><h3 class="disp" style="margin:0">Docker / Setup</h3><button class="btn-s" style="padding:5px 10px;font-size:11px" data-copy="${f.cmd.replace(/"/g,'&quot;')}" data-cl="command">Copy</button></div><pre class="pre">${f.cmd}</pre><h3 class="disp" style="margin:16px 0 8px">Failure Modes &amp; Caveats</h3><ul style="color:#cbd5e1;font-size:13.5px;padding-left:18px;margin:0">${f.fm.map(x=>`<li style="margin-bottom:6px">${x}</li>`).join("")}</ul></div>`}
+  </section>`;
+}
+
+function renderVault(){
+  const cats=["All","Agentic AI","Quant & Finance","Deep Learning"];
+  const list=VAULT.filter(v=>(vCat==="All"||v.cat===vCat)&&(!vQ||(v.name+v.d+v.cat).toLowerCase().includes(vQ.toLowerCase())));
+  return `<section class="sec" style="padding-top:34px">
+    <div class="mono" style="font-size:11px;color:#22d3ee;letter-spacing:.12em">SYSTEMS VAULT</div>
+    <h1 class="disp" style="font-size:clamp(2rem,4vw,3rem);margin:8px 0 18px">Lab Archive &amp; Prototypes</h1>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:18px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${cats.map(c=>`<button class="fpill ${vCat===c?'act':''}" data-vcat="${c}">${c} (${c==='All'?VAULT.length:VAULT.filter(x=>x.cat===c).length})</button>`).join("")}</div>
+      <input id="vSearch" class="inp" style="max-width:260px" value="${vQ}" placeholder="Search ONNX, HKEX, FastAPI..."/>
+    </div>
+    <div class="grid-3">${list.map(v=>`<button class="card glass" style="text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px" data-openv="${v.id}"><div><span class="pill ${v.cls}">${v.badge}</span><h3 class="mono" style="font-size:15px;margin:10px 0 6px">${v.name}</h3><p style="font-size:13px;color:#cbd5e1;margin:0">${v.d}</p><div class="mono" style="font-size:11px;color:#6ee7b7;margin-top:8px">${v.m}</div></div><div class="mono" style="font-size:11px;color:#67e8f9">Inspect Details →</div></button>`).join("")}</div>
+  </section>`;
+}
+
+function renderContact(){
+  return `<section class="sec" style="padding-top:34px">
+    <div class="mono" style="font-size:11px;color:#22d3ee;letter-spacing:.12em">DECISIONS.MD · PLAYBOOK</div>
+    <h1 class="disp" style="font-size:clamp(2rem,4vw,3rem);margin:8px 0 18px">Playbook &amp; Direct Connect</h1>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px">${ADRS.map((a,i)=>`<div class="card glass" style="padding:16px 18px"><button style="width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px" data-adr="${i}"><div><span class="pill b-cyan" style="font-size:9.5px">${a[0]}</span><div class="disp" style="font-size:17px;font-weight:700;margin-top:8px">${a[1]}</div></div><span class="mono" style="color:#67e8f9;font-size:18px">${openAdr===i?"×":"+"}</span></button>${openAdr===i?`<p style="color:#cbd5e1;font-size:13.5px;margin:10px 0 0;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">${a[2]}</p>`:""}</div>`).join("")}</div>
+    <div class="grid-2">
+      <div class="card glass">
+        <div class="mono" style="font-size:10.5px;color:#6ee7b7">FAST-TRACK CONTACT HUB</div>
+        <h2 class="disp" style="font-size:26px;margin:8px 0">Let's build verifiable AI systems.</h2>
+        <div class="mono" style="font-size:12px;color:#94a3b8;margin-bottom:16px">Darbhanga, Bihar, India · Alt: ${EMAIL2}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn-p" data-copy="${EMAIL}" data-cl="${EMAIL}">Copy Email</button><button class="btn-s" id="ctCv">Download Resume ↓</button><a class="btn-s" href="https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}" target="_blank" rel="noopener noreferrer">Gmail Web ↗</a></div>
+      </div>
+      <div class="card glass" style="display:flex;flex-direction:column;gap:8px">
+        <a class="row-link" href="${LINKS.github}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="mono" style="font-size:12px;color:#94a3b8">@XestalNitish ↗</span></a>
+        <a class="row-link" href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="mono" style="font-size:12px;color:#94a3b8">/in/nitish-kumar-ai ↗</span></a>
+        <a class="row-link" href="${LINKS.streamlit}" target="_blank" rel="noopener noreferrer"><span>Streamlit Hub</span><span class="mono" style="font-size:12px;color:#94a3b8">user/xestalnitish ↗</span></a>
+        <a class="row-link" href="${LINKS.docker}" target="_blank" rel="noopener noreferrer"><span>Docker Hub</span><span class="mono" style="font-size:12px;color:#94a3b8">u/xestalnitish ↗</span></a>
+        <a class="row-link" href="${LINKS.instagram}" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="mono" style="font-size:12px;color:#94a3b8">@x_estal_nitish ↗</span></a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function render(){
+  document.querySelectorAll(".dbtn").forEach(b=>{const r=b.dataset.go;b.classList.toggle("act",r==="/"?route==="/":route.startsWith(r))});
+  const el=document.getElementById("app");
+  if(route==="/") el.innerHTML=renderHome();
+  else if(route==="/research") el.innerHTML=renderResearch();
+  else if(route==="/systems") el.innerHTML=renderSystems();
+  else if(route.startsWith("/systems/")) el.innerHTML=renderCase(route.split("/")[2]);
+  else if(route==="/vault"){el.innerHTML=renderVault();document.getElementById("vSearch")?.addEventListener("input",e=>{vQ=e.target.value;render();const i=document.getElementById("vSearch");i.focus();i.setSelectionRange(vQ.length,vQ.length)})}
+  else if(route==="/contact") el.innerHTML=renderContact();
+  document.getElementById("heroCv")?.addEventListener("click",dlCV);
+  document.getElementById("ctCv")?.addEventListener("click",dlCV);
+  document.getElementById("flipEng")?.addEventListener("click",()=>setLens("engineer"));
+  document.getElementById("runTr")?.addEventListener("click",()=>{
+    if(traceRun)return;
+    traceRun=true;traceDone=false;traceStep=0;render();
+    const tr=TRACES[traceIdx];
+    tr.steps.forEach((_,i)=>{if(i>0)setTimeout(()=>{traceStep=i;render()},i*600)});
+    setTimeout(()=>{traceRun=false;traceDone=true;render()},tr.steps.length*600+250);
+  });
+}
+
+function openVault(id){
+  const v=VAULT.find(x=>x.id===id);if(!v)return;
+  document.getElementById("drawerBody").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="pill ${v.cls}">${v.badge}</span><h2 class="mono" style="margin:10px 0 4px">${v.name}</h2></div><button id="drClose" class="btn-s" style="padding:6px 10px">×</button></div><p style="color:#cbd5e1;font-size:14px;line-height:1.6">${v.d}</p><div class="pre" style="color:#6ee7b7">${v.m}</div><div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:16px">${v.demo?`<a class="btn-p" style="justify-content:center" href="${v.demo}" target="_blank" rel="noopener noreferrer">Launch Live Demo ↗</a>`:""}<a class="btn-s" style="justify-content:center" href="${v.gh}" target="_blank" rel="noopener noreferrer">Open GitHub Repository ↗</a></div>`;
+  document.getElementById("drawerBd").hidden=false;
+  document.getElementById("drClose").onclick=()=>document.getElementById("drawerBd").hidden=true;
+}
+
+const CMDS=[["The Neural Core","/"],["OS-CMS Research Lab","/research"],["Flagship Systems","/systems"],["Global Alpha Case Study","/systems/global-alpha"],["Ultimate Coding Agent","/systems/ultimate-coding-agent"],["Enterprise RAG Engine","/systems/enterprise-rag"],["Systems Vault","/vault"],["Playbook & Connect","/contact"]];
+function openCmd(){document.getElementById("cmdBd").hidden=false;const inp=document.getElementById("cmdInp");inp.value="";drawCmd("");setTimeout(()=>inp.focus(),10)}
+function drawCmd(q){document.getElementById("cmdList").innerHTML=CMDS.filter(c=>(c[0]+c[1]).toLowerCase().includes(q.toLowerCase())).map(c=>`<button style="width:100%;display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;text-align:left;font-size:13.5px;color:#e2e8f0" onmouseover="this.style.background='rgba(6,182,212,.15)'" onmouseout="this.style.background=''" data-cmdgo="${c[1]}"><span>${c[0]}</span><span class="mono" style="font-size:11px;color:#64748b">${c[1]}</span></button>`).join("")}
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
+  const cg=e.target.closest("[data-cmdgo]");if(cg){document.getElementById("cmdBd").hidden=true;go(cg.dataset.cmdgo);return}
+  const nd=e.target.closest("[data-node]");if(nd){activeNode=nd.dataset.node;if(nd.dataset.goClick){go(nd.dataset.goClick)}else{render()}return}
+  const tr=e.target.closest("[data-tr]");if(tr){traceIdx=+tr.dataset.tr;traceStep=-1;traceRun=false;traceDone=false;render();return}
+  const rn=e.target.closest("[data-rnode]");if(rn){resNode=+rn.dataset.rnode;render();return}
+  const ph=e.target.closest("[data-ph]");if(ph){resPhase=ph.dataset.ph;render();return}
+  const vc=e.target.closest("[data-vcat]");if(vc){vCat=vc.dataset.vcat;render();return}
+  const ov=e.target.closest("[data-openv]");if(ov){openVault(ov.dataset.openv);return}
+  const ad=e.target.closest("[data-adr]");if(ad){openAdr=openAdr===+ad.dataset.adr?-1:+ad.dataset.adr;render();return}
+  const cp=e.target.closest("[data-copy]");if(cp){copyTxt(cp.dataset.copy,cp.dataset.cl);return}
+  const lb=e.target.closest("[data-lens]");if(lb){setLens(lb.dataset.lens);return}
+});
+document.addEventListener("mouseover",e=>{const s=e.target.closest(".sat[data-node]");if(s&&s.dataset.node!==activeNode){activeNode=s.dataset.node;render()}});
+document.getElementById("openCmd").onclick=openCmd;
+document.getElementById("cmdClose").onclick=()=>document.getElementById("cmdBd").hidden=true;
+document.getElementById("cmdBd").onclick=e=>{if(e.target.id==="cmdBd")e.target.hidden=true};
+document.getElementById("cmdInp").oninput=e=>drawCmd(e.target.value);
+document.getElementById("drawerBd").onclick=e=>{if(e.target.id==="drawerBd")e.target.hidden=true};
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd()}else if(e.key==="Escape"){document.getElementById("cmdBd").hidden=true;document.getElementById("drawerBd").hidden=true}});
+window.addEventListener("mousemove",e=>{const sp=document.getElementById("spot");sp.style.background=`radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px,rgba(6,182,212,.11),rgba(16,185,129,.04) 38%,transparent 70%)`},{passive:true});
+
+document.getElementById("btnRec").className="lbtn act-r";
+render();
+</script>
+</body>
+</html>

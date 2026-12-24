@@ -1,7 +1,7 @@
 {
-  "name": "xestal-neural-canvas",
-  "version": "4.0.0",
-  "description": "X-ESTAL Neural Canvas — Interactive AI Systems & Research Portfolio for Nitish Kumar (X-ESTAL AI)",
+  "name": "xestal-nitish",
+  "version": "4.1.0",
+  "description": "X-ESTAL Nitish — Interactive AI Systems & Research Portfolio for Nitish Kumar",
   "private": true,
   "scripts": {
     "dev": "next dev",
